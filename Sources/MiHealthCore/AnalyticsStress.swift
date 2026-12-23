@@ -21,11 +21,8 @@ public enum StressSource: String, Sendable, Equatable, Codable {
     case none
 }
 
-/// 与原项目 `StressSourcePreference`（`'autonomic' | 'device'`）对应。
-public enum StressSourcePreference: String, Sendable, Equatable, Codable {
-    case autonomic
-    case device
-}
+/// 与原项目 `StressSourcePreference`（`'autonomic' | 'device'`）对应，
+/// 复用 `UserProfile.swift` 中已有的定义。
 
 public struct StressZonesPct: Sendable, Equatable, Codable {
     /// 1–29：放松 / 恢复态
