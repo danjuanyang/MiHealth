@@ -210,42 +210,34 @@ final class AnalyticsParityTests: XCTestCase {
     func testEstimateMaxHrParity() throws {
         let vectors = try loadVectors()
         for item in vectors.strain.estimateMaxHr {
-            XCTAssertEqual(
-                StrainAnalytics.estimateMaxHr(age: item.age, customMaxHr: item.customMaxHr),
-                item.expected,
-                "estimateMaxHr(age=\(item.age), custom=\(item.customMaxHr.map(String.init) ?? "nil"))"
-            )
+            let actual = StrainAnalytics.estimateMaxHr(age: item.age, customMaxHr: item.customMaxHr)
+            let customText = item.customMaxHr.map { String($0) } ?? "nil"
+            XCTAssertEqual(actual, item.expected, "estimateMaxHr(age=\(item.age), custom=\(customText))")
         }
     }
 
     func testResolveEffectiveMaxHrParity() throws {
         let vectors = try loadVectors()
         for item in vectors.strain.resolveEffectiveMaxHr {
-            XCTAssertEqual(
-                StrainAnalytics.resolveEffectiveMaxHr(
-                    age: item.age,
-                    customMaxHr: item.customMaxHr,
-                    workouts: item.workouts
-                ),
-                item.expected,
-                "resolveEffectiveMaxHr(\(item.name))"
+            let actual = StrainAnalytics.resolveEffectiveMaxHr(
+                age: item.age,
+                customMaxHr: item.customMaxHr,
+                workouts: item.workouts
             )
+            XCTAssertEqual(actual, item.expected, "resolveEffectiveMaxHr(\(item.name))")
         }
     }
 
     func testResolveEffectiveMaxHrForDateParity() throws {
         let vectors = try loadVectors()
         for item in vectors.strain.resolveEffectiveMaxHrForDate {
-            XCTAssertEqual(
-                StrainAnalytics.resolveEffectiveMaxHrForDate(
-                    age: item.age,
-                    customMaxHr: item.customMaxHr,
-                    workouts: item.workouts,
-                    date: item.date
-                ),
-                item.expected,
-                "resolveEffectiveMaxHrForDate(\(item.name))"
+            let actual = StrainAnalytics.resolveEffectiveMaxHrForDate(
+                age: item.age,
+                customMaxHr: item.customMaxHr,
+                workouts: item.workouts,
+                date: item.date
             )
+            XCTAssertEqual(actual, item.expected, "resolveEffectiveMaxHrForDate(\(item.name))")
         }
     }
 
@@ -271,41 +263,36 @@ final class AnalyticsParityTests: XCTestCase {
     func testCalculateBmrKcalParity() throws {
         let vectors = try loadVectors()
         for item in vectors.energy.calculateBmrKcal {
-            XCTAssertEqual(
-                EnergyAnalytics.calculateBmrKcal(item.profile),
-                item.expected,
-                "calculateBmrKcal(\(item.profile.sex.rawValue), h=\(item.profile.heightCm.map(String.init) ?? "nil"), w=\(item.profile.weightKg.map(String.init) ?? "nil"))"
-            )
+            let actual = EnergyAnalytics.calculateBmrKcal(item.profile)
+            let heightText = item.profile.heightCm.map { String($0) } ?? "nil"
+            let weightText = item.profile.weightKg.map { String($0) } ?? "nil"
+            let label = "calculateBmrKcal(\(item.profile.sex.rawValue), h=\(heightText), w=\(weightText))"
+            XCTAssertEqual(actual, item.expected, label)
         }
     }
 
     func testEstimateFriendMedianVo2Parity() throws {
         let vectors = try loadVectors()
         for item in vectors.energy.estimateFriendMedianVo2 {
-            XCTAssertEqual(
-                EnergyAnalytics.estimateFriendMedianVo2(age: item.age, sex: item.sex),
-                item.expected,
-                accuracy: 1e-9,
-                "estimateFriendMedianVo2(age=\(item.age), sex=\(item.sex.rawValue))"
-            )
+            let actual = EnergyAnalytics.estimateFriendMedianVo2(age: item.age, sex: item.sex)
+            let label = "estimateFriendMedianVo2(age=\(item.age), sex=\(item.sex.rawValue))"
+            XCTAssertEqual(actual, item.expected, accuracy: 1e-9, label)
         }
     }
 
     func testKeytelKcalPerMinParity() throws {
         let vectors = try loadVectors()
         for item in vectors.energy.keytelKcalPerMin {
-            XCTAssertEqual(
-                EnergyAnalytics.keytelKcalPerMin(
-                    hr: item.hr,
-                    weightKg: item.weightKg,
-                    age: item.age,
-                    sex: item.sex,
-                    vo2Max: item.vo2Max
-                ),
-                item.expected,
-                accuracy: 1e-9,
-                "keytelKcalPerMin(hr=\(item.hr), vo2=\(item.vo2Max.map(String.init) ?? "nil"))"
+            let actual = EnergyAnalytics.keytelKcalPerMin(
+                hr: item.hr,
+                weightKg: item.weightKg,
+                age: item.age,
+                sex: item.sex,
+                vo2Max: item.vo2Max
             )
+            let vo2Text = item.vo2Max.map { String($0) } ?? "nil"
+            let label = "keytelKcalPerMin(hr=\(item.hr), vo2=\(vo2Text))"
+            XCTAssertEqual(actual, item.expected, accuracy: 1e-9, label)
         }
     }
 
