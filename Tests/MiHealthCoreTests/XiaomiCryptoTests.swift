@@ -3,13 +3,6 @@ import XCTest
 
 final class XiaomiCryptoTests: XCTestCase {
     private struct Vectors: Decodable {
-        struct EncryptedRequest: Decodable, Equatable {
-            var nonce: String
-            var data: String
-            var rc4Hash: String
-            var signature: String
-            var signedNonce: String
-        }
         struct SignedNonce: Decodable {
             var ssecurity: String
             var nonce: String
@@ -110,14 +103,11 @@ final class XiaomiCryptoTests: XCTestCase {
             plaintext: v.buildEncryptedRequest.plaintext,
             nonceOverride: v.buildEncryptedRequest.nonce
         )
-        let expected = Vectors.EncryptedRequest(
-            nonce: v.buildEncryptedRequest.nonce,
-            data: v.buildEncryptedRequest.data,
-            rc4Hash: v.buildEncryptedRequest.rc4Hash,
-            signature: v.buildEncryptedRequest.signature,
-            signedNonce: v.buildEncryptedRequest.signedNonce
-        )
-        XCTAssertEqual(req, expected)
+        XCTAssertEqual(req.nonce, v.buildEncryptedRequest.nonce)
+        XCTAssertEqual(req.data, v.buildEncryptedRequest.data)
+        XCTAssertEqual(req.rc4Hash, v.buildEncryptedRequest.rc4Hash)
+        XCTAssertEqual(req.signature, v.buildEncryptedRequest.signature)
+        XCTAssertEqual(req.signedNonce, v.buildEncryptedRequest.signedNonce)
     }
 
     func testDecryptResponseAndClientSignParity() throws {
