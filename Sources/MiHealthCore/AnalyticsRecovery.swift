@@ -158,7 +158,7 @@ public enum RecoveryAnalytics {
         var hrvDeltaPct: Int?
         var jetLagDamped = false
         if let hrvMs = input.hrvMs, hrvMs.isFinite, hrvMs >= 5, hrvMs <= 300 {
-            if let lnHrvStats, let rawHrvStats {
+            if let lnHrvStats, rawHrvStats != nil {
                 // 与几何基线均值 exp(mean(ln HRV)) 比较，使差值符号始终与 ln(HRV) Z 分数一致
                 // （避免 Jensen 不等式造成的符号矛盾）。
                 let geoMean = exp(lnHrvStats.mean)

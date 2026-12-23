@@ -143,7 +143,9 @@ public enum TravelAnalytics {
     /// - 洛杉矶（-480）→ 台北（+480）：-480 分钟（跨越太平洋向西 -8h）
     /// - 台北（+480）→ 伦敦（0）：-480 分钟（向西 -8h）
     public static func circularTzShiftMin(originOffsetMin: Double, currentOffsetMin: Double) -> Double {
-        var diff = (((currentOffsetMin - originOffsetMin) % 1440) + 1440) % 1440
+        // JS 的 `%` 与 Swift 的 `truncatingRemainder` 都是向零截断的余数，语义一致。
+        var diff = (currentOffsetMin - originOffsetMin).truncatingRemainder(dividingBy: 1440)
+        diff = (diff + 1440).truncatingRemainder(dividingBy: 1440)
         if diff > 720 { diff -= 1440 }
         return diff
     }
