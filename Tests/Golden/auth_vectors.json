@@ -1,0 +1,5014 @@
+{
+  "source": "D:/Projects/miband-pulse/packages/core/src/miclient/auth",
+  "note": "虚构样本，用于 Swift 原生登录流程移植的逐字段一致性验证",
+  "pure": {
+    "constants": {
+      "stripXiaomiJsonPrefix": [
+        {
+          "input": "",
+          "expected": ""
+        },
+        {
+          "input": "   ",
+          "expected": ""
+        },
+        {
+          "input": "&&&START&&&{\"a\":1}",
+          "expected": "{\"a\":1}"
+        },
+        {
+          "input": "  &&&START&&&  {\"a\":1}  ",
+          "expected": "{\"a\":1}"
+        },
+        {
+          "input": "&&&START&&&",
+          "expected": ""
+        },
+        {
+          "input": "plain text",
+          "expected": "plain text"
+        },
+        {
+          "input": "&&&START&&&extra&&&START&&&{\"a\":1}",
+          "expected": "extra&&&START&&&{\"a\":1}"
+        }
+      ],
+      "extractRawNonce": [
+        {
+          "input": "{\"nonce\":123}",
+          "expected": "123"
+        },
+        {
+          "input": "{\"nonce\":\"123\"}",
+          "expected": "123"
+        },
+        {
+          "input": "{\"nonce\": -45 }",
+          "expected": "-45"
+        },
+        {
+          "input": "{\"nonce\":12345678901234567890}",
+          "expected": "12345678901234567890"
+        },
+        {
+          "input": "{\"nonce\":1.5}",
+          "expected": "1"
+        },
+        {
+          "input": "{\"nonce\":\"-9007199254740993\"}",
+          "expected": "-9007199254740993"
+        },
+        {
+          "input": "{\"other\":1,\"nonce\"  :  42}",
+          "expected": "42"
+        },
+        {
+          "input": "no nonce here",
+          "expected": ""
+        },
+        {
+          "input": "",
+          "expected": ""
+        }
+      ],
+      "absAccountUrl": [
+        {
+          "input": "/pass/serviceLogin",
+          "expected": "https://account.xiaomi.com/pass/serviceLogin"
+        },
+        {
+          "input": "pass/serviceLogin",
+          "expected": "https://account.xiaomi.com/pass/serviceLogin"
+        },
+        {
+          "input": "https://account.xiaomi.com/pass/x",
+          "expected": "https://account.xiaomi.com/pass/x"
+        },
+        {
+          "input": "http://account.xiaomi.com/pass/x",
+          "expected": "http://account.xiaomi.com/pass/x"
+        },
+        {
+          "input": "",
+          "expected": "https://account.xiaomi.com/"
+        },
+        {
+          "input": "/",
+          "expected": "https://account.xiaomi.com/"
+        }
+      ],
+      "normalizeCookieDomain": [
+        {
+          "input": ".xiaomi.com",
+          "expected": "xiaomi.com"
+        },
+        {
+          "input": "  XIAOMI.COM  ",
+          "expected": "xiaomi.com"
+        },
+        {
+          "input": "account.xiaomi.com",
+          "expected": "account.xiaomi.com"
+        },
+        {
+          "input": ".",
+          "expected": ""
+        },
+        {
+          "input": "",
+          "expected": ""
+        },
+        {
+          "input": "..xiaomi.com",
+          "expected": ".xiaomi.com"
+        }
+      ],
+      "isValidTokenValue": [
+        {
+          "input": "",
+          "expected": false
+        },
+        {
+          "input": "   ",
+          "expected": false
+        },
+        {
+          "input": "EXPIRED",
+          "expected": false
+        },
+        {
+          "input": "expired",
+          "expected": false
+        },
+        {
+          "input": " Expired ",
+          "expected": false
+        },
+        {
+          "input": "abc",
+          "expected": true
+        },
+        {
+          "input": "0",
+          "expected": true
+        }
+      ],
+      "parsePassportJson": [
+        {
+          "name": "object",
+          "status": 200,
+          "text": "&&&START&&&{\"code\":0,\"desc\":\"ok\"}",
+          "ok": true,
+          "expected": {
+            "code": 0,
+            "desc": "ok"
+          }
+        },
+        {
+          "name": "object_with_whitespace",
+          "status": 200,
+          "text": "  &&&START&&&  {\"code\":1}  ",
+          "ok": true,
+          "expected": {
+            "code": 1
+          }
+        },
+        {
+          "name": "array",
+          "status": 200,
+          "text": "&&&START&&&[1,2]",
+          "ok": false,
+          "expected": "Xiaomi Passport returned unexpected response for ctx (HTTP 200): [1,2]"
+        },
+        {
+          "name": "null",
+          "status": 200,
+          "text": "&&&START&&&null",
+          "ok": false,
+          "expected": "Xiaomi Passport returned unexpected response for ctx (HTTP 200): null"
+        },
+        {
+          "name": "number",
+          "status": 200,
+          "text": "123",
+          "ok": false,
+          "expected": "Xiaomi Passport returned unexpected response for ctx (HTTP 200): 123"
+        },
+        {
+          "name": "broken",
+          "status": 502,
+          "text": "&&&START&&&{\"code\":",
+          "ok": false,
+          "expected": "Xiaomi Passport returned unexpected response for ctx (HTTP 502): {\"code\":"
+        },
+        {
+          "name": "html",
+          "status": 500,
+          "text": "<html>error</html>",
+          "ok": false,
+          "expected": "Xiaomi Passport returned unexpected response for ctx (HTTP 500): <html>error</html>"
+        }
+      ],
+      "literals": {
+        "DEFAULT_SID": "miothealth",
+        "DEFAULT_STS_CALLBACK": "https://sts-hlth.io.mi.com/healthapp/sts",
+        "ACCOUNT_DOMAIN": "https://account.xiaomi.com",
+        "DEFAULT_PASSPORT_UA": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+      }
+    },
+    "cookieJar": [
+      {
+        "name": "basic_set_and_header",
+        "ops": [
+          {
+            "op": "set",
+            "name": "a",
+            "value": "1"
+          },
+          {
+            "op": "set",
+            "name": "b",
+            "value": "2",
+            "domain": "account.xiaomi.com",
+            "hostOnly": true
+          },
+          {
+            "op": "headerForHost",
+            "host": "account.xiaomi.com"
+          },
+          {
+            "op": "headerForHost",
+            "host": "sts-hlth.io.mi.com"
+          },
+          {
+            "op": "dump"
+          }
+        ],
+        "expected": [
+          {
+            "op": {
+              "op": "set",
+              "name": "a",
+              "value": "1"
+            },
+            "result": null
+          },
+          {
+            "op": {
+              "op": "set",
+              "name": "b",
+              "value": "2",
+              "domain": "account.xiaomi.com",
+              "hostOnly": true
+            },
+            "result": null
+          },
+          {
+            "op": {
+              "op": "headerForHost",
+              "host": "account.xiaomi.com"
+            },
+            "result": "a=1; b=2"
+          },
+          {
+            "op": {
+              "op": "headerForHost",
+              "host": "sts-hlth.io.mi.com"
+            },
+            "result": ""
+          },
+          {
+            "op": {
+              "op": "dump"
+            },
+            "result": [
+              {
+                "name": "a",
+                "value": "1",
+                "domain": "xiaomi.com",
+                "hostOnly": false
+              },
+              {
+                "name": "b",
+                "value": "2",
+                "domain": "account.xiaomi.com",
+                "hostOnly": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "quoted_and_expired_values",
+        "ops": [
+          {
+            "op": "set",
+            "name": "q",
+            "value": "\"quoted\""
+          },
+          {
+            "op": "set",
+            "name": "e",
+            "value": "EXPIRED"
+          },
+          {
+            "op": "set",
+            "name": "blank",
+            "value": "   "
+          },
+          {
+            "op": "headerForHost",
+            "host": "xiaomi.com"
+          },
+          {
+            "op": "dump"
+          }
+        ],
+        "expected": [
+          {
+            "op": {
+              "op": "set",
+              "name": "q",
+              "value": "\"quoted\""
+            },
+            "result": null
+          },
+          {
+            "op": {
+              "op": "set",
+              "name": "e",
+              "value": "EXPIRED"
+            },
+            "result": null
+          },
+          {
+            "op": {
+              "op": "set",
+              "name": "blank",
+              "value": "   "
+            },
+            "result": null
+          },
+          {
+            "op": {
+              "op": "headerForHost",
+              "host": "xiaomi.com"
+            },
+            "result": "q=quoted"
+          },
+          {
+            "op": {
+              "op": "dump"
+            },
+            "result": [
+              {
+                "name": "q",
+                "value": "quoted",
+                "domain": "xiaomi.com",
+                "hostOnly": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "setOverride_sweeps_subdomains",
+        "ops": [
+          {
+            "op": "set",
+            "name": "ick",
+            "value": "old_host",
+            "domain": "account.xiaomi.com",
+            "hostOnly": true
+          },
+          {
+            "op": "set",
+            "name": "ick",
+            "value": "old_parent",
+            "domain": ".xiaomi.com"
+          },
+          {
+            "op": "set",
+            "name": "ick",
+            "value": "old_sibling",
+            "domain": "sts-hlth.io.mi.com"
+          },
+          {
+            "op": "setOverride",
+            "name": "ick",
+            "value": "fresh",
+            "domain": ".xiaomi.com"
+          },
+          {
+            "op": "headerForHost",
+            "host": "account.xiaomi.com"
+          },
+          {
+            "op": "headerForHost",
+            "host": "sts-hlth.io.mi.com"
+          },
+          {
+            "op": "find",
+            "name": "ick"
+          },
+          {
+            "op": "dump"
+          }
+        ],
+        "expected": [
+          {
+            "op": {
+              "op": "set",
+              "name": "ick",
+              "value": "old_host",
+              "domain": "account.xiaomi.com",
+              "hostOnly": true
+            },
+            "result": null
+          },
+          {
+            "op": {
+              "op": "set",
+              "name": "ick",
+              "value": "old_parent",
+              "domain": ".xiaomi.com"
+            },
+            "result": null
+          },
+          {
+            "op": {
+              "op": "set",
+              "name": "ick",
+              "value": "old_sibling",
+              "domain": "sts-hlth.io.mi.com"
+            },
+            "result": null
+          },
+          {
+            "op": {
+              "op": "setOverride",
+              "name": "ick",
+              "value": "fresh",
+              "domain": ".xiaomi.com"
+            },
+            "result": null
+          },
+          {
+            "op": {
+              "op": "headerForHost",
+              "host": "account.xiaomi.com"
+            },
+            "result": "ick=fresh"
+          },
+          {
+            "op": {
+              "op": "headerForHost",
+              "host": "sts-hlth.io.mi.com"
+            },
+            "result": "ick=old_sibling"
+          },
+          {
+            "op": {
+              "op": "find",
+              "name": "ick"
+            },
+            "result": "fresh"
+          },
+          {
+            "op": {
+              "op": "dump"
+            },
+            "result": [
+              {
+                "name": "ick",
+                "value": "old_sibling",
+                "domain": "sts-hlth.io.mi.com",
+                "hostOnly": false
+              },
+              {
+                "name": "ick",
+                "value": "fresh",
+                "domain": "xiaomi.com",
+                "hostOnly": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "delete_variants",
+        "ops": [
+          {
+            "op": "set",
+            "name": "x",
+            "value": "1",
+            "domain": ".xiaomi.com"
+          },
+          {
+            "op": "set",
+            "name": "x",
+            "value": "2",
+            "domain": "account.xiaomi.com",
+            "hostOnly": true
+          },
+          {
+            "op": "delete",
+            "name": "x",
+            "domain": "account.xiaomi.com",
+            "hostOnly": true
+          },
+          {
+            "op": "headerForHost",
+            "host": "account.xiaomi.com"
+          },
+          {
+            "op": "delete",
+            "name": "x"
+          },
+          {
+            "op": "headerForHost",
+            "host": "account.xiaomi.com"
+          },
+          {
+            "op": "dump"
+          }
+        ],
+        "expected": [
+          {
+            "op": {
+              "op": "set",
+              "name": "x",
+              "value": "1",
+              "domain": ".xiaomi.com"
+            },
+            "result": null
+          },
+          {
+            "op": {
+              "op": "set",
+              "name": "x",
+              "value": "2",
+              "domain": "account.xiaomi.com",
+              "hostOnly": true
+            },
+            "result": null
+          },
+          {
+            "op": {
+              "op": "delete",
+              "name": "x",
+              "domain": "account.xiaomi.com",
+              "hostOnly": true
+            },
+            "result": null
+          },
+          {
+            "op": {
+              "op": "headerForHost",
+              "host": "account.xiaomi.com"
+            },
+            "result": "x=1"
+          },
+          {
+            "op": {
+              "op": "delete",
+              "name": "x"
+            },
+            "result": null
+          },
+          {
+            "op": {
+              "op": "headerForHost",
+              "host": "account.xiaomi.com"
+            },
+            "result": ""
+          },
+          {
+            "op": {
+              "op": "dump"
+            },
+            "result": []
+          }
+        ]
+      },
+      {
+        "name": "ingest_domain_and_expiry",
+        "ops": [
+          {
+            "op": "ingest",
+            "requestHost": "account.xiaomi.com",
+            "setCookies": [
+              "a=1; Domain=.xiaomi.com; Path=/"
+            ]
+          },
+          {
+            "op": "ingest",
+            "requestHost": "account.xiaomi.com",
+            "setCookies": [
+              "b=2; Path=/"
+            ]
+          },
+          {
+            "op": "ingest",
+            "requestHost": "sts-hlth.io.mi.com",
+            "setCookies": [
+              "miothealth_serviceToken=st1; Domain=.hlth.io.mi.com"
+            ]
+          },
+          {
+            "op": "ingest",
+            "requestHost": "account.xiaomi.com",
+            "setCookies": [
+              "c=3; Domain=evil.example.com"
+            ]
+          },
+          {
+            "op": "ingest",
+            "requestHost": "account.xiaomi.com",
+            "setCookies": [
+              "d=4; Max-Age=0"
+            ]
+          },
+          {
+            "op": "ingest",
+            "requestHost": "account.xiaomi.com",
+            "setCookies": [
+              "e=5; Expires=Thu, 01 Jan 1970 00:00:00 GMT"
+            ]
+          },
+          {
+            "op": "ingest",
+            "requestHost": "account.xiaomi.com",
+            "setCookies": [
+              "f=6; Expires=Fri, 01 Jan 2100 00:00:00 GMT"
+            ]
+          },
+          {
+            "op": "headerForHost",
+            "host": "account.xiaomi.com"
+          },
+          {
+            "op": "headerForHost",
+            "host": "sts-hlth.io.mi.com"
+          },
+          {
+            "op": "findServiceToken",
+            "sid": "miothealth"
+          },
+          {
+            "op": "dump"
+          }
+        ],
+        "expected": [
+          {
+            "op": {
+              "op": "ingest",
+              "requestHost": "account.xiaomi.com",
+              "setCookies": [
+                "a=1; Domain=.xiaomi.com; Path=/"
+              ]
+            },
+            "result": null
+          },
+          {
+            "op": {
+              "op": "ingest",
+              "requestHost": "account.xiaomi.com",
+              "setCookies": [
+                "b=2; Path=/"
+              ]
+            },
+            "result": null
+          },
+          {
+            "op": {
+              "op": "ingest",
+              "requestHost": "sts-hlth.io.mi.com",
+              "setCookies": [
+                "miothealth_serviceToken=st1; Domain=.hlth.io.mi.com"
+              ]
+            },
+            "result": null
+          },
+          {
+            "op": {
+              "op": "ingest",
+              "requestHost": "account.xiaomi.com",
+              "setCookies": [
+                "c=3; Domain=evil.example.com"
+              ]
+            },
+            "result": null
+          },
+          {
+            "op": {
+              "op": "ingest",
+              "requestHost": "account.xiaomi.com",
+              "setCookies": [
+                "d=4; Max-Age=0"
+              ]
+            },
+            "result": null
+          },
+          {
+            "op": {
+              "op": "ingest",
+              "requestHost": "account.xiaomi.com",
+              "setCookies": [
+                "e=5; Expires=Thu, 01 Jan 1970 00:00:00 GMT"
+              ]
+            },
+            "result": null
+          },
+          {
+            "op": {
+              "op": "ingest",
+              "requestHost": "account.xiaomi.com",
+              "setCookies": [
+                "f=6; Expires=Fri, 01 Jan 2100 00:00:00 GMT"
+              ]
+            },
+            "result": null
+          },
+          {
+            "op": {
+              "op": "headerForHost",
+              "host": "account.xiaomi.com"
+            },
+            "result": "a=1; b=2; f=6"
+          },
+          {
+            "op": {
+              "op": "headerForHost",
+              "host": "sts-hlth.io.mi.com"
+            },
+            "result": ""
+          },
+          {
+            "op": {
+              "op": "findServiceToken",
+              "sid": "miothealth"
+            },
+            "result": "st1"
+          },
+          {
+            "op": {
+              "op": "dump"
+            },
+            "result": [
+              {
+                "name": "a",
+                "value": "1",
+                "domain": "xiaomi.com",
+                "hostOnly": false
+              },
+              {
+                "name": "b",
+                "value": "2",
+                "domain": "account.xiaomi.com",
+                "hostOnly": true
+              },
+              {
+                "name": "miothealth_serviceToken",
+                "value": "st1",
+                "domain": "hlth.io.mi.com",
+                "hostOnly": false
+              },
+              {
+                "name": "f",
+                "value": "6",
+                "domain": "account.xiaomi.com",
+                "hostOnly": true
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "ingest_single_valued_auth_sweep",
+        "ops": [
+          {
+            "op": "set",
+            "name": "identity_session",
+            "value": "host_only",
+            "domain": "account.xiaomi.com",
+            "hostOnly": true
+          },
+          {
+            "op": "ingest",
+            "requestHost": "account.xiaomi.com",
+            "setCookies": [
+              "identity_session=fresh; Domain=.xiaomi.com; Path=/"
+            ]
+          },
+          {
+            "op": "headerForHost",
+            "host": "account.xiaomi.com"
+          },
+          {
+            "op": "find",
+            "name": "identity_session"
+          },
+          {
+            "op": "dump"
+          }
+        ],
+        "expected": [
+          {
+            "op": {
+              "op": "set",
+              "name": "identity_session",
+              "value": "host_only",
+              "domain": "account.xiaomi.com",
+              "hostOnly": true
+            },
+            "result": null
+          },
+          {
+            "op": {
+              "op": "ingest",
+              "requestHost": "account.xiaomi.com",
+              "setCookies": [
+                "identity_session=fresh; Domain=.xiaomi.com; Path=/"
+              ]
+            },
+            "result": null
+          },
+          {
+            "op": {
+              "op": "headerForHost",
+              "host": "account.xiaomi.com"
+            },
+            "result": "identity_session=fresh"
+          },
+          {
+            "op": {
+              "op": "find",
+              "name": "identity_session"
+            },
+            "result": "fresh"
+          },
+          {
+            "op": {
+              "op": "dump"
+            },
+            "result": [
+              {
+                "name": "identity_session",
+                "value": "fresh",
+                "domain": "xiaomi.com",
+                "hostOnly": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "ingest_host_only_expired_keeps_parent",
+        "ops": [
+          {
+            "op": "set",
+            "name": "passToken",
+            "value": "parent",
+            "domain": ".xiaomi.com"
+          },
+          {
+            "op": "ingest",
+            "requestHost": "account.xiaomi.com",
+            "setCookies": [
+              "passToken=EXPIRED; Path=/"
+            ]
+          },
+          {
+            "op": "headerForHost",
+            "host": "account.xiaomi.com"
+          },
+          {
+            "op": "find",
+            "name": "passToken"
+          },
+          {
+            "op": "dump"
+          }
+        ],
+        "expected": [
+          {
+            "op": {
+              "op": "set",
+              "name": "passToken",
+              "value": "parent",
+              "domain": ".xiaomi.com"
+            },
+            "result": null
+          },
+          {
+            "op": {
+              "op": "ingest",
+              "requestHost": "account.xiaomi.com",
+              "setCookies": [
+                "passToken=EXPIRED; Path=/"
+              ]
+            },
+            "result": null
+          },
+          {
+            "op": {
+              "op": "headerForHost",
+              "host": "account.xiaomi.com"
+            },
+            "result": "passToken=parent"
+          },
+          {
+            "op": {
+              "op": "find",
+              "name": "passToken"
+            },
+            "result": "parent"
+          },
+          {
+            "op": {
+              "op": "dump"
+            },
+            "result": [
+              {
+                "name": "passToken",
+                "value": "parent",
+                "domain": "xiaomi.com",
+                "hostOnly": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "ingest_domain_expired_sweeps_subdomains",
+        "ops": [
+          {
+            "op": "set",
+            "name": "passToken",
+            "value": "parent",
+            "domain": ".xiaomi.com"
+          },
+          {
+            "op": "set",
+            "name": "passToken",
+            "value": "sub",
+            "domain": "account.xiaomi.com",
+            "hostOnly": true
+          },
+          {
+            "op": "ingest",
+            "requestHost": "account.xiaomi.com",
+            "setCookies": [
+              "passToken=EXPIRED; Domain=.xiaomi.com; Max-Age=0"
+            ]
+          },
+          {
+            "op": "headerForHost",
+            "host": "account.xiaomi.com"
+          },
+          {
+            "op": "find",
+            "name": "passToken"
+          },
+          {
+            "op": "dump"
+          }
+        ],
+        "expected": [
+          {
+            "op": {
+              "op": "set",
+              "name": "passToken",
+              "value": "parent",
+              "domain": ".xiaomi.com"
+            },
+            "result": null
+          },
+          {
+            "op": {
+              "op": "set",
+              "name": "passToken",
+              "value": "sub",
+              "domain": "account.xiaomi.com",
+              "hostOnly": true
+            },
+            "result": null
+          },
+          {
+            "op": {
+              "op": "ingest",
+              "requestHost": "account.xiaomi.com",
+              "setCookies": [
+                "passToken=EXPIRED; Domain=.xiaomi.com; Max-Age=0"
+              ]
+            },
+            "result": null
+          },
+          {
+            "op": {
+              "op": "headerForHost",
+              "host": "account.xiaomi.com"
+            },
+            "result": ""
+          },
+          {
+            "op": {
+              "op": "find",
+              "name": "passToken"
+            },
+            "result": null
+          },
+          {
+            "op": {
+              "op": "dump"
+            },
+            "result": []
+          }
+        ]
+      },
+      {
+        "name": "header_precedence_and_order",
+        "ops": [
+          {
+            "op": "set",
+            "name": "k",
+            "value": "short",
+            "domain": "xiaomi.com"
+          },
+          {
+            "op": "set",
+            "name": "k",
+            "value": "long",
+            "domain": "account.xiaomi.com"
+          },
+          {
+            "op": "set",
+            "name": "k",
+            "value": "hostonly",
+            "domain": "account.xiaomi.com",
+            "hostOnly": true
+          },
+          {
+            "op": "set",
+            "name": "z",
+            "value": "zz",
+            "domain": "account.xiaomi.com"
+          },
+          {
+            "op": "set",
+            "name": "a",
+            "value": "aa",
+            "domain": "account.xiaomi.com"
+          },
+          {
+            "op": "headerForHost",
+            "host": "account.xiaomi.com"
+          },
+          {
+            "op": "headerForHost",
+            "host": "other.xiaomi.com"
+          },
+          {
+            "op": "dump"
+          }
+        ],
+        "expected": [
+          {
+            "op": {
+              "op": "set",
+              "name": "k",
+              "value": "short",
+              "domain": "xiaomi.com"
+            },
+            "result": null
+          },
+          {
+            "op": {
+              "op": "set",
+              "name": "k",
+              "value": "long",
+              "domain": "account.xiaomi.com"
+            },
+            "result": null
+          },
+          {
+            "op": {
+              "op": "set",
+              "name": "k",
+              "value": "hostonly",
+              "domain": "account.xiaomi.com",
+              "hostOnly": true
+            },
+            "result": null
+          },
+          {
+            "op": {
+              "op": "set",
+              "name": "z",
+              "value": "zz",
+              "domain": "account.xiaomi.com"
+            },
+            "result": null
+          },
+          {
+            "op": {
+              "op": "set",
+              "name": "a",
+              "value": "aa",
+              "domain": "account.xiaomi.com"
+            },
+            "result": null
+          },
+          {
+            "op": {
+              "op": "headerForHost",
+              "host": "account.xiaomi.com"
+            },
+            "result": "k=hostonly; z=zz; a=aa"
+          },
+          {
+            "op": {
+              "op": "headerForHost",
+              "host": "other.xiaomi.com"
+            },
+            "result": "k=short"
+          },
+          {
+            "op": {
+              "op": "dump"
+            },
+            "result": [
+              {
+                "name": "k",
+                "value": "short",
+                "domain": "xiaomi.com",
+                "hostOnly": false
+              },
+              {
+                "name": "k",
+                "value": "long",
+                "domain": "account.xiaomi.com",
+                "hostOnly": false
+              },
+              {
+                "name": "k",
+                "value": "hostonly",
+                "domain": "account.xiaomi.com",
+                "hostOnly": true
+              },
+              {
+                "name": "z",
+                "value": "zz",
+                "domain": "account.xiaomi.com",
+                "hostOnly": false
+              },
+              {
+                "name": "a",
+                "value": "aa",
+                "domain": "account.xiaomi.com",
+                "hostOnly": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "find_filters_and_service_token_fallback",
+        "ops": [
+          {
+            "op": "set",
+            "name": "serviceToken",
+            "value": "generic",
+            "domain": ".mi.com"
+          },
+          {
+            "op": "set",
+            "name": "other_serviceToken",
+            "value": "nope",
+            "domain": ".mi.com"
+          },
+          {
+            "op": "findServiceToken",
+            "sid": "miothealth"
+          },
+          {
+            "op": "set",
+            "name": "miothealth_serviceToken",
+            "value": "named",
+            "domain": ".hlth.io.mi.com"
+          },
+          {
+            "op": "findServiceToken",
+            "sid": "miothealth"
+          },
+          {
+            "op": "find",
+            "name": "serviceToken",
+            "domainEndsWith": ".mi.com"
+          },
+          {
+            "op": "find",
+            "name": "serviceToken",
+            "domainEquals": "xiaomi.com"
+          },
+          {
+            "op": "find",
+            "name": "missing"
+          },
+          {
+            "op": "dump"
+          }
+        ],
+        "expected": [
+          {
+            "op": {
+              "op": "set",
+              "name": "serviceToken",
+              "value": "generic",
+              "domain": ".mi.com"
+            },
+            "result": null
+          },
+          {
+            "op": {
+              "op": "set",
+              "name": "other_serviceToken",
+              "value": "nope",
+              "domain": ".mi.com"
+            },
+            "result": null
+          },
+          {
+            "op": {
+              "op": "findServiceToken",
+              "sid": "miothealth"
+            },
+            "result": "generic"
+          },
+          {
+            "op": {
+              "op": "set",
+              "name": "miothealth_serviceToken",
+              "value": "named",
+              "domain": ".hlth.io.mi.com"
+            },
+            "result": null
+          },
+          {
+            "op": {
+              "op": "findServiceToken",
+              "sid": "miothealth"
+            },
+            "result": "named"
+          },
+          {
+            "op": {
+              "op": "find",
+              "name": "serviceToken",
+              "domainEndsWith": ".mi.com"
+            },
+            "result": null
+          },
+          {
+            "op": {
+              "op": "find",
+              "name": "serviceToken",
+              "domainEquals": "xiaomi.com"
+            },
+            "result": null
+          },
+          {
+            "op": {
+              "op": "find",
+              "name": "missing"
+            },
+            "result": null
+          },
+          {
+            "op": {
+              "op": "dump"
+            },
+            "result": [
+              {
+                "name": "serviceToken",
+                "value": "generic",
+                "domain": "mi.com",
+                "hostOnly": false
+              },
+              {
+                "name": "other_serviceToken",
+                "value": "nope",
+                "domain": "mi.com",
+                "hostOnly": false
+              },
+              {
+                "name": "miothealth_serviceToken",
+                "value": "named",
+                "domain": "hlth.io.mi.com",
+                "hostOnly": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "malformed_set_cookie_lines",
+        "ops": [
+          {
+            "op": "ingest",
+            "requestHost": "account.xiaomi.com",
+            "setCookies": [
+              "",
+              "novalue",
+              "=noname",
+              "ok=1; Domain=.xiaomi.com",
+              "  spaced = \"v\" ; Domain = .XIAOMI.com ",
+              "a=1, b=2",
+              "c=3; Expires=Wed, 21 Oct 2015 07:28:00 GMT"
+            ]
+          },
+          {
+            "op": "headerForHost",
+            "host": "account.xiaomi.com"
+          },
+          {
+            "op": "dump"
+          }
+        ],
+        "expected": [
+          {
+            "op": {
+              "op": "ingest",
+              "requestHost": "account.xiaomi.com",
+              "setCookies": [
+                "",
+                "novalue",
+                "=noname",
+                "ok=1; Domain=.xiaomi.com",
+                "  spaced = \"v\" ; Domain = .XIAOMI.com ",
+                "a=1, b=2",
+                "c=3; Expires=Wed, 21 Oct 2015 07:28:00 GMT"
+              ]
+            },
+            "result": null
+          },
+          {
+            "op": {
+              "op": "headerForHost",
+              "host": "account.xiaomi.com"
+            },
+            "result": "ok=1; spaced=v; a=1; b=2"
+          },
+          {
+            "op": {
+              "op": "dump"
+            },
+            "result": [
+              {
+                "name": "ok",
+                "value": "1",
+                "domain": "xiaomi.com",
+                "hostOnly": false
+              },
+              {
+                "name": "spaced",
+                "value": "v",
+                "domain": "account.xiaomi.com",
+                "hostOnly": true
+              },
+              {
+                "name": "a",
+                "value": "1",
+                "domain": "account.xiaomi.com",
+                "hostOnly": true
+              },
+              {
+                "name": "b",
+                "value": "2",
+                "domain": "account.xiaomi.com",
+                "hostOnly": true
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "extractHeaderOrCookie": [
+      {
+        "name": "header_wins",
+        "headers": {
+          "passtoken": " from_header "
+        },
+        "cookies": [
+          {
+            "name": "passToken",
+            "value": "c"
+          }
+        ],
+        "expected": "from_header"
+      },
+      {
+        "name": "header_invalid_falls_back",
+        "headers": {
+          "passtoken": "EXPIRED"
+        },
+        "cookies": [
+          {
+            "name": "passToken",
+            "value": "c"
+          }
+        ],
+        "expected": "c"
+      },
+      {
+        "name": "header_missing",
+        "headers": {},
+        "cookies": [
+          {
+            "name": "passToken",
+            "value": "c"
+          }
+        ],
+        "expected": "c"
+      },
+      {
+        "name": "both_missing",
+        "headers": {},
+        "cookies": [],
+        "expected": ""
+      },
+      {
+        "name": "cookie_invalid",
+        "headers": {},
+        "cookies": [
+          {
+            "name": "passToken",
+            "value": "EXPIRED"
+          }
+        ],
+        "expected": ""
+      }
+    ],
+    "sts": {
+      "extractRegionFromUrl": [
+        {
+          "url": "https://sts-hlth.io.mi.com/healthapp/sts?p_idc=China&ticket=1",
+          "expected": "cn"
+        },
+        {
+          "url": "https://sts-hlth.io.mi.com/healthapp/sts?p_idc=Singapore",
+          "expected": "sg"
+        },
+        {
+          "url": "https://sts-hlth.io.mi.com/healthapp/sts?p_idc=Germany",
+          "expected": "de"
+        },
+        {
+          "url": "https://sts-hlth.io.mi.com/healthapp/sts?p_idc=Europe-West",
+          "expected": "de"
+        },
+        {
+          "url": "https://sts-hlth.io.mi.com/healthapp/sts?p_idc=Russia",
+          "expected": "ru"
+        },
+        {
+          "url": "https://sts-hlth.io.mi.com/healthapp/sts?p_idc=India",
+          "expected": "i2"
+        },
+        {
+          "url": "https://sts-hlth.io.mi.com/healthapp/sts?p_idc=US-Oregon",
+          "expected": "us"
+        },
+        {
+          "url": "https://sts-hlth.io.mi.com/healthapp/sts?p_idc=united states",
+          "expected": "us"
+        },
+        {
+          "url": "https://sts-hlth.io.mi.com/healthapp/sts?p_idc=america",
+          "expected": "us"
+        },
+        {
+          "url": "https://sts-hlth.io.mi.com/healthapp/sts?p_ur=tw",
+          "expected": "tw"
+        },
+        {
+          "url": "https://hlth.io.mi.com/healthapp/sts",
+          "expected": "cn"
+        },
+        {
+          "url": "https://sg.hlth.io.mi.com/healthapp/sts",
+          "expected": "sg"
+        },
+        {
+          "url": "https://de.hlth.io.mi.com/healthapp/sts",
+          "expected": "de"
+        },
+        {
+          "url": "https://i2.hlth.io.mi.com/healthapp/sts",
+          "expected": "i2"
+        },
+        {
+          "url": "https://xx.hlth.io.mi.com/healthapp/sts",
+          "expected": null
+        },
+        {
+          "url": "https://account.xiaomi.com/pass/serviceLoginAuth2/end",
+          "expected": null
+        },
+        {
+          "url": "not a url",
+          "expected": null
+        },
+        {
+          "url": "",
+          "expected": null
+        }
+      ],
+      "isAllowedXiaomiHost": [
+        {
+          "url": "https://account.xiaomi.com/pass/x",
+          "expected": true
+        },
+        {
+          "url": "https://xiaomi.com/",
+          "expected": true
+        },
+        {
+          "url": "https://sts-hlth.io.mi.com/healthapp/sts",
+          "expected": true
+        },
+        {
+          "url": "https://mi.com/",
+          "expected": true
+        },
+        {
+          "url": "https://evil-xiaomi.com/",
+          "expected": false
+        },
+        {
+          "url": "https://xiaomi.com.evil.example/",
+          "expected": false
+        },
+        {
+          "url": "http://account.xiaomi.com/pass/x",
+          "expected": false
+        },
+        {
+          "url": "ftp://account.xiaomi.com/",
+          "expected": false
+        },
+        {
+          "url": "not a url",
+          "expected": false
+        },
+        {
+          "url": "",
+          "expected": false
+        }
+      ],
+      "parseExtensionPragmaSsecurity": [
+        {
+          "name": "plain",
+          "raw": "{\"ssecurity\":\"abc\"}",
+          "expected": "abc"
+        },
+        {
+          "name": "trimmed",
+          "raw": "{\"ssecurity\":\"  abc  \"}",
+          "expected": "abc"
+        },
+        {
+          "name": "empty_value",
+          "raw": "{\"ssecurity\":\"   \"}",
+          "expected": ""
+        },
+        {
+          "name": "non_string",
+          "raw": "{\"ssecurity\":123}",
+          "expected": ""
+        },
+        {
+          "name": "missing_key",
+          "raw": "{\"other\":1}",
+          "expected": ""
+        },
+        {
+          "name": "broken_json",
+          "raw": "{\"ssecurity\":",
+          "expected": ""
+        },
+        {
+          "name": "absent",
+          "raw": null,
+          "expected": ""
+        }
+      ]
+    },
+    "otp": {
+      "flagToChannel": [
+        {
+          "flag": 4,
+          "expected": "phone"
+        },
+        {
+          "flag": 8,
+          "expected": "email"
+        }
+      ],
+      "channelToFlag": [
+        {
+          "channel": "phone",
+          "expected": 4
+        },
+        {
+          "channel": "email",
+          "expected": 8
+        }
+      ],
+      "flagApiSuffix": [
+        {
+          "flag": 4,
+          "expected": "Phone"
+        },
+        {
+          "flag": 8,
+          "expected": "Email"
+        }
+      ],
+      "looksLikePhoneIdentifier": [
+        {
+          "id": "13800138000",
+          "expected": true
+        },
+        {
+          "id": "+86 138 0013 8000",
+          "expected": true
+        },
+        {
+          "id": "138-0013-8000",
+          "expected": true
+        },
+        {
+          "id": "12345",
+          "expected": false
+        },
+        {
+          "id": "123456",
+          "expected": false
+        },
+        {
+          "id": "1234567890123456789",
+          "expected": true
+        },
+        {
+          "id": "12345678901234567890",
+          "expected": false
+        },
+        {
+          "id": "user@example.com",
+          "expected": false
+        },
+        {
+          "id": "1380013800a",
+          "expected": false
+        },
+        {
+          "id": "  13800138000  ",
+          "expected": true
+        },
+        {
+          "id": "",
+          "expected": false
+        },
+        {
+          "id": "+",
+          "expected": false
+        }
+      ],
+      "parseSupportedOtpFlags": [
+        {
+          "name": "flag_only",
+          "list": {
+            "flag": 4
+          },
+          "notificationUrl": "https://account.xiaomi.com/identity/authStart",
+          "loginIdentifier": "",
+          "expected": [
+            4
+          ]
+        },
+        {
+          "name": "flag_and_option",
+          "list": {
+            "flag": 8,
+            "option": 4
+          },
+          "notificationUrl": "https://account.xiaomi.com/identity/authStart",
+          "loginIdentifier": "",
+          "expected": [
+            8,
+            4
+          ]
+        },
+        {
+          "name": "options_array",
+          "list": {
+            "flag": 4,
+            "options": [
+              8,
+              4,
+              8
+            ]
+          },
+          "notificationUrl": "https://account.xiaomi.com/identity/authStart",
+          "loginIdentifier": "",
+          "expected": [
+            4,
+            8
+          ]
+        },
+        {
+          "name": "string_numbers",
+          "list": {
+            "flag": "4",
+            "options": [
+              "8"
+            ]
+          },
+          "notificationUrl": "https://account.xiaomi.com/identity/authStart",
+          "loginIdentifier": "",
+          "expected": [
+            4,
+            8
+          ]
+        },
+        {
+          "name": "invalid_numbers",
+          "list": {
+            "flag": 5,
+            "options": [
+              1,
+              2
+            ]
+          },
+          "notificationUrl": "https://account.xiaomi.com/identity/authStart",
+          "loginIdentifier": "",
+          "expected": [
+            8,
+            4
+          ]
+        },
+        {
+          "name": "null_list",
+          "list": null,
+          "notificationUrl": "https://account.xiaomi.com/identity/authStart?flag=4",
+          "loginIdentifier": "",
+          "expected": [
+            4,
+            8
+          ]
+        },
+        {
+          "name": "null_list_flag_hint",
+          "list": null,
+          "notificationUrl": "https://account.xiaomi.com/identity/authStart?_flag=4",
+          "loginIdentifier": "",
+          "expected": [
+            4,
+            8
+          ]
+        },
+        {
+          "name": "null_list_phone_id",
+          "list": null,
+          "notificationUrl": "https://account.xiaomi.com/identity/authStart",
+          "loginIdentifier": "13800138000",
+          "expected": [
+            4,
+            8
+          ]
+        },
+        {
+          "name": "null_list_email_id",
+          "list": null,
+          "notificationUrl": "https://account.xiaomi.com/identity/authStart",
+          "loginIdentifier": "a@b.com",
+          "expected": [
+            8,
+            4
+          ]
+        },
+        {
+          "name": "empty_options",
+          "list": {
+            "flag": 4,
+            "options": []
+          },
+          "notificationUrl": "https://account.xiaomi.com/identity/authStart",
+          "loginIdentifier": "",
+          "expected": [
+            4
+          ]
+        },
+        {
+          "name": "bad_url",
+          "list": null,
+          "notificationUrl": "not a url",
+          "loginIdentifier": "13800138000",
+          "expected": [
+            4,
+            8
+          ]
+        }
+      ],
+      "buildVerifyPageUrl": [
+        {
+          "notificationUrl": "https://account.xiaomi.com/identity/authStart?context=c",
+          "flag": 4,
+          "expected": "https://account.xiaomi.com/identity/verifyPhone?context=c"
+        },
+        {
+          "notificationUrl": "https://account.xiaomi.com/identity/authStart?context=c",
+          "flag": 8,
+          "expected": "https://account.xiaomi.com/identity/verifyEmail?context=c"
+        },
+        {
+          "notificationUrl": "https://account.xiaomi.com/fe/service/identity/authStart?context=c",
+          "flag": 4,
+          "expected": "https://account.xiaomi.com/fe/service/identity/verifyPhone?context=c"
+        },
+        {
+          "notificationUrl": "https://account.xiaomi.com/fe/service/identity/authStart?context=c",
+          "flag": 8,
+          "expected": "https://account.xiaomi.com/fe/service/identity/verifyEmail?context=c"
+        },
+        {
+          "notificationUrl": "https://account.xiaomi.com/other/path",
+          "flag": 4,
+          "expected": "https://account.xiaomi.com/other/path"
+        }
+      ],
+      "isSecuritySetupInterstitialUrl": [
+        {
+          "url": "https://account.xiaomi.com/fe/service/setEmail?x=1",
+          "expected": true
+        },
+        {
+          "url": "https://account.xiaomi.com/pass2/userinfo/start",
+          "expected": true
+        },
+        {
+          "url": "https://account.xiaomi.com/identity/set/security/info",
+          "expected": true
+        },
+        {
+          "url": "https://account.xiaomi.com/FE/SERVICE/SETEMAIL",
+          "expected": true
+        },
+        {
+          "url": "https://account.xiaomi.com/identity/authStart",
+          "expected": false
+        },
+        {
+          "url": "",
+          "expected": false
+        }
+      ],
+      "formatOtpSentMessage": [
+        {
+          "channel": "phone",
+          "maskedTarget": "138****8000",
+          "expected": "SMS verification code sent to 138****8000. Enter the 6-digit code below."
+        },
+        {
+          "channel": "phone",
+          "maskedTarget": "",
+          "expected": "SMS verification code sent to your Mi account phone. Enter the 6-digit code below."
+        },
+        {
+          "channel": "email",
+          "maskedTarget": "a***@b.com",
+          "expected": "Verification code sent to a***@b.com. Enter the 6-digit code below."
+        },
+        {
+          "channel": "email",
+          "maskedTarget": "",
+          "expected": "Verification code sent to your Mi account email. Enter the 6-digit code below."
+        }
+      ],
+      "formatOtpCaptchaMessage": [
+        {
+          "channel": "phone",
+          "maskedTarget": "138****8000",
+          "expected": "Enter the captcha below to send the SMS code to 138****8000."
+        },
+        {
+          "channel": "phone",
+          "maskedTarget": "",
+          "expected": "Enter the captcha below to send the SMS verification code."
+        },
+        {
+          "channel": "email",
+          "maskedTarget": "a***@b.com",
+          "expected": "Enter the captcha below to send the email code to a***@b.com."
+        },
+        {
+          "channel": "email",
+          "maskedTarget": "",
+          "expected": "Enter the captcha below to send the email verification code."
+        }
+      ],
+      "formatVerifyOtpError": [
+        {
+          "name": "70014_with_desc",
+          "code": 70014,
+          "obj": {
+            "desc": "验证码错误"
+          },
+          "expected": "验证码错误 (code 70014)"
+        },
+        {
+          "name": "70014_no_desc",
+          "code": 70014,
+          "obj": {},
+          "expected": "Incorrect or expired verification code (code 70014). Please check the code or click Resend."
+        },
+        {
+          "name": "code2_with_description",
+          "code": 2,
+          "obj": {
+            "description": "expired"
+          },
+          "expected": "expired (code 2)"
+        },
+        {
+          "name": "code2_no_desc",
+          "code": 2,
+          "obj": {},
+          "expected": "Verification code rejected or session expired (code 2). Please click Resend to request a new code, or cancel and sign in again."
+        },
+        {
+          "name": "87001",
+          "code": 87001,
+          "obj": {},
+          "expected": "Additional captcha verification required (code 87001). Please click Resend."
+        },
+        {
+          "name": "other_with_desc",
+          "code": 999,
+          "obj": {
+            "desc": "weird"
+          },
+          "expected": "weird"
+        },
+        {
+          "name": "other_no_desc",
+          "code": 999,
+          "obj": {},
+          "expected": "OTP verification failed (code 999)"
+        },
+        {
+          "name": "blank_desc",
+          "code": 70014,
+          "obj": {
+            "desc": "   "
+          },
+          "expected": "Incorrect or expired verification code (code 70014). Please check the code or click Resend."
+        }
+      ]
+    },
+    "challengeStore": [
+      {
+        "name": "ttl_prune",
+        "options": {
+          "maxEntries": 8,
+          "maxPerOwner": 4,
+          "ttlMs": 900000
+        },
+        "ops": [
+          {
+            "op": "set",
+            "id": "fresh",
+            "ownerId": "o1",
+            "createdAtOffsetMs": -1000
+          },
+          {
+            "op": "set",
+            "id": "stale",
+            "ownerId": "o1",
+            "createdAtOffsetMs": -1200000
+          },
+          {
+            "op": "size"
+          },
+          {
+            "op": "prune",
+            "nowOffsetMs": 0
+          },
+          {
+            "op": "size"
+          },
+          {
+            "op": "get",
+            "id": "stale"
+          },
+          {
+            "op": "get",
+            "id": "fresh"
+          },
+          {
+            "op": "dump"
+          }
+        ],
+        "expected": [
+          {
+            "op": {
+              "op": "set",
+              "id": "fresh",
+              "ownerId": "o1",
+              "createdAtOffsetMs": -1000
+            },
+            "result": null
+          },
+          {
+            "op": {
+              "op": "set",
+              "id": "stale",
+              "ownerId": "o1",
+              "createdAtOffsetMs": -1200000
+            },
+            "result": null
+          },
+          {
+            "op": {
+              "op": "size"
+            },
+            "result": 2
+          },
+          {
+            "op": {
+              "op": "prune",
+              "nowOffsetMs": 0
+            },
+            "result": null
+          },
+          {
+            "op": {
+              "op": "size"
+            },
+            "result": 1
+          },
+          {
+            "op": {
+              "op": "get",
+              "id": "stale"
+            },
+            "result": null
+          },
+          {
+            "op": {
+              "op": "get",
+              "id": "fresh"
+            },
+            "result": {
+              "ownerId": "o1"
+            }
+          },
+          {
+            "op": {
+              "op": "dump"
+            },
+            "result": [
+              {
+                "id": "fresh",
+                "ownerId": "o1"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "per_owner_eviction",
+        "options": {
+          "maxEntries": 16,
+          "maxPerOwner": 2,
+          "ttlMs": 900000
+        },
+        "ops": [
+          {
+            "op": "set",
+            "id": "a",
+            "ownerId": "o1",
+            "createdAtOffsetMs": -500
+          },
+          {
+            "op": "set",
+            "id": "b",
+            "ownerId": "o1",
+            "createdAtOffsetMs": -400
+          },
+          {
+            "op": "set",
+            "id": "c",
+            "ownerId": "o1",
+            "createdAtOffsetMs": -300
+          },
+          {
+            "op": "dump"
+          },
+          {
+            "op": "set",
+            "id": "d",
+            "ownerId": "o2",
+            "createdAtOffsetMs": -200
+          },
+          {
+            "op": "dump"
+          },
+          {
+            "op": "getOwner",
+            "id": "a"
+          },
+          {
+            "op": "getOwner",
+            "id": "d"
+          },
+          {
+            "op": "getOwner",
+            "id": "missing"
+          }
+        ],
+        "expected": [
+          {
+            "op": {
+              "op": "set",
+              "id": "a",
+              "ownerId": "o1",
+              "createdAtOffsetMs": -500
+            },
+            "result": null
+          },
+          {
+            "op": {
+              "op": "set",
+              "id": "b",
+              "ownerId": "o1",
+              "createdAtOffsetMs": -400
+            },
+            "result": null
+          },
+          {
+            "op": {
+              "op": "set",
+              "id": "c",
+              "ownerId": "o1",
+              "createdAtOffsetMs": -300
+            },
+            "result": null
+          },
+          {
+            "op": {
+              "op": "dump"
+            },
+            "result": [
+              {
+                "id": "b",
+                "ownerId": "o1"
+              },
+              {
+                "id": "c",
+                "ownerId": "o1"
+              }
+            ]
+          },
+          {
+            "op": {
+              "op": "set",
+              "id": "d",
+              "ownerId": "o2",
+              "createdAtOffsetMs": -200
+            },
+            "result": null
+          },
+          {
+            "op": {
+              "op": "dump"
+            },
+            "result": [
+              {
+                "id": "b",
+                "ownerId": "o1"
+              },
+              {
+                "id": "c",
+                "ownerId": "o1"
+              },
+              {
+                "id": "d",
+                "ownerId": "o2"
+              }
+            ]
+          },
+          {
+            "op": {
+              "op": "getOwner",
+              "id": "a"
+            },
+            "result": null
+          },
+          {
+            "op": {
+              "op": "getOwner",
+              "id": "d"
+            },
+            "result": "o2"
+          },
+          {
+            "op": {
+              "op": "getOwner",
+              "id": "missing"
+            },
+            "result": null
+          }
+        ]
+      },
+      {
+        "name": "max_entries_eviction",
+        "options": {
+          "maxEntries": 2,
+          "maxPerOwner": 0,
+          "ttlMs": 900000
+        },
+        "ops": [
+          {
+            "op": "set",
+            "id": "a",
+            "createdAtOffsetMs": -500
+          },
+          {
+            "op": "set",
+            "id": "b",
+            "createdAtOffsetMs": -400
+          },
+          {
+            "op": "set",
+            "id": "c",
+            "createdAtOffsetMs": -300
+          },
+          {
+            "op": "dump"
+          },
+          {
+            "op": "set",
+            "id": "b",
+            "createdAtOffsetMs": -100
+          },
+          {
+            "op": "dump"
+          },
+          {
+            "op": "delete",
+            "id": "b"
+          },
+          {
+            "op": "delete",
+            "id": "b"
+          },
+          {
+            "op": "size"
+          }
+        ],
+        "expected": [
+          {
+            "op": {
+              "op": "set",
+              "id": "a",
+              "createdAtOffsetMs": -500
+            },
+            "result": null
+          },
+          {
+            "op": {
+              "op": "set",
+              "id": "b",
+              "createdAtOffsetMs": -400
+            },
+            "result": null
+          },
+          {
+            "op": {
+              "op": "set",
+              "id": "c",
+              "createdAtOffsetMs": -300
+            },
+            "result": null
+          },
+          {
+            "op": {
+              "op": "dump"
+            },
+            "result": [
+              {
+                "id": "b",
+                "ownerId": null
+              },
+              {
+                "id": "c",
+                "ownerId": null
+              }
+            ]
+          },
+          {
+            "op": {
+              "op": "set",
+              "id": "b",
+              "createdAtOffsetMs": -100
+            },
+            "result": null
+          },
+          {
+            "op": {
+              "op": "dump"
+            },
+            "result": [
+              {
+                "id": "b",
+                "ownerId": null
+              },
+              {
+                "id": "c",
+                "ownerId": null
+              }
+            ]
+          },
+          {
+            "op": {
+              "op": "delete",
+              "id": "b"
+            },
+            "result": true
+          },
+          {
+            "op": {
+              "op": "delete",
+              "id": "b"
+            },
+            "result": false
+          },
+          {
+            "op": {
+              "op": "size"
+            },
+            "result": 1
+          }
+        ]
+      },
+      {
+        "name": "delete_by_owner",
+        "options": {
+          "maxEntries": 16,
+          "maxPerOwner": 4,
+          "ttlMs": 900000
+        },
+        "ops": [
+          {
+            "op": "set",
+            "id": "a",
+            "ownerId": "o1",
+            "createdAtOffsetMs": -300
+          },
+          {
+            "op": "set",
+            "id": "b",
+            "ownerId": "o1",
+            "createdAtOffsetMs": -200
+          },
+          {
+            "op": "set",
+            "id": "c",
+            "ownerId": "o2",
+            "createdAtOffsetMs": -100
+          },
+          {
+            "op": "deleteByOwner",
+            "ownerId": "o1"
+          },
+          {
+            "op": "deleteByOwner",
+            "ownerId": "o3"
+          },
+          {
+            "op": "dump"
+          },
+          {
+            "op": "size"
+          }
+        ],
+        "expected": [
+          {
+            "op": {
+              "op": "set",
+              "id": "a",
+              "ownerId": "o1",
+              "createdAtOffsetMs": -300
+            },
+            "result": null
+          },
+          {
+            "op": {
+              "op": "set",
+              "id": "b",
+              "ownerId": "o1",
+              "createdAtOffsetMs": -200
+            },
+            "result": null
+          },
+          {
+            "op": {
+              "op": "set",
+              "id": "c",
+              "ownerId": "o2",
+              "createdAtOffsetMs": -100
+            },
+            "result": null
+          },
+          {
+            "op": {
+              "op": "deleteByOwner",
+              "ownerId": "o1"
+            },
+            "result": 2
+          },
+          {
+            "op": {
+              "op": "deleteByOwner",
+              "ownerId": "o3"
+            },
+            "result": 0
+          },
+          {
+            "op": {
+              "op": "dump"
+            },
+            "result": [
+              {
+                "id": "c",
+                "ownerId": "o2"
+              }
+            ]
+          },
+          {
+            "op": {
+              "op": "size"
+            },
+            "result": 1
+          }
+        ]
+      }
+    ]
+  },
+  "flows": [
+    {
+      "name": "password_login_success",
+      "routes": [
+        {
+          "match": "/pass/serviceLogin?sid=miothealth",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "&&&START&&&{\"_sign\":\"sign_1\",\"qs\":\"?sid=miothealth&_json=true\",\"callback\":\"https://sts-hlth.io.mi.com/healthapp/sts\"}"
+            }
+          ]
+        },
+        {
+          "match": "/pass/serviceLoginAuth2",
+          "method": "POST",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {
+                "passToken": "pt_header"
+              },
+              "setCookies": [],
+              "text": "&&&START&&&{\"code\":0,\"userId\":\"888001\",\"ssecurity\":\"c3NlY19zYW1wbGU=\",\"location\":\"https://account.xiaomi.com/pass/serviceLoginAuth2/end\",\"nonce\":12345678901234567000,\"passToken\":\"pt_body\",\"cUserId\":\"c_888001\"}"
+            }
+          ]
+        },
+        {
+          "match": "/pass/serviceLoginAuth2/end",
+          "responses": [
+            {
+              "status": 302,
+              "ok": false,
+              "headers": {
+                "location": "https://sts-hlth.io.mi.com/healthapp/sts?p_idc=China&ticket=1"
+              },
+              "setCookies": [
+                "miothealth_serviceToken=st_ok; Domain=.hlth.io.mi.com"
+              ],
+              "text": ""
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "op": "login",
+          "email": "user@example.com",
+          "password": "pw-1",
+          "deviceId": "wb_00112233445566778899aabb"
+        }
+      ],
+      "expected": {
+        "requests": [
+          {
+            "method": "GET",
+            "url": "https://account.xiaomi.com/pass/serviceLogin?sid=miothealth&_json=true",
+            "headers": {
+              "cookie": "deviceId=<id1>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": null
+          },
+          {
+            "method": "POST",
+            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded",
+              "cookie": "deviceId=<id1>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": "sid=miothealth&hash=DE94A7926DC53BF46B17C406083A45CB&callback=https%3A%2F%2Fsts-hlth.io.mi.com%2Fhealthapp%2Fsts&qs=%3Fsid%3Dmiothealth%26_json%3Dtrue&user=user%40example.com&_json=true&_locale=en&_sign=sign_1"
+          },
+          {
+            "method": "GET",
+            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2/end?clientSign=gfAzkznIn%2Fhw9cgqLuQow1QbngQ%3D&_userIdNeedEncrypt=true",
+            "headers": {
+              "cookie": "deviceId=<id1>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": null
+          }
+        ],
+        "outcomes": [
+          {
+            "kind": "credentials",
+            "value": {
+              "userId": "888001",
+              "ssecurity": "c3NlY19zYW1wbGU=",
+              "serviceToken": "st_ok",
+              "passToken": "pt_header",
+              "deviceId": "<id1>",
+              "region": "cn",
+              "cUserId": "c_888001"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "password_login_captcha_then_success",
+      "routes": [
+        {
+          "match": "/pass/serviceLogin?sid=miothealth",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "&&&START&&&{\"_sign\":\"sign_1\",\"qs\":\"?sid=miothealth&_json=true\",\"callback\":\"https://sts-hlth.io.mi.com/healthapp/sts\"}"
+            }
+          ]
+        },
+        {
+          "match": "/pass/serviceLoginAuth2",
+          "method": "POST",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "&&&START&&&{\"code\":87001,\"captchaUrl\":\"/pass/getCode?icodeType=login&k=1\"}"
+            },
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "&&&START&&&{\"code\":0,\"userId\":\"888002\",\"ssecurity\":\"c3NlY19zYW1wbGU=\",\"location\":\"https://account.xiaomi.com/pass/serviceLoginAuth2/end\",\"nonce\":999}"
+            }
+          ]
+        },
+        {
+          "match": "/pass/getCode",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {
+                "ick": "ick_header"
+              },
+              "setCookies": [
+                "ick=ick_cookie; Domain=.xiaomi.com"
+              ],
+              "text": "",
+              "bytesBase64": "aGVsbG8tY2FwdGNoYQ=="
+            }
+          ]
+        },
+        {
+          "match": "/pass/serviceLoginAuth2/end",
+          "responses": [
+            {
+              "status": 302,
+              "ok": false,
+              "headers": {
+                "location": "https://sts-hlth.io.mi.com/healthapp/sts?p_idc=China&ticket=1"
+              },
+              "setCookies": [
+                "miothealth_serviceToken=st_ok; Domain=.hlth.io.mi.com"
+              ],
+              "text": ""
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "op": "login",
+          "email": "user@example.com",
+          "password": "pw-2",
+          "deviceId": "wb_00112233445566778899aabb"
+        },
+        {
+          "op": "login",
+          "email": "user@example.com",
+          "password": "pw-2",
+          "deviceId": "wb_00112233445566778899aabb",
+          "captchaFrom": 0,
+          "captchaCode": "ABCD"
+        }
+      ],
+      "expected": {
+        "requests": [
+          {
+            "method": "GET",
+            "url": "https://account.xiaomi.com/pass/serviceLogin?sid=miothealth&_json=true",
+            "headers": {
+              "cookie": "deviceId=<id1>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": null
+          },
+          {
+            "method": "POST",
+            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded",
+              "cookie": "deviceId=<id1>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": "sid=miothealth&hash=9856E3223CA9C208255F69A5527154D8&callback=https%3A%2F%2Fsts-hlth.io.mi.com%2Fhealthapp%2Fsts&qs=%3Fsid%3Dmiothealth%26_json%3Dtrue&user=user%40example.com&_json=true&_locale=en&_sign=sign_1"
+          },
+          {
+            "method": "GET",
+            "url": "https://account.xiaomi.com/pass/getCode?icodeType=login&k=1",
+            "headers": {
+              "cookie": "deviceId=<id1>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": null
+          },
+          {
+            "method": "POST",
+            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded",
+              "cookie": "deviceId=<id1>; ick=ick_header",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": "sid=miothealth&hash=9856E3223CA9C208255F69A5527154D8&callback=https%3A%2F%2Fsts-hlth.io.mi.com%2Fhealthapp%2Fsts&qs=%3Fsid%3Dmiothealth%26_json%3Dtrue&user=user%40example.com&_json=true&_locale=en&_sign=sign_1&captCode=ABCD"
+          },
+          {
+            "method": "GET",
+            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2/end?clientSign=aj1FckROZW7DBnNHVOfrWHWkZCg%3D&_userIdNeedEncrypt=true",
+            "headers": {
+              "cookie": "deviceId=<id1>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": null
+          }
+        ],
+        "outcomes": [
+          {
+            "kind": "challenge",
+            "value": {
+              "type": "captcha",
+              "challengeId": "<id2>",
+              "message": "Xiaomi requires a captcha verification.",
+              "captchaImageBase64": "data:image/jpeg;base64,aGVsbG8tY2FwdGNoYQ=="
+            }
+          },
+          {
+            "kind": "credentials",
+            "value": {
+              "userId": "888002",
+              "ssecurity": "c3NlY19zYW1wbGU=",
+              "serviceToken": "st_ok",
+              "passToken": "",
+              "deviceId": "<id1>",
+              "region": "cn",
+              "cUserId": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "phone_otp_end_to_end",
+      "routes": [
+        {
+          "match": "/pass/serviceLogin?sid=miothealth",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "&&&START&&&{\"_sign\":\"sign_1\",\"qs\":\"?sid=miothealth&_json=true\",\"callback\":\"https://sts-hlth.io.mi.com/healthapp/sts\"}"
+            }
+          ]
+        },
+        {
+          "match": "/pass/serviceLoginAuth2",
+          "method": "POST",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "&&&START&&&{\"code\":0,\"userId\":\"888003\",\"notificationUrl\":\"https://account.xiaomi.com/identity/authStart?context=ctx_phone_1&sid=miothealth&flag=4\"}"
+            }
+          ]
+        },
+        {
+          "match": "/fe/service/identity/authStart?",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [
+                "identity_session=sess_hop2; Domain=.xiaomi.com; Path=/"
+              ],
+              "text": "<html>authStart</html>"
+            }
+          ]
+        },
+        {
+          "match": "/identity/authStart?",
+          "responses": [
+            {
+              "status": 302,
+              "ok": false,
+              "headers": {
+                "location": "https://account.xiaomi.com/fe/service/identity/authStart?context=ctx_phone_1&sid=miothealth&flag=4"
+              },
+              "setCookies": [
+                "identity_session=sess_hop1; Path=/; HttpOnly"
+              ],
+              "text": ""
+            }
+          ]
+        },
+        {
+          "match": "/identity/list?",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [
+                "identity_session=sess_final; Domain=.xiaomi.com; Path=/"
+              ],
+              "text": "&&&START&&&{\"flag\":4,\"options\":[4]}"
+            }
+          ]
+        },
+        {
+          "match": "/identity/auth/verifyPhone?_flag=4",
+          "method": "GET",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "&&&START&&&{\"code\":0,\"maskedPhone\":\"138****8000\"}"
+            }
+          ]
+        },
+        {
+          "match": "/identity/auth/sendPhoneTicket?",
+          "method": "POST",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "&&&START&&&{\"code\":0}"
+            }
+          ]
+        },
+        {
+          "match": "/identity/auth/verifyPhone?",
+          "method": "POST",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "&&&START&&&{\"code\":0,\"location\":\"https://account.xiaomi.com/pass/serviceLoginAuth2/end?userId=888003\"}"
+            }
+          ]
+        },
+        {
+          "match": "/pass/serviceLoginAuth2/end",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "<html><title>Xiaomi Account - Tips</title></html>"
+            },
+            {
+              "status": 302,
+              "ok": false,
+              "headers": {
+                "location": "https://sts-hlth.io.mi.com/healthapp/sts?p_idc=China&ticket=1",
+                "extension-pragma": "{\"ssecurity\":\"ssec_phone_ok\"}"
+              },
+              "setCookies": [
+                "passToken=pt_phone_ok; Domain=.xiaomi.com",
+                "userId=888003; Domain=.xiaomi.com",
+                "cUserId=c_888003; Domain=.xiaomi.com"
+              ],
+              "text": ""
+            }
+          ]
+        },
+        {
+          "match": "sts-hlth.io.mi.com/healthapp/sts",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [
+                "miothealth_serviceToken=st_phone; Domain=.hlth.io.mi.com"
+              ],
+              "text": "ok"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "op": "login",
+          "email": "13800138000",
+          "password": "pw-3",
+          "deviceId": "wb_00112233445566778899aabb"
+        },
+        {
+          "op": "verifyOtp",
+          "challengeFrom": 0,
+          "code": "123456"
+        }
+      ],
+      "expected": {
+        "requests": [
+          {
+            "method": "GET",
+            "url": "https://account.xiaomi.com/pass/serviceLogin?sid=miothealth&_json=true",
+            "headers": {
+              "cookie": "deviceId=<id1>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": null
+          },
+          {
+            "method": "POST",
+            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded",
+              "cookie": "deviceId=<id1>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": "sid=miothealth&hash=B19F8B4865A65343110B6790F3ACACC7&callback=https%3A%2F%2Fsts-hlth.io.mi.com%2Fhealthapp%2Fsts&qs=%3Fsid%3Dmiothealth%26_json%3Dtrue&user=13800138000&_json=true&_locale=en&_sign=sign_1"
+          },
+          {
+            "method": "GET",
+            "url": "https://account.xiaomi.com/identity/authStart?context=ctx_phone_1&sid=miothealth&flag=4",
+            "headers": {
+              "cookie": "deviceId=<id1>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": null
+          },
+          {
+            "method": "GET",
+            "url": "https://account.xiaomi.com/fe/service/identity/authStart?context=ctx_phone_1&sid=miothealth&flag=4",
+            "headers": {
+              "cookie": "deviceId=<id1>; identity_session=sess_hop1",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": null
+          },
+          {
+            "method": "GET",
+            "url": "https://account.xiaomi.com/identity/list?context=ctx_phone_1&sid=miothealth&flag=4&_locale=en_US",
+            "headers": {
+              "cookie": "deviceId=<id1>; identity_session=sess_hop2",
+              "referer": "https://account.xiaomi.com/fe/service/identity/authStart?context=ctx_phone_1&sid=miothealth&flag=4",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": null
+          },
+          {
+            "method": "GET",
+            "url": "https://account.xiaomi.com/identity/auth/verifyPhone?_flag=4&_json=true",
+            "headers": {
+              "cookie": "deviceId=<id1>; identity_session=sess_final",
+              "referer": "https://account.xiaomi.com/fe/service/identity/authStart?context=ctx_phone_1&sid=miothealth&flag=4",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": null
+          },
+          {
+            "method": "POST",
+            "url": "https://account.xiaomi.com/identity/auth/sendPhoneTicket?_dc=<ts>&sid=miothealth&context=ctx_phone_1&mask=0&_locale=en_US",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded",
+              "cookie": "deviceId=<id1>; identity_session=sess_final",
+              "referer": "https://account.xiaomi.com/fe/service/identity/verifyPhone?context=ctx_phone_1&sid=miothealth&flag=4",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS",
+              "x-requested-with": "XMLHttpRequest"
+            },
+            "body": "_flag=4&retry=0&icode=&_json=true"
+          },
+          {
+            "method": "POST",
+            "url": "https://account.xiaomi.com/identity/auth/verifyPhone?_dc=<ts>&_flag=4&_json=true&sid=miothealth&context=ctx_phone_1&mask=0&_locale=en_US",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded",
+              "cookie": "deviceId=<id1>; identity_session=sess_final",
+              "referer": "https://account.xiaomi.com/fe/service/identity/verifyPhone?context=ctx_phone_1&sid=miothealth&flag=4",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS",
+              "x-requested-with": "XMLHttpRequest"
+            },
+            "body": "_flag=4&ticket=123456&trust=true&_json=true"
+          },
+          {
+            "method": "GET",
+            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2/end?userId=888003",
+            "headers": {
+              "cookie": "deviceId=<id1>; identity_session=sess_final",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": null
+          },
+          {
+            "method": "GET",
+            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2/end?userId=888003",
+            "headers": {
+              "cookie": "deviceId=<id1>; identity_session=sess_final",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": null
+          },
+          {
+            "method": "GET",
+            "url": "https://sts-hlth.io.mi.com/healthapp/sts?p_idc=China&ticket=1",
+            "headers": {
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": null
+          }
+        ],
+        "outcomes": [
+          {
+            "kind": "challenge",
+            "value": {
+              "type": "otp",
+              "challengeId": "<id2>",
+              "channel": "phone",
+              "availableChannels": [
+                "phone"
+              ],
+              "maskedTarget": "138****8000",
+              "notificationUrl": "https://account.xiaomi.com/identity/authStart?context=ctx_phone_1&sid=miothealth&flag=4",
+              "message": "SMS verification code sent to 138****8000. Enter the 6-digit code below."
+            }
+          },
+          {
+            "kind": "credentials",
+            "value": {
+              "userId": "888003",
+              "ssecurity": "ssec_phone_ok",
+              "serviceToken": "st_phone",
+              "passToken": "pt_phone_ok",
+              "deviceId": "<id1>",
+              "region": "cn",
+              "cUserId": "c_888003"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "email_otp_region_from_sts",
+      "routes": [
+        {
+          "match": "/pass/serviceLogin?sid=miothealth",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "&&&START&&&{\"_sign\":\"sign_1\",\"qs\":\"?sid=miothealth&_json=true\",\"callback\":\"https://sts-hlth.io.mi.com/healthapp/sts\"}"
+            }
+          ]
+        },
+        {
+          "match": "/pass/serviceLoginAuth2",
+          "method": "POST",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "&&&START&&&{\"code\":0,\"userId\":\"888004\",\"notificationUrl\":\"https://account.xiaomi.com/identity/authStart?context=ctx_email_1&sid=miothealth\"}"
+            }
+          ]
+        },
+        {
+          "match": "/identity/authStart?",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "<html>authStart</html>"
+            }
+          ]
+        },
+        {
+          "match": "/identity/list?",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "&&&START&&&{\"flag\":8,\"options\":[8]}"
+            }
+          ]
+        },
+        {
+          "match": "/identity/auth/verifyEmail?_flag=8",
+          "method": "GET",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "&&&START&&&{\"code\":0,\"maskedEmail\":\"u***@e.com\"}"
+            }
+          ]
+        },
+        {
+          "match": "/identity/auth/sendEmailTicket?",
+          "method": "POST",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "&&&START&&&{\"code\":0}"
+            }
+          ]
+        },
+        {
+          "match": "/identity/auth/verifyEmail?",
+          "method": "POST",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "&&&START&&&{\"code\":0,\"location\":\"https://account.xiaomi.com/pass/serviceLoginAuth2/end?userId=888004\"}"
+            }
+          ]
+        },
+        {
+          "match": "/pass/serviceLoginAuth2/end",
+          "responses": [
+            {
+              "status": 302,
+              "ok": false,
+              "headers": {
+                "location": "https://sts-hlth.io.mi.com/healthapp/sts?p_idc=Singapore&ticket=2",
+                "extension-pragma": "{\"ssecurity\":\"ssec_email_ok\"}"
+              },
+              "setCookies": [
+                "passToken=pt_email_ok; Domain=.xiaomi.com",
+                "userId=888004; Domain=.xiaomi.com"
+              ],
+              "text": ""
+            }
+          ]
+        },
+        {
+          "match": "sts-hlth.io.mi.com/healthapp/sts",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [
+                "miothealth_serviceToken=st_email; Domain=.hlth.io.mi.com"
+              ],
+              "text": "ok"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "op": "login",
+          "email": "user@example.com",
+          "password": "pw-4",
+          "deviceId": "wb_00112233445566778899aabb"
+        },
+        {
+          "op": "verifyOtp",
+          "challengeFrom": 0,
+          "code": "654321"
+        }
+      ],
+      "expected": {
+        "requests": [
+          {
+            "method": "GET",
+            "url": "https://account.xiaomi.com/pass/serviceLogin?sid=miothealth&_json=true",
+            "headers": {
+              "cookie": "deviceId=<id1>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": null
+          },
+          {
+            "method": "POST",
+            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded",
+              "cookie": "deviceId=<id1>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": "sid=miothealth&hash=71E0DE5A596B7022B8B78136365F7634&callback=https%3A%2F%2Fsts-hlth.io.mi.com%2Fhealthapp%2Fsts&qs=%3Fsid%3Dmiothealth%26_json%3Dtrue&user=user%40example.com&_json=true&_locale=en&_sign=sign_1"
+          },
+          {
+            "method": "GET",
+            "url": "https://account.xiaomi.com/identity/authStart?context=ctx_email_1&sid=miothealth",
+            "headers": {
+              "cookie": "deviceId=<id1>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": null
+          },
+          {
+            "method": "GET",
+            "url": "https://account.xiaomi.com/identity/list?context=ctx_email_1&sid=miothealth&_locale=en_US",
+            "headers": {
+              "cookie": "deviceId=<id1>",
+              "referer": "https://account.xiaomi.com/identity/authStart?context=ctx_email_1&sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": null
+          },
+          {
+            "method": "GET",
+            "url": "https://account.xiaomi.com/identity/auth/verifyEmail?_flag=8&_json=true",
+            "headers": {
+              "cookie": "deviceId=<id1>",
+              "referer": "https://account.xiaomi.com/identity/authStart?context=ctx_email_1&sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": null
+          },
+          {
+            "method": "POST",
+            "url": "https://account.xiaomi.com/identity/auth/sendEmailTicket?_dc=<ts>&sid=miothealth&context=ctx_email_1&mask=0&_locale=en_US",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded",
+              "cookie": "deviceId=<id1>",
+              "referer": "https://account.xiaomi.com/identity/verifyEmail?context=ctx_email_1&sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS",
+              "x-requested-with": "XMLHttpRequest"
+            },
+            "body": "_flag=8&retry=0&icode=&_json=true"
+          },
+          {
+            "method": "POST",
+            "url": "https://account.xiaomi.com/identity/auth/verifyEmail?_dc=<ts>&_flag=8&_json=true&sid=miothealth&context=ctx_email_1&mask=0&_locale=en_US",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded",
+              "cookie": "deviceId=<id1>",
+              "referer": "https://account.xiaomi.com/identity/verifyEmail?context=ctx_email_1&sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS",
+              "x-requested-with": "XMLHttpRequest"
+            },
+            "body": "_flag=8&ticket=654321&trust=true&_json=true"
+          },
+          {
+            "method": "GET",
+            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2/end?userId=888004",
+            "headers": {
+              "cookie": "deviceId=<id1>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": null
+          },
+          {
+            "method": "GET",
+            "url": "https://sts-hlth.io.mi.com/healthapp/sts?p_idc=Singapore&ticket=2",
+            "headers": {
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": null
+          }
+        ],
+        "outcomes": [
+          {
+            "kind": "challenge",
+            "value": {
+              "type": "otp",
+              "challengeId": "<id2>",
+              "channel": "email",
+              "availableChannels": [
+                "email"
+              ],
+              "maskedTarget": "u***@e.com",
+              "notificationUrl": "https://account.xiaomi.com/identity/authStart?context=ctx_email_1&sid=miothealth",
+              "message": "Verification code sent to u***@e.com. Enter the 6-digit code below."
+            }
+          },
+          {
+            "kind": "credentials",
+            "value": {
+              "userId": "888004",
+              "ssecurity": "ssec_email_ok",
+              "serviceToken": "st_email",
+              "passToken": "pt_email_ok",
+              "deviceId": "<id1>",
+              "region": "sg",
+              "cUserId": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "otp_channel_fallback_to_email",
+      "routes": [
+        {
+          "match": "/pass/serviceLogin?sid=miothealth",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "&&&START&&&{\"_sign\":\"sign_1\",\"qs\":\"?sid=miothealth&_json=true\",\"callback\":\"https://sts-hlth.io.mi.com/healthapp/sts\"}"
+            }
+          ]
+        },
+        {
+          "match": "/pass/serviceLoginAuth2",
+          "method": "POST",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "&&&START&&&{\"code\":0,\"userId\":\"888005\",\"notificationUrl\":\"https://account.xiaomi.com/identity/authStart?context=ctx_fb&sid=miothealth\"}"
+            }
+          ]
+        },
+        {
+          "match": "/identity/authStart?",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "<html>authStart</html>"
+            }
+          ]
+        },
+        {
+          "match": "/identity/list?",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "&&&START&&&{\"flag\":4,\"options\":[4,8]}"
+            }
+          ]
+        },
+        {
+          "match": "/identity/auth/verifyPhone?_flag=4",
+          "method": "GET",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "&&&START&&&{\"code\":0,\"maskedPhone\":\"138****8000\"}"
+            }
+          ]
+        },
+        {
+          "match": "/identity/auth/sendPhoneTicket?",
+          "method": "POST",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "&&&START&&&{\"code\":87001,\"captchaUrl\":\"/pass/getCode?k=otp\"}"
+            }
+          ]
+        },
+        {
+          "match": "/identity/auth/verifyEmail?_flag=8",
+          "method": "GET",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "&&&START&&&{\"code\":0,\"maskedEmail\":\"u***@e.com\"}"
+            }
+          ]
+        },
+        {
+          "match": "/identity/auth/sendEmailTicket?",
+          "method": "POST",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "&&&START&&&{\"code\":0}"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "op": "login",
+          "email": "13800138000",
+          "password": "pw-5",
+          "deviceId": "wb_00112233445566778899aabb"
+        },
+        {
+          "op": "sendOtp",
+          "challengeFrom": 0,
+          "allowChannelFallback": true
+        }
+      ],
+      "expected": {
+        "requests": [
+          {
+            "method": "GET",
+            "url": "https://account.xiaomi.com/pass/serviceLogin?sid=miothealth&_json=true",
+            "headers": {
+              "cookie": "deviceId=<id1>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": null
+          },
+          {
+            "method": "POST",
+            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded",
+              "cookie": "deviceId=<id1>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": "sid=miothealth&hash=84370C680CDDFDBB99846993A814859F&callback=https%3A%2F%2Fsts-hlth.io.mi.com%2Fhealthapp%2Fsts&qs=%3Fsid%3Dmiothealth%26_json%3Dtrue&user=13800138000&_json=true&_locale=en&_sign=sign_1"
+          },
+          {
+            "method": "GET",
+            "url": "https://account.xiaomi.com/identity/authStart?context=ctx_fb&sid=miothealth",
+            "headers": {
+              "cookie": "deviceId=<id1>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": null
+          },
+          {
+            "method": "GET",
+            "url": "https://account.xiaomi.com/identity/list?context=ctx_fb&sid=miothealth&_locale=en_US",
+            "headers": {
+              "cookie": "deviceId=<id1>",
+              "referer": "https://account.xiaomi.com/identity/authStart?context=ctx_fb&sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": null
+          },
+          {
+            "method": "GET",
+            "url": "https://account.xiaomi.com/identity/auth/verifyPhone?_flag=4&_json=true",
+            "headers": {
+              "cookie": "deviceId=<id1>",
+              "referer": "https://account.xiaomi.com/identity/authStart?context=ctx_fb&sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": null
+          },
+          {
+            "method": "POST",
+            "url": "https://account.xiaomi.com/identity/auth/sendPhoneTicket?_dc=<ts>&sid=miothealth&context=ctx_fb&mask=0&_locale=en_US",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded",
+              "cookie": "deviceId=<id1>",
+              "referer": "https://account.xiaomi.com/identity/verifyPhone?context=ctx_fb&sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS",
+              "x-requested-with": "XMLHttpRequest"
+            },
+            "body": "_flag=4&retry=0&icode=&_json=true"
+          },
+          {
+            "method": "GET",
+            "url": "https://account.xiaomi.com/identity/auth/verifyEmail?_flag=8&_json=true",
+            "headers": {
+              "cookie": "deviceId=<id1>",
+              "referer": "https://account.xiaomi.com/identity/authStart?context=ctx_fb&sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": null
+          },
+          {
+            "method": "POST",
+            "url": "https://account.xiaomi.com/identity/auth/sendEmailTicket?_dc=<ts>&sid=miothealth&context=ctx_fb&mask=0&_locale=en_US",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded",
+              "cookie": "deviceId=<id1>",
+              "referer": "https://account.xiaomi.com/identity/verifyEmail?context=ctx_fb&sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS",
+              "x-requested-with": "XMLHttpRequest"
+            },
+            "body": "_flag=8&retry=0&icode=&_json=true"
+          },
+          {
+            "method": "GET",
+            "url": "https://account.xiaomi.com/identity/auth/verifyPhone?_flag=4&_json=true",
+            "headers": {
+              "cookie": "deviceId=<id1>",
+              "referer": "https://account.xiaomi.com/identity/authStart?context=ctx_fb&sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": null
+          },
+          {
+            "method": "POST",
+            "url": "https://account.xiaomi.com/identity/auth/sendPhoneTicket?_dc=<ts>&sid=miothealth&context=ctx_fb&mask=0&_locale=en_US",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded",
+              "cookie": "deviceId=<id1>",
+              "referer": "https://account.xiaomi.com/identity/verifyPhone?context=ctx_fb&sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS",
+              "x-requested-with": "XMLHttpRequest"
+            },
+            "body": "_flag=4&retry=1&icode=&_json=true"
+          },
+          {
+            "method": "GET",
+            "url": "https://account.xiaomi.com/identity/auth/verifyEmail?_flag=8&_json=true",
+            "headers": {
+              "cookie": "deviceId=<id1>",
+              "referer": "https://account.xiaomi.com/identity/authStart?context=ctx_fb&sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": null
+          },
+          {
+            "method": "POST",
+            "url": "https://account.xiaomi.com/identity/auth/sendEmailTicket?_dc=<ts>&sid=miothealth&context=ctx_fb&mask=0&_locale=en_US",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded",
+              "cookie": "deviceId=<id1>",
+              "referer": "https://account.xiaomi.com/identity/verifyEmail?context=ctx_fb&sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS",
+              "x-requested-with": "XMLHttpRequest"
+            },
+            "body": "_flag=8&retry=1&icode=&_json=true"
+          }
+        ],
+        "outcomes": [
+          {
+            "kind": "challenge",
+            "value": {
+              "type": "otp",
+              "challengeId": "<id2>",
+              "channel": "email",
+              "availableChannels": [
+                "phone",
+                "email"
+              ],
+              "maskedTarget": "u***@e.com",
+              "notificationUrl": "https://account.xiaomi.com/identity/authStart?context=ctx_fb&sid=miothealth",
+              "message": "Verification code sent to u***@e.com. Enter the 6-digit code below."
+            }
+          },
+          {
+            "kind": "sendOtp",
+            "value": {
+              "channel": "email",
+              "availableChannels": [
+                "phone",
+                "email"
+              ],
+              "maskedTarget": "u***@e.com",
+              "sent": true,
+              "message": "Verification code sent to u***@e.com. Enter the 6-digit code below."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "otp_wrong_code_keeps_session",
+      "routes": [
+        {
+          "match": "/pass/serviceLogin?sid=miothealth",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "&&&START&&&{\"_sign\":\"sign_1\",\"qs\":\"?sid=miothealth&_json=true\",\"callback\":\"https://sts-hlth.io.mi.com/healthapp/sts\"}"
+            }
+          ]
+        },
+        {
+          "match": "/pass/serviceLoginAuth2",
+          "method": "POST",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "&&&START&&&{\"code\":0,\"userId\":\"888006\",\"notificationUrl\":\"https://account.xiaomi.com/identity/authStart?context=ctx_retry&sid=miothealth\"}"
+            }
+          ]
+        },
+        {
+          "match": "/identity/authStart?",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "<html>authStart</html>"
+            }
+          ]
+        },
+        {
+          "match": "/identity/list?",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "&&&START&&&{\"flag\":8,\"options\":[8]}"
+            }
+          ]
+        },
+        {
+          "match": "/identity/auth/verifyEmail?_flag=8",
+          "method": "GET",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "&&&START&&&{\"code\":0,\"maskedEmail\":\"u***@e.com\"}"
+            }
+          ]
+        },
+        {
+          "match": "/identity/auth/sendEmailTicket?",
+          "method": "POST",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "&&&START&&&{\"code\":0}"
+            }
+          ]
+        },
+        {
+          "match": "/identity/auth/verifyEmail?",
+          "method": "POST",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "&&&START&&&{\"code\":70014,\"desc\":\"验证码错误\"}"
+            },
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "&&&START&&&{\"code\":0,\"location\":\"https://account.xiaomi.com/pass/serviceLoginAuth2/end?userId=888006\"}"
+            }
+          ]
+        },
+        {
+          "match": "/pass/serviceLoginAuth2/end",
+          "responses": [
+            {
+              "status": 302,
+              "ok": false,
+              "headers": {
+                "location": "https://sts-hlth.io.mi.com/healthapp/sts?p_idc=China&ticket=3",
+                "extension-pragma": "{\"ssecurity\":\"ssec_retry\"}"
+              },
+              "setCookies": [
+                "passToken=pt_retry; Domain=.xiaomi.com",
+                "userId=888006; Domain=.xiaomi.com"
+              ],
+              "text": ""
+            }
+          ]
+        },
+        {
+          "match": "sts-hlth.io.mi.com/healthapp/sts",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [
+                "miothealth_serviceToken=st_retry; Domain=.hlth.io.mi.com"
+              ],
+              "text": "ok"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "op": "login",
+          "email": "user@example.com",
+          "password": "pw-6",
+          "deviceId": "wb_00112233445566778899aabb"
+        },
+        {
+          "op": "verifyOtp",
+          "challengeFrom": 0,
+          "code": "000000"
+        },
+        {
+          "op": "verifyOtp",
+          "challengeFrom": 0,
+          "code": "111111"
+        }
+      ],
+      "expected": {
+        "requests": [
+          {
+            "method": "GET",
+            "url": "https://account.xiaomi.com/pass/serviceLogin?sid=miothealth&_json=true",
+            "headers": {
+              "cookie": "deviceId=<id1>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": null
+          },
+          {
+            "method": "POST",
+            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded",
+              "cookie": "deviceId=<id1>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": "sid=miothealth&hash=4F03E86304EFE9591EE2DA39A3D65FFF&callback=https%3A%2F%2Fsts-hlth.io.mi.com%2Fhealthapp%2Fsts&qs=%3Fsid%3Dmiothealth%26_json%3Dtrue&user=user%40example.com&_json=true&_locale=en&_sign=sign_1"
+          },
+          {
+            "method": "GET",
+            "url": "https://account.xiaomi.com/identity/authStart?context=ctx_retry&sid=miothealth",
+            "headers": {
+              "cookie": "deviceId=<id1>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": null
+          },
+          {
+            "method": "GET",
+            "url": "https://account.xiaomi.com/identity/list?context=ctx_retry&sid=miothealth&_locale=en_US",
+            "headers": {
+              "cookie": "deviceId=<id1>",
+              "referer": "https://account.xiaomi.com/identity/authStart?context=ctx_retry&sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": null
+          },
+          {
+            "method": "GET",
+            "url": "https://account.xiaomi.com/identity/auth/verifyEmail?_flag=8&_json=true",
+            "headers": {
+              "cookie": "deviceId=<id1>",
+              "referer": "https://account.xiaomi.com/identity/authStart?context=ctx_retry&sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": null
+          },
+          {
+            "method": "POST",
+            "url": "https://account.xiaomi.com/identity/auth/sendEmailTicket?_dc=<ts>&sid=miothealth&context=ctx_retry&mask=0&_locale=en_US",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded",
+              "cookie": "deviceId=<id1>",
+              "referer": "https://account.xiaomi.com/identity/verifyEmail?context=ctx_retry&sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS",
+              "x-requested-with": "XMLHttpRequest"
+            },
+            "body": "_flag=8&retry=0&icode=&_json=true"
+          },
+          {
+            "method": "POST",
+            "url": "https://account.xiaomi.com/identity/auth/verifyEmail?_dc=<ts>&_flag=8&_json=true&sid=miothealth&context=ctx_retry&mask=0&_locale=en_US",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded",
+              "cookie": "deviceId=<id1>",
+              "referer": "https://account.xiaomi.com/identity/verifyEmail?context=ctx_retry&sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS",
+              "x-requested-with": "XMLHttpRequest"
+            },
+            "body": "_flag=8&ticket=000000&trust=true&_json=true"
+          },
+          {
+            "method": "POST",
+            "url": "https://account.xiaomi.com/identity/auth/verifyEmail?_dc=<ts>&_flag=8&_json=true&sid=miothealth&context=ctx_retry&mask=0&_locale=en_US",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded",
+              "cookie": "deviceId=<id1>",
+              "referer": "https://account.xiaomi.com/identity/verifyEmail?context=ctx_retry&sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS",
+              "x-requested-with": "XMLHttpRequest"
+            },
+            "body": "_flag=8&ticket=111111&trust=true&_json=true"
+          },
+          {
+            "method": "GET",
+            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2/end?userId=888006",
+            "headers": {
+              "cookie": "deviceId=<id1>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": null
+          },
+          {
+            "method": "GET",
+            "url": "https://sts-hlth.io.mi.com/healthapp/sts?p_idc=China&ticket=3",
+            "headers": {
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": null
+          }
+        ],
+        "outcomes": [
+          {
+            "kind": "challenge",
+            "value": {
+              "type": "otp",
+              "challengeId": "<id2>",
+              "channel": "email",
+              "availableChannels": [
+                "email"
+              ],
+              "maskedTarget": "u***@e.com",
+              "notificationUrl": "https://account.xiaomi.com/identity/authStart?context=ctx_retry&sid=miothealth",
+              "message": "Verification code sent to u***@e.com. Enter the 6-digit code below."
+            }
+          },
+          {
+            "kind": "error",
+            "name": "Error",
+            "message": "验证码错误 (code 70014)"
+          },
+          {
+            "kind": "credentials",
+            "value": {
+              "userId": "888006",
+              "ssecurity": "ssec_retry",
+              "serviceToken": "st_retry",
+              "passToken": "pt_retry",
+              "deviceId": "<id1>",
+              "region": "cn",
+              "cUserId": ""
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "security_setup_interstitial",
+      "routes": [
+        {
+          "match": "/pass/serviceLogin?sid=miothealth",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "&&&START&&&{\"_sign\":\"sign_1\",\"qs\":\"?sid=miothealth&_json=true\",\"callback\":\"https://sts-hlth.io.mi.com/healthapp/sts\"}"
+            },
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "&&&START&&&{\"code\":-1,\"_sign\":\"\",\"qs\":\"\",\"callback\":\"\"}"
+            }
+          ]
+        },
+        {
+          "match": "/pass/serviceLoginAuth2",
+          "method": "POST",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "&&&START&&&{\"code\":0,\"userId\":\"888007\",\"notificationUrl\":\"https://account.xiaomi.com/identity/authStart?context=ctx_sec&sid=miothealth\"}"
+            },
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "&&&START&&&{\"code\":-1,\"desc\":\"still locked\"}"
+            }
+          ]
+        },
+        {
+          "match": "/identity/authStart?",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "<html>authStart</html>"
+            }
+          ]
+        },
+        {
+          "match": "/identity/list?",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "&&&START&&&{\"flag\":8,\"options\":[8]}"
+            }
+          ]
+        },
+        {
+          "match": "/identity/auth/verifyEmail?_flag=8",
+          "method": "GET",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "&&&START&&&{\"code\":0,\"maskedEmail\":\"u***@e.com\"}"
+            }
+          ]
+        },
+        {
+          "match": "/identity/auth/sendEmailTicket?",
+          "method": "POST",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "&&&START&&&{\"code\":0}"
+            }
+          ]
+        },
+        {
+          "match": "/identity/auth/verifyEmail?",
+          "method": "POST",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "&&&START&&&{\"code\":0,\"location\":\"https://account.xiaomi.com/fe/service/setEmail?x=1\"}"
+            }
+          ]
+        },
+        {
+          "match": "/fe/service/setEmail",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "<html>set email</html>"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "op": "login",
+          "email": "user@example.com",
+          "password": "pw-7",
+          "deviceId": "wb_00112233445566778899aabb"
+        },
+        {
+          "op": "verifyOtp",
+          "challengeFrom": 0,
+          "code": "222222"
+        }
+      ],
+      "expected": {
+        "requests": [
+          {
+            "method": "GET",
+            "url": "https://account.xiaomi.com/pass/serviceLogin?sid=miothealth&_json=true",
+            "headers": {
+              "cookie": "deviceId=<id1>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": null
+          },
+          {
+            "method": "POST",
+            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded",
+              "cookie": "deviceId=<id1>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": "sid=miothealth&hash=54C72579B6B261DB6160161A1C5B1221&callback=https%3A%2F%2Fsts-hlth.io.mi.com%2Fhealthapp%2Fsts&qs=%3Fsid%3Dmiothealth%26_json%3Dtrue&user=user%40example.com&_json=true&_locale=en&_sign=sign_1"
+          },
+          {
+            "method": "GET",
+            "url": "https://account.xiaomi.com/identity/authStart?context=ctx_sec&sid=miothealth",
+            "headers": {
+              "cookie": "deviceId=<id1>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": null
+          },
+          {
+            "method": "GET",
+            "url": "https://account.xiaomi.com/identity/list?context=ctx_sec&sid=miothealth&_locale=en_US",
+            "headers": {
+              "cookie": "deviceId=<id1>",
+              "referer": "https://account.xiaomi.com/identity/authStart?context=ctx_sec&sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": null
+          },
+          {
+            "method": "GET",
+            "url": "https://account.xiaomi.com/identity/auth/verifyEmail?_flag=8&_json=true",
+            "headers": {
+              "cookie": "deviceId=<id1>",
+              "referer": "https://account.xiaomi.com/identity/authStart?context=ctx_sec&sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": null
+          },
+          {
+            "method": "POST",
+            "url": "https://account.xiaomi.com/identity/auth/sendEmailTicket?_dc=<ts>&sid=miothealth&context=ctx_sec&mask=0&_locale=en_US",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded",
+              "cookie": "deviceId=<id1>",
+              "referer": "https://account.xiaomi.com/identity/verifyEmail?context=ctx_sec&sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS",
+              "x-requested-with": "XMLHttpRequest"
+            },
+            "body": "_flag=8&retry=0&icode=&_json=true"
+          },
+          {
+            "method": "POST",
+            "url": "https://account.xiaomi.com/identity/auth/verifyEmail?_dc=<ts>&_flag=8&_json=true&sid=miothealth&context=ctx_sec&mask=0&_locale=en_US",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded",
+              "cookie": "deviceId=<id1>",
+              "referer": "https://account.xiaomi.com/identity/verifyEmail?context=ctx_sec&sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS",
+              "x-requested-with": "XMLHttpRequest"
+            },
+            "body": "_flag=8&ticket=222222&trust=true&_json=true"
+          },
+          {
+            "method": "GET",
+            "url": "https://account.xiaomi.com/fe/service/setEmail?x=1",
+            "headers": {
+              "cookie": "deviceId=<id1>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": null
+          },
+          {
+            "method": "GET",
+            "url": "https://account.xiaomi.com/pass/serviceLogin?sid=miothealth&_json=true&callback=https%3A%2F%2Fsts-hlth.io.mi.com%2Fhealthapp%2Fsts&d=<id1>",
+            "headers": {
+              "cookie": "deviceId=<id1>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": null
+          },
+          {
+            "method": "POST",
+            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded",
+              "cookie": "deviceId=<id1>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": "sid=miothealth&hash=54C72579B6B261DB6160161A1C5B1221&callback=&qs=&user=user%40example.com&_json=true&_locale=en"
+          }
+        ],
+        "outcomes": [
+          {
+            "kind": "challenge",
+            "value": {
+              "type": "otp",
+              "challengeId": "<id2>",
+              "channel": "email",
+              "availableChannels": [
+                "email"
+              ],
+              "maskedTarget": "u***@e.com",
+              "notificationUrl": "https://account.xiaomi.com/identity/authStart?context=ctx_sec&sid=miothealth",
+              "message": "Verification code sent to u***@e.com. Enter the 6-digit code below."
+            }
+          },
+          {
+            "kind": "error",
+            "name": "Error",
+            "message": "Xiaomi requires completing account security setup (such as binding a recovery email) before signing in. Please sign in once at account.xiaomi.com, finish the prompt, and then sign in here again."
+          }
+        ]
+      }
+    },
+    {
+      "name": "blocked_sts_redirect_host",
+      "routes": [
+        {
+          "match": "/pass/serviceLogin?sid=miothealth",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "&&&START&&&{\"_sign\":\"sign_1\",\"qs\":\"?sid=miothealth&_json=true\",\"callback\":\"https://sts-hlth.io.mi.com/healthapp/sts\"}"
+            }
+          ]
+        },
+        {
+          "match": "/pass/serviceLoginAuth2",
+          "method": "POST",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "&&&START&&&{\"code\":0,\"userId\":\"888008\",\"ssecurity\":\"c3NlY19zYW1wbGU=\",\"location\":\"https://account.xiaomi.com/pass/serviceLoginAuth2/end\",\"nonce\":7}"
+            }
+          ]
+        },
+        {
+          "match": "/pass/serviceLoginAuth2/end",
+          "responses": [
+            {
+              "status": 302,
+              "ok": false,
+              "headers": {
+                "location": "https://evil.example.com/steal"
+              },
+              "setCookies": [],
+              "text": ""
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "op": "login",
+          "email": "user@example.com",
+          "password": "pw-8",
+          "deviceId": "wb_00112233445566778899aabb"
+        }
+      ],
+      "expected": {
+        "requests": [
+          {
+            "method": "GET",
+            "url": "https://account.xiaomi.com/pass/serviceLogin?sid=miothealth&_json=true",
+            "headers": {
+              "cookie": "deviceId=<id1>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": null
+          },
+          {
+            "method": "POST",
+            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded",
+              "cookie": "deviceId=<id1>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": "sid=miothealth&hash=5176A9232C4664310DADDEEBF797682D&callback=https%3A%2F%2Fsts-hlth.io.mi.com%2Fhealthapp%2Fsts&qs=%3Fsid%3Dmiothealth%26_json%3Dtrue&user=user%40example.com&_json=true&_locale=en&_sign=sign_1"
+          },
+          {
+            "method": "GET",
+            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2/end?clientSign=lYDt1C6YfjkQe1MUYq8mKSDkRWY%3D&_userIdNeedEncrypt=true",
+            "headers": {
+              "cookie": "deviceId=<id1>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": null
+          }
+        ],
+        "outcomes": [
+          {
+            "kind": "error",
+            "name": "Error",
+            "message": "Blocked unexpected STS redirect host: evil.example.com"
+          }
+        ]
+      }
+    },
+    {
+      "name": "refresh_session_success",
+      "routes": [
+        {
+          "match": "/pass/serviceLogin?",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "&&&START&&&{\"code\":0,\"userId\":\"888009\",\"ssecurity\":\"c3NlY19zYW1wbGU=\",\"location\":\"https://account.xiaomi.com/pass/serviceLoginAuth2/end\",\"nonce\":42,\"cUserId\":\"c_888009\"}"
+            }
+          ]
+        },
+        {
+          "match": "/pass/serviceLoginAuth2/end",
+          "responses": [
+            {
+              "status": 302,
+              "ok": false,
+              "headers": {
+                "location": "https://sts-hlth.io.mi.com/healthapp/sts?p_idc=China&ticket=1"
+              },
+              "setCookies": [
+                "miothealth_serviceToken=st_ok; Domain=.hlth.io.mi.com"
+              ],
+              "text": ""
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "op": "refresh",
+          "credentials": {
+            "userId": "888009",
+            "ssecurity": "",
+            "serviceToken": "",
+            "passToken": "pt_long_lived",
+            "deviceId": "wb_00112233445566778899aabb",
+            "region": "cn"
+          }
+        }
+      ],
+      "expected": {
+        "requests": [
+          {
+            "method": "GET",
+            "url": "https://account.xiaomi.com/pass/serviceLogin?sid=miothealth&_json=true&callback=https%3A%2F%2Fsts-hlth.io.mi.com%2Fhealthapp%2Fsts&d=<id1>",
+            "headers": {
+              "cookie": "deviceId=<id1>; userId=888009; passToken=pt_long_lived",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": null
+          },
+          {
+            "method": "GET",
+            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2/end?clientSign=PvJ7o7%2BD%2BlVJVY9SLFTyLAFD8UY%3D&_userIdNeedEncrypt=true",
+            "headers": {
+              "cookie": "deviceId=<id1>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": null
+          }
+        ],
+        "outcomes": [
+          {
+            "kind": "credentials",
+            "value": {
+              "userId": "888009",
+              "ssecurity": "c3NlY19zYW1wbGU=",
+              "serviceToken": "st_ok",
+              "passToken": "pt_long_lived",
+              "deviceId": "<id1>",
+              "region": "cn",
+              "cUserId": "c_888009"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "refresh_session_rejected",
+      "routes": [
+        {
+          "match": "/pass/serviceLogin?",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "&&&START&&&{\"code\":70016,\"desc\":\"token expired\"}"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "op": "refresh",
+          "credentials": {
+            "userId": "888010",
+            "ssecurity": "",
+            "serviceToken": "",
+            "passToken": "pt_dead",
+            "deviceId": "wb_00112233445566778899aabb",
+            "region": "cn"
+          }
+        }
+      ],
+      "expected": {
+        "requests": [
+          {
+            "method": "GET",
+            "url": "https://account.xiaomi.com/pass/serviceLogin?sid=miothealth&_json=true&callback=https%3A%2F%2Fsts-hlth.io.mi.com%2Fhealthapp%2Fsts&d=<id1>",
+            "headers": {
+              "cookie": "deviceId=<id1>; userId=888010; passToken=pt_dead",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": null
+          }
+        ],
+        "outcomes": [
+          {
+            "kind": "error",
+            "name": "MiAuthExpiredError",
+            "message": "Mi session refresh rejected (code 70016). Please sign in again."
+          }
+        ]
+      }
+    },
+    {
+      "name": "otp_blind_verify_refused",
+      "routes": [
+        {
+          "match": "/pass/serviceLogin?sid=miothealth",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "&&&START&&&{\"_sign\":\"sign_1\",\"qs\":\"?sid=miothealth&_json=true\",\"callback\":\"https://sts-hlth.io.mi.com/healthapp/sts\"}"
+            }
+          ]
+        },
+        {
+          "match": "/pass/serviceLoginAuth2",
+          "method": "POST",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "&&&START&&&{\"code\":0,\"userId\":\"888012\",\"notificationUrl\":\"https://account.xiaomi.com/identity/authStart?context=ctx_blind&sid=miothealth\"}"
+            }
+          ]
+        },
+        {
+          "match": "/identity/authStart?",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "<html>authStart</html>"
+            }
+          ]
+        },
+        {
+          "match": "/identity/list?",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "&&&START&&&{\"flag\":8,\"options\":[8]}"
+            }
+          ]
+        },
+        {
+          "match": "/identity/auth/verifyEmail?_flag=8",
+          "method": "GET",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "&&&START&&&{\"code\":66108,\"desc\":\"channel unavailable\"}"
+            }
+          ]
+        },
+        {
+          "match": "/identity/auth/sendEmailTicket?",
+          "method": "POST",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "&&&START&&&{\"code\":66108,\"desc\":\"channel unavailable\"}"
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "op": "login",
+          "email": "user@example.com",
+          "password": "pw-10",
+          "deviceId": "wb_00112233445566778899aabb"
+        },
+        {
+          "op": "verifyOtp",
+          "challengeFrom": 0,
+          "code": "444444"
+        }
+      ],
+      "expected": {
+        "requests": [
+          {
+            "method": "GET",
+            "url": "https://account.xiaomi.com/pass/serviceLogin?sid=miothealth&_json=true",
+            "headers": {
+              "cookie": "deviceId=<id1>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": null
+          },
+          {
+            "method": "POST",
+            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded",
+              "cookie": "deviceId=<id1>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": "sid=miothealth&hash=7B17D535E87720C8A7AEE913928456DF&callback=https%3A%2F%2Fsts-hlth.io.mi.com%2Fhealthapp%2Fsts&qs=%3Fsid%3Dmiothealth%26_json%3Dtrue&user=user%40example.com&_json=true&_locale=en&_sign=sign_1"
+          },
+          {
+            "method": "GET",
+            "url": "https://account.xiaomi.com/identity/authStart?context=ctx_blind&sid=miothealth",
+            "headers": {
+              "cookie": "deviceId=<id1>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": null
+          },
+          {
+            "method": "GET",
+            "url": "https://account.xiaomi.com/identity/list?context=ctx_blind&sid=miothealth&_locale=en_US",
+            "headers": {
+              "cookie": "deviceId=<id1>",
+              "referer": "https://account.xiaomi.com/identity/authStart?context=ctx_blind&sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": null
+          },
+          {
+            "method": "GET",
+            "url": "https://account.xiaomi.com/identity/auth/verifyEmail?_flag=8&_json=true",
+            "headers": {
+              "cookie": "deviceId=<id1>",
+              "referer": "https://account.xiaomi.com/identity/authStart?context=ctx_blind&sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": null
+          }
+        ],
+        "outcomes": [
+          {
+            "kind": "challenge",
+            "value": {
+              "type": "otp",
+              "challengeId": "<id2>",
+              "channel": "email",
+              "availableChannels": [
+                "email"
+              ],
+              "maskedTarget": "",
+              "notificationUrl": "https://account.xiaomi.com/identity/authStart?context=ctx_blind&sid=miothealth",
+              "message": "Could not auto-send verification code (channel unavailable). Please click Resend or try another verification method."
+            }
+          },
+          {
+            "kind": "error",
+            "name": "Error",
+            "message": "No verification code has been sent for this session yet. Please click Resend (or complete the captcha to send a code) first."
+          }
+        ]
+      }
+    },
+    {
+      "name": "otp_send_requires_captcha",
+      "routes": [
+        {
+          "match": "/pass/serviceLogin?sid=miothealth",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "&&&START&&&{\"_sign\":\"sign_1\",\"qs\":\"?sid=miothealth&_json=true\",\"callback\":\"https://sts-hlth.io.mi.com/healthapp/sts\"}"
+            }
+          ]
+        },
+        {
+          "match": "/pass/serviceLoginAuth2",
+          "method": "POST",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "&&&START&&&{\"code\":0,\"userId\":\"888013\",\"notificationUrl\":\"https://account.xiaomi.com/identity/authStart?context=ctx_cap&sid=miothealth\"}"
+            }
+          ]
+        },
+        {
+          "match": "/identity/authStart?",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "<html>authStart</html>"
+            }
+          ]
+        },
+        {
+          "match": "/identity/list?",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "&&&START&&&{\"flag\":4,\"options\":[4]}"
+            }
+          ]
+        },
+        {
+          "match": "/identity/auth/verifyPhone?_flag=4",
+          "method": "GET",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "&&&START&&&{\"code\":0,\"maskedPhone\":\"139****9000\"}"
+            }
+          ]
+        },
+        {
+          "match": "/identity/auth/sendPhoneTicket?",
+          "method": "POST",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "&&&START&&&{\"code\":87001,\"captchaUrl\":\"/pass/getCode?k=otp\"}"
+            },
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "&&&START&&&{\"code\":0}"
+            }
+          ]
+        },
+        {
+          "match": "/pass/getCode",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {
+                "ick": "ick_otp"
+              },
+              "setCookies": [],
+              "text": "",
+              "bytesBase64": "b3RwLWNhcHRjaGE="
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "op": "login",
+          "email": "13900139000",
+          "password": "pw-11",
+          "deviceId": "wb_00112233445566778899aabb"
+        },
+        {
+          "op": "sendOtp",
+          "challengeFrom": 0,
+          "channel": "phone",
+          "captchaCode": "WXYZ"
+        }
+      ],
+      "expected": {
+        "requests": [
+          {
+            "method": "GET",
+            "url": "https://account.xiaomi.com/pass/serviceLogin?sid=miothealth&_json=true",
+            "headers": {
+              "cookie": "deviceId=<id1>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": null
+          },
+          {
+            "method": "POST",
+            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded",
+              "cookie": "deviceId=<id1>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": "sid=miothealth&hash=9D2982501D78D6EF3DE129038E8DCD9A&callback=https%3A%2F%2Fsts-hlth.io.mi.com%2Fhealthapp%2Fsts&qs=%3Fsid%3Dmiothealth%26_json%3Dtrue&user=13900139000&_json=true&_locale=en&_sign=sign_1"
+          },
+          {
+            "method": "GET",
+            "url": "https://account.xiaomi.com/identity/authStart?context=ctx_cap&sid=miothealth",
+            "headers": {
+              "cookie": "deviceId=<id1>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": null
+          },
+          {
+            "method": "GET",
+            "url": "https://account.xiaomi.com/identity/list?context=ctx_cap&sid=miothealth&_locale=en_US",
+            "headers": {
+              "cookie": "deviceId=<id1>",
+              "referer": "https://account.xiaomi.com/identity/authStart?context=ctx_cap&sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": null
+          },
+          {
+            "method": "GET",
+            "url": "https://account.xiaomi.com/identity/auth/verifyPhone?_flag=4&_json=true",
+            "headers": {
+              "cookie": "deviceId=<id1>",
+              "referer": "https://account.xiaomi.com/identity/authStart?context=ctx_cap&sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": null
+          },
+          {
+            "method": "POST",
+            "url": "https://account.xiaomi.com/identity/auth/sendPhoneTicket?_dc=<ts>&sid=miothealth&context=ctx_cap&mask=0&_locale=en_US",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded",
+              "cookie": "deviceId=<id1>",
+              "referer": "https://account.xiaomi.com/identity/verifyPhone?context=ctx_cap&sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS",
+              "x-requested-with": "XMLHttpRequest"
+            },
+            "body": "_flag=4&retry=0&icode=&_json=true"
+          },
+          {
+            "method": "GET",
+            "url": "https://account.xiaomi.com/pass/getCode?k=otp",
+            "headers": {
+              "cookie": "deviceId=<id1>",
+              "referer": "https://account.xiaomi.com/identity/verifyPhone?context=ctx_cap&sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": null
+          },
+          {
+            "method": "GET",
+            "url": "https://account.xiaomi.com/identity/auth/verifyPhone?_flag=4&_json=true",
+            "headers": {
+              "cookie": "deviceId=<id1>",
+              "referer": "https://account.xiaomi.com/identity/authStart?context=ctx_cap&sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": null
+          },
+          {
+            "method": "POST",
+            "url": "https://account.xiaomi.com/identity/auth/sendPhoneTicket?_dc=<ts>&sid=miothealth&context=ctx_cap&mask=0&_locale=en_US",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded",
+              "cookie": "deviceId=<id1>; ick=ick_otp",
+              "referer": "https://account.xiaomi.com/identity/verifyPhone?context=ctx_cap&sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS",
+              "x-requested-with": "XMLHttpRequest"
+            },
+            "body": "_flag=4&retry=0&icode=WXYZ&_json=true&ick=ick_otp"
+          }
+        ],
+        "outcomes": [
+          {
+            "kind": "challenge",
+            "value": {
+              "type": "otp",
+              "challengeId": "<id2>",
+              "channel": "phone",
+              "availableChannels": [
+                "phone"
+              ],
+              "maskedTarget": "139****9000",
+              "notificationUrl": "https://account.xiaomi.com/identity/authStart?context=ctx_cap&sid=miothealth",
+              "captchaImageBase64": "data:image/jpeg;base64,b3RwLWNhcHRjaGE=",
+              "otpSendNeedsCaptcha": true,
+              "message": "Enter the captcha below to send the SMS code to 139****9000."
+            }
+          },
+          {
+            "kind": "sendOtp",
+            "value": {
+              "channel": "phone",
+              "availableChannels": [
+                "phone"
+              ],
+              "maskedTarget": "139****9000",
+              "sent": true,
+              "message": "SMS verification code sent to 139****9000. Enter the 6-digit code below."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "otp_attempt1_login_step2",
+      "routes": [
+        {
+          "match": "/pass/serviceLogin?sid=miothealth",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "&&&START&&&{\"_sign\":\"sign_1\",\"qs\":\"?sid=miothealth&_json=true\",\"callback\":\"https://sts-hlth.io.mi.com/healthapp/sts\"}"
+            }
+          ]
+        },
+        {
+          "match": "/pass/serviceLoginAuth2",
+          "method": "POST",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "&&&START&&&{\"code\":0,\"userId\":\"888011\",\"notificationUrl\":\"https://account.xiaomi.com/identity/authStart?sid=miothealth\"}"
+            }
+          ]
+        },
+        {
+          "match": "/identity/authStart?",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "<html>authStart</html>"
+            }
+          ]
+        },
+        {
+          "match": "/identity/list?",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "&&&START&&&{\"flag\":8,\"options\":[8]}"
+            }
+          ]
+        },
+        {
+          "match": "/identity/auth/verifyEmail?_flag=8",
+          "method": "GET",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "&&&START&&&{\"code\":0,\"maskedEmail\":\"u***@e.com\"}"
+            }
+          ]
+        },
+        {
+          "match": "/identity/auth/sendEmailTicket?",
+          "method": "POST",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "&&&START&&&{\"code\":0}"
+            }
+          ]
+        },
+        {
+          "match": "/identity/auth/verifyEmail?",
+          "method": "POST",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {
+                "step1Token": "st1_tok"
+              },
+              "setCookies": [],
+              "text": "&&&START&&&{\"code\":0,\"_sign\":\"sign_step2\",\"qs\":\"?sid=miothealth&_json=true\",\"callback\":\"https://sts-hlth.io.mi.com/healthapp/sts\",\"userId\":\"888011\",\"passToken\":\"pt_inline\"}"
+            }
+          ]
+        },
+        {
+          "match": "/pass/loginStep2",
+          "method": "POST",
+          "responses": [
+            {
+              "status": 200,
+              "ok": true,
+              "headers": {},
+              "setCookies": [],
+              "text": "&&&START&&&{\"code\":0,\"userId\":\"888011\",\"ssecurity\":\"c3NlY19zMg==\",\"location\":\"https://account.xiaomi.com/pass/serviceLoginAuth2/end\",\"nonce\":555}"
+            }
+          ]
+        },
+        {
+          "match": "/pass/serviceLoginAuth2/end",
+          "responses": [
+            {
+              "status": 302,
+              "ok": false,
+              "headers": {
+                "location": "https://sts-hlth.io.mi.com/healthapp/sts?p_idc=China&ticket=1"
+              },
+              "setCookies": [
+                "miothealth_serviceToken=st_ok; Domain=.hlth.io.mi.com"
+              ],
+              "text": ""
+            }
+          ]
+        }
+      ],
+      "steps": [
+        {
+          "op": "login",
+          "email": "user@example.com",
+          "password": "pw-9",
+          "deviceId": "wb_00112233445566778899aabb"
+        },
+        {
+          "op": "verifyOtp",
+          "challengeFrom": 0,
+          "code": "333333"
+        }
+      ],
+      "expected": {
+        "requests": [
+          {
+            "method": "GET",
+            "url": "https://account.xiaomi.com/pass/serviceLogin?sid=miothealth&_json=true",
+            "headers": {
+              "cookie": "deviceId=<id1>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": null
+          },
+          {
+            "method": "POST",
+            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded",
+              "cookie": "deviceId=<id1>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": "sid=miothealth&hash=445338FF058A8AD169D75D698E628062&callback=https%3A%2F%2Fsts-hlth.io.mi.com%2Fhealthapp%2Fsts&qs=%3Fsid%3Dmiothealth%26_json%3Dtrue&user=user%40example.com&_json=true&_locale=en&_sign=sign_1"
+          },
+          {
+            "method": "GET",
+            "url": "https://account.xiaomi.com/identity/authStart?sid=miothealth",
+            "headers": {
+              "cookie": "deviceId=<id1>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": null
+          },
+          {
+            "method": "GET",
+            "url": "https://account.xiaomi.com/identity/list?sid=miothealth&_locale=en_US",
+            "headers": {
+              "cookie": "deviceId=<id1>",
+              "referer": "https://account.xiaomi.com/identity/authStart?sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": null
+          },
+          {
+            "method": "GET",
+            "url": "https://account.xiaomi.com/identity/auth/verifyEmail?_flag=8&_json=true",
+            "headers": {
+              "cookie": "deviceId=<id1>",
+              "referer": "https://account.xiaomi.com/identity/authStart?sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": null
+          },
+          {
+            "method": "POST",
+            "url": "https://account.xiaomi.com/identity/auth/sendEmailTicket?_dc=<ts>",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded",
+              "cookie": "deviceId=<id1>",
+              "referer": "https://account.xiaomi.com/identity/verifyEmail?sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS",
+              "x-requested-with": "XMLHttpRequest"
+            },
+            "body": "_flag=8&retry=0&icode=&_json=true"
+          },
+          {
+            "method": "POST",
+            "url": "https://account.xiaomi.com/identity/auth/verifyEmail?_dc=<ts>",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded",
+              "cookie": "deviceId=<id1>",
+              "referer": "https://account.xiaomi.com/identity/verifyEmail?sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS",
+              "x-requested-with": "XMLHttpRequest"
+            },
+            "body": "_flag=8&ticket=333333&trust=true&_json=true"
+          },
+          {
+            "method": "POST",
+            "url": "https://account.xiaomi.com/pass/loginStep2",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded",
+              "cookie": "userId=888011; passToken=pt_inline; deviceId=<id1>; step1Token=st1_tok",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": "user=888011&code=333333&_sign=sign_step2&qs=%3Fsid%3Dmiothealth%26_json%3Dtrue&callback=https%3A%2F%2Fsts-hlth.io.mi.com%2Fhealthapp%2Fsts&trust=true&sid=miothealth&_json=true&_locale=en"
+          },
+          {
+            "method": "GET",
+            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2/end?clientSign=5fW6JY9sGxK%2BlVtb4XdXmRfioPg%3D&_userIdNeedEncrypt=true",
+            "headers": {
+              "cookie": "deviceId=<id1>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "body": null
+          }
+        ],
+        "outcomes": [
+          {
+            "kind": "challenge",
+            "value": {
+              "type": "otp",
+              "challengeId": "<id2>",
+              "channel": "email",
+              "availableChannels": [
+                "email"
+              ],
+              "maskedTarget": "u***@e.com",
+              "notificationUrl": "https://account.xiaomi.com/identity/authStart?sid=miothealth",
+              "message": "Verification code sent to u***@e.com. Enter the 6-digit code below."
+            }
+          },
+          {
+            "kind": "credentials",
+            "value": {
+              "userId": "888011",
+              "ssecurity": "c3NlY19zMg==",
+              "serviceToken": "st_ok",
+              "passToken": "pt_inline",
+              "deviceId": "<id1>",
+              "region": "cn",
+              "cUserId": ""
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

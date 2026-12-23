@@ -187,6 +187,12 @@ public enum MiAuthExpiredError: Error, CustomStringConvertible {
         case .expired(let msg): return "MiAuthExpiredError: \(msg)"
         }
     }
+    /// 原始错误文案（对应原版 `err.message`）。
+    public var message: String {
+        switch self {
+        case .expired(let msg): return msg
+        }
+    }
 }
 
 /// 与原项目 `miclient/types.ts` 的 `ALL_MI_REGIONS` 对应。
