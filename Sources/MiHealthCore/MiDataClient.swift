@@ -102,8 +102,13 @@ extension MiJSON {
 
     private static func fromFoundation(_ value: Any) -> MiJSON {
         if value is NSNull { return .null }
-        if let b = value as? Bool { return .bool(b) }
-        if let n = value as? NSNumber { return .number(n.doubleValue) }
+        // NSNumber 可桥接为 Bool，必须用 CoreFoundation 类型 ID 区分 JSON 布尔与数字。
+        if let n = value as? NSNumber {
+            if CFGetTypeID(n) == CFBooleanGetTypeID() {
+                return .bool(n.boolValue)
+            }
+            return .number(n.doubleValue)
+        }
         if let s = value as? String { return .string(s) }
         if let arr = value as? [Any] { return .array(arr.map(fromFoundation)) }
         if let dict = value as? [String: Any] {
