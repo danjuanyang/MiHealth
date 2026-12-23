@@ -1,0 +1,7 @@
+[
+  { "name": "normal", "values": [1, 2, 3, 4, 5], "mean": 3.0, "median": 3.0 },
+  { "name": "even", "values": [1, 2, 3, 4], "mean": 2.5, "median": 2.5 },
+  { "name": "single", "values": [42], "mean": 42.0, "median": 42.0 },
+  { "name": "empty", "values": [], "mean": null, "median": null },
+  { "name": "outlier", "values": [50, 51, 52, 200], "mean": 88.25, "median": 51.5 }
+]

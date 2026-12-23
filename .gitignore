@@ -1,0 +1,9 @@
+.build/
+DerivedData/
+MiHealth.xcodeproj/
+App/Info.plist
+Payload/
+*.ipa
+.DS_Store
+Tests/Golden/private/
+*.pdf
