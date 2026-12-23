@@ -50,7 +50,7 @@ public enum AuthConstants {
         return !trimmed.isEmpty && trimmed.uppercased() != "EXPIRED"
     }
 
-    public static func parsePassportJson(_ res: MiHttpResponse, context: String) throws -> MiJSON {
+    public static func parsePassportJson(_ res: MiHttpResponse, _ context: String) throws -> MiJSON {
         let raw = stripXiaomiJsonPrefix(res.text)
         if let parsed = MiJSON.parse(raw), case .object = parsed {
             return parsed

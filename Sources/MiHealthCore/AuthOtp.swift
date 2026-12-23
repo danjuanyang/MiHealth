@@ -333,8 +333,8 @@ private func sendOtpTicketForFlag(
             session.jar,
             capUrl,
             method: "GET",
-            responseType: "bytes",
-            headers: ["Referer": referer]
+            headers: ["Referer": referer],
+            responseType: "bytes"
         )
         let imgBytes = imgRes.bytes ?? []
         let captchaIck = authGetHeader(imgRes, "ick") ?? session.jar.find("ick")
@@ -493,8 +493,8 @@ public func sendEmailOtp(
                 session.jar,
                 captchaUrl,
                 method: "GET",
-                responseType: "bytes",
-                headers: ["Referer": fallback.referer]
+                headers: ["Referer": fallback.referer],
+                responseType: "bytes"
             )
             let imgBytes = imgRes.bytes ?? []
             captchaIck = authGetHeader(imgRes, "ick") ?? session.jar.find("ick")

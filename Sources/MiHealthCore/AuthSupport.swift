@@ -459,7 +459,7 @@ public struct MiURL: Sendable, Equatable {
     /// 替换 `pathname`。
     public func settingPath(_ newPath: String) -> MiURL {
         var copy = self
-        copy.path = normalizePath(newPath)
+        copy.path = MiURL.normalizePath(newPath)
         return copy
     }
 

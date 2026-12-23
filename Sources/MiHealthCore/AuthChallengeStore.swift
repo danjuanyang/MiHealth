@@ -188,7 +188,7 @@ public final class PendingSession: @unchecked Sendable {
 public protocol AuthChallengeStore: AnyObject, Sendable {
     var size: Int { get }
     func get(_ challengeId: String) -> PendingSession?
-    func set(_ challengeId: String, session: PendingSession)
+    func set(_ challengeId: String, _ session: PendingSession)
     @discardableResult func delete(_ challengeId: String) -> Bool
     @discardableResult func deleteByOwner(_ ownerId: String) -> Int
     func getOwner(_ challengeId: String) -> String?
@@ -250,7 +250,7 @@ public final class InMemoryAuthChallengeStore: AuthChallengeStore, @unchecked Se
         return sessions[challengeId]
     }
 
-    public func set(_ challengeId: String, session: PendingSession) {
+    public func set(_ challengeId: String, _ session: PendingSession) {
         lock.lock()
         defer { lock.unlock() }
 

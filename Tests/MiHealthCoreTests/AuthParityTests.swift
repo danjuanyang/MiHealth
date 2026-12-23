@@ -362,7 +362,7 @@ final class AuthParityTests: XCTestCase {
                         ownerId: op["ownerId"]?.stringValue,
                         createdAt: base + Int64(op["createdAtOffsetMs"]?.intValue ?? 0)
                     )
-                    store.set(op["id"]?.stringValue ?? "", session: session)
+                    store.set(op["id"]?.stringValue ?? "", session)
                 case "get":
                     if let session = store.get(op["id"]?.stringValue ?? "") {
                         actual = MiJSON.object([
