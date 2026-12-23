@@ -112,10 +112,11 @@ final class StorageSchemaTests: XCTestCase {
 final class RowCodecTests: XCTestCase {
     func testJsonFormatMatchesOriginal() {
         let zones = WorkoutHrZonesSec(warmup: 10, fatBurn: 20, aerobic: 30, anaerobic: 40, extreme: 50)
-        XCTAssertEqual(RowCodec.encodeJSON(zones), "{\"warmup\":10,\"fatBurn\":20,\"aerobic\":30,\"anaerobic\":40,\"extreme\":50}")
-        XCTAssertEqual(RowCodec.encodeJSON(WorkoutHrZonesSec.empty), StorageSchema.emptyWorkoutZonesJson)
+        XCTAssertEqual(RowCodec.encodeWorkoutZonesJson(zones), "{\"warmup\":10,\"fatBurn\":20,\"aerobic\":30,\"anaerobic\":40,\"extreme\":50}")
+        XCTAssertEqual(RowCodec.encodeWorkoutZonesJson(WorkoutHrZonesSec.empty), StorageSchema.emptyWorkoutZonesJson)
         let stages = [SleepStage(startTime: 100, endTime: 200, stage: 3)]
-        XCTAssertEqual(RowCodec.encodeJSON(stages), "[{\"startTime\":100,\"endTime\":200,\"stage\":3}]")
+        XCTAssertEqual(RowCodec.encodeSleepStagesJson(stages), "[{\"startTime\":100,\"endTime\":200,\"stage\":3}]")
+        XCTAssertEqual(RowCodec.encodeSleepStagesJson([]), "[]")
         let partial = RowCodec.decodeJSON("{\"aerobic\":42}", as: WorkoutHrZonesSec.self)
         XCTAssertEqual(partial, WorkoutHrZonesSec(warmup: 0, fatBurn: 0, aerobic: 42, anaerobic: 0, extreme: 0))
         XCTAssertNil(RowCodec.decodeJSON("not json", as: [SleepStage].self))

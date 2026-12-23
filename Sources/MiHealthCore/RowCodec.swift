@@ -15,6 +15,19 @@ public enum RowCodec {
         try? JSONDecoder().decode(type, from: Data(text.utf8))
     }
 
+    /// 与 JS `JSON.stringify(stages)` 输出逐字节一致（键顺序固定）。
+    public static func encodeSleepStagesJson(_ stages: [SleepStage]) -> String {
+        let items = stages.map { stage in
+            "{\"startTime\":\(stage.startTime),\"endTime\":\(stage.endTime),\"stage\":\(stage.stage)}"
+        }
+        return "[" + items.joined(separator: ",") + "]"
+    }
+
+    /// 与 JS `JSON.stringify(zonesSec)` 输出逐字节一致；SQL 的 `emptyWorkoutZonesJson` 比较依赖此顺序。
+    public static func encodeWorkoutZonesJson(_ zones: WorkoutHrZonesSec) -> String {
+        "{\"warmup\":\(zones.warmup),\"fatBurn\":\(zones.fatBurn),\"aerobic\":\(zones.aerobic),\"anaerobic\":\(zones.anaerobic),\"extreme\":\(zones.extreme)}"
+    }
+
     // MARK: - 编码参数（顺序必须与 StorageSchema.upserts 列顺序一致）
 
     public static func encodeHeartRateParams(_ s: HeartRateSample, timeZone: String) -> [SQLiteValue] {
@@ -41,7 +54,7 @@ public enum RowCodec {
             .int(s.remMin),
             .int(s.awakeMin),
             .int(s.efficiency),
-            .text(encodeJSON(s.stages)),
+            .text(encodeSleepStagesJson(s.stages)),
             optionalDouble(s.avgHrvMs),
             optionalDouble(s.minHrvMs),
             optionalDouble(s.maxHrvMs),
@@ -106,7 +119,7 @@ public enum RowCodec {
             optionalDouble(w.maxSpeedKmh),
             optionalInt(w.steps),
             optionalInt(w.avgCadence),
-            .text(encodeJSON(w.zonesSec)),
+            .text(encodeWorkoutZonesJson(w.zonesSec)),
             optionalDouble(w.elevationGainM),
             optionalDouble(w.elevationLossM),
             optionalDouble(w.aerobicEffect),

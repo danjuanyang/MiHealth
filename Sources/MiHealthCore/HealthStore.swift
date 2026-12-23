@@ -24,7 +24,8 @@ public final class HealthStore: @unchecked Sendable {
 
     private func migrate() throws {
         var currentVer = 0
-        if let raw = try getKv("schema_version") {
+        // 冷启动时 kv_store 尚未创建，查询失败即视为版本 0（与原版 openAndMigrate 一致）。
+        if let raw = try? getKv("schema_version") {
             currentVer = Int(raw) ?? 0
         }
         if currentVer >= StorageSchema.schemaVersion { return }
