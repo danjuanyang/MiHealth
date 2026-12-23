@@ -189,6 +189,33 @@ public enum MiAuthExpiredError: Error, CustomStringConvertible {
     }
 }
 
+/// 与原项目 `miclient/types.ts` 的 `ALL_MI_REGIONS` 对应。
+public let allMiRegions: [String] = ["cn", "sg", "us", "de", "ru", "i2"]
+
+/// 与原项目 `normalizeMiRegion` 对应：把注册国家/地区映射到实际数据分片。
+public func normalizeMiRegion(_ code: String?) -> String {
+    let c = (code ?? "").trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+    if allMiRegions.contains(c) { return c }
+    let countryMap: [String: String] = [
+        "cn": "cn",
+        "tw": "sg", "hk": "sg", "mo": "sg", "sg": "sg", "my": "sg", "id": "sg",
+        "th": "sg", "vn": "sg", "ph": "sg", "jp": "sg", "kr": "sg", "au": "sg", "nz": "sg",
+        "us": "us", "ca": "us", "mx": "us", "br": "us",
+        "de": "de", "gb": "de", "uk": "de", "fr": "de", "es": "de", "it": "de", "nl": "de",
+        "at": "de", "be": "de", "ch": "de", "cz": "de", "dk": "de", "fi": "de", "gr": "de",
+        "hu": "de", "ie": "de", "no": "de", "pl": "de", "pt": "de", "ro": "de", "se": "de", "sk": "de",
+        "ru": "ru",
+        "in": "i2", "i2": "i2",
+    ]
+    return countryMap[c] ?? "sg"
+}
+
+/// 与原项目 `miHealthHost` 对应。
+public func miHealthHost(_ region: String) -> String {
+    let r = normalizeMiRegion(region)
+    return r == "cn" ? "hlth.io.mi.com" : "\(r).hlth.io.mi.com"
+}
+
 /// 与原项目 `miclient/client.ts` 的 `MiDataClient` 对应；中国区账号为默认配置。
 public final class MiDataClient: @unchecked Sendable {
     private static let authKey = "rwelJuWBFJxmbMKD"
@@ -219,10 +246,7 @@ public final class MiDataClient: @unchecked Sendable {
     }
 
     public static func host(for region: String) -> String {
-        let allowed: Set<String> = ["cn", "sg", "us", "de", "ru", "i2"]
-        let r = region.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
-        let normalized = allowed.contains(r) ? r : "sg"
-        return normalized == "cn" ? "hlth.io.mi.com" : "\(normalized).hlth.io.mi.com"
+        miHealthHost(region)
     }
 
     private func acquireSlot() async {
@@ -562,5 +586,15 @@ public final class MiDataClient: @unchecked Sendable {
         guard let json, !json.isNull else { return nil }
         if let s = json.stringValue { return s }
         return json.jsonString()
+    }
+
+    /// 读取当前账号的主穿戴设备型号（公开型号代码，不含 SN/MAC/DID）。
+    public func fetchWearableModel() async throws -> String? {
+        let res = try await encryptedPost(
+            path: "/app/v1/source/get_source_list",
+            payload: .object([("page_size", .number(20))])
+        )
+        let list = res["result"]?["list"]?.arrayValue ?? []
+        return parsePrimaryWearableModel(list.map { RawMiSourceEntry(json: $0) })
     }
 }
