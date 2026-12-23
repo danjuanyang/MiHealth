@@ -287,7 +287,7 @@ final class HealthStoreTests: XCTestCase {
         XCTAssertEqual(initial.language, .zhCN)
         XCTAssertFalse(initial.weatherHeatAdjust ?? false)
 
-        let saved = try store.saveUserProfile(UserProfilePatch(age: 33, stepGoal: 10000, sex: "female"))
+        let saved = try store.saveUserProfile(UserProfilePatch(age: 33, sex: "female", stepGoal: 10000))
         XCTAssertEqual(saved.age, 33)
         XCTAssertEqual(saved.stepGoal, 10000)
         XCTAssertEqual(try store.getUserProfile(), saved)

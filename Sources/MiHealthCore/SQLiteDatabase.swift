@@ -33,7 +33,7 @@ public final class SQLiteDatabase: @unchecked Sendable {
     public init(path: String) throws {
         let flags = SQLITE_OPEN_READWRITE | SQLITE_OPEN_CREATE | SQLITE_OPEN_FULLMUTEX
         let rc = sqlite3_open_v2(path, &handle, flags, nil)
-        guard rc == SQLITE_OK, let handle else {
+        guard rc == SQLITE_OK, handle != nil else {
             let msg = handle.map { String(cString: sqlite3_errmsg($0)) } ?? "rc=\(rc)"
             if let handle { sqlite3_close(handle) }
             throw SQLiteError.open(msg)
