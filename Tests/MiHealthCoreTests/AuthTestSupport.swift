@@ -124,7 +124,31 @@ final class ScriptedTransport: MiHttpTransport, @unchecked Sendable {
     }
 
     func request(_ req: MiHttpRequest) async throws -> MiHttpResponse {
+        guard let (callIndex, route) = recordAndMatch(req) else {
+            throw AuthError.message("unmatched request: \(req.method) \(req.url)")
+        }
+
+        let raw = route.responses[min(callIndex, route.responses.count - 1)]
+        var bytes: [UInt8]?
+        if let base64 = raw.bytesBase64 {
+            bytes = try? XiaomiCrypto.bytes(fromBase64: base64)
+        }
+        return MiHttpResponse(
+            status: raw.status,
+            ok: raw.ok,
+            headers: raw.headers,
+            setCookies: raw.setCookies,
+            text: raw.text,
+            bytes: bytes
+        )
+    }
+
+    /// 临界区必须是同步方法：Swift 6 把 `NSLock.lock()/unlock()` 标为 `noasync`，
+    /// 不能在 `async` 函数体里直接调用，所以记录请求 + 匹配路由整体收进这里。
+    private func recordAndMatch(_ req: MiHttpRequest) -> (Int, ScriptedRoute)? {
         lock.lock()
+        defer { lock.unlock() }
+
         var headerPairs: [(String, MiJSON)] = []
         for (key, value) in req.headers {
             let lower = key.lowercased()
@@ -141,34 +165,13 @@ final class ScriptedTransport: MiHttpTransport, @unchecked Sendable {
             ])
         )
 
-        var matchedIndex: Int?
         for (index, route) in routes.enumerated() {
             guard req.url.contains(route.match) else { continue }
             if let method = route.method, method != req.method { continue }
-            matchedIndex = index
-            break
+            let callIndex = counters[index]
+            counters[index] += 1
+            return (callIndex, route)
         }
-        guard let index = matchedIndex else {
-            lock.unlock()
-            throw AuthError.message("unmatched request: \(req.method) \(req.url)")
-        }
-        let callIndex = counters[index]
-        counters[index] += 1
-        let route = routes[index]
-        lock.unlock()
-
-        let raw = route.responses[min(callIndex, route.responses.count - 1)]
-        var bytes: [UInt8]?
-        if let base64 = raw.bytesBase64 {
-            bytes = try? XiaomiCrypto.bytes(fromBase64: base64)
-        }
-        return MiHttpResponse(
-            status: raw.status,
-            ok: raw.ok,
-            headers: raw.headers,
-            setCookies: raw.setCookies,
-            text: raw.text,
-            bytes: bytes
-        )
+        return nil
     }
 }
