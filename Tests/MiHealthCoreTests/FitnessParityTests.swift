@@ -583,9 +583,15 @@ final class FitnessParityTests: XCTestCase {
             let preferred = FitnessTestSupport.strOpt(input["preferredMethod"])
                 .flatMap { CardioFitnessMethod(rawValue: $0) }
 
-            let resolveMaxHr: ((String) -> Double)? = maxHrByDate == nil ? nil : { date in
-                guard let maxHrByDate, case .object(let pairs) = maxHrByDate else { return 0 }
-                return FitnessTestSupport.num(pairs.first { $0.0 == date }?.1, 0)
+            // `resolveMaxHrForDate` 在 TS 侧是可选入参：未提供时用 defaultMaxHr。
+            // 导出脚本只在原用例真的提供了 resolver 时才写入条目，所以「缺失 / null / 空对象」
+            // 一律等价于「未提供」——不能把它当成一个返回 0 的 resolver。
+            let maxHrPairs: [(String, MiJSON)] = {
+                guard let maxHrByDate, case .object(let pairs) = maxHrByDate else { return [] }
+                return pairs
+            }()
+            let resolveMaxHr: ((String) -> Double)? = maxHrPairs.isEmpty ? nil : { date in
+                FitnessTestSupport.num(maxHrPairs.first { $0.0 == date }?.1, 0)
             }
 
             let actual = FitnessAnalytics.buildCardioFitnessSeries(
