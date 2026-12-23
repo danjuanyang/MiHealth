@@ -203,7 +203,7 @@ final class SyncEngineTests: XCTestCase {
                     ok: true,
                     headers: [:],
                     setCookies: [],
-                    text: "{\"code\":-1,\"message\":\"boom\"}"
+                    text: "{\"code\":-2,\"message\":\"boom\"}"
                 )
             }
             return emptyResultResponse()
@@ -227,7 +227,7 @@ final class SyncEngineTests: XCTestCase {
                 ok: true,
                 headers: [:],
                 setCookies: [],
-                text: "{\"code\":-1,\"message\":\"boom\"}"
+                text: "{\"code\":-2,\"message\":\"boom\"}"
             )
         }
         do {
