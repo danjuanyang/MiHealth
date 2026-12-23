@@ -42,7 +42,7 @@ public func discoverRegion(
                     timeoutMs: options.timeoutMs
                 )
                 do {
-                    let latest = try await client.fetchLatest(["sleep", "heart_rate", "steps"], limit: 3)
+                    let latest = try await client.fetchLatest(keys: ["sleep", "heart_rate", "steps"], limit: 3)
                     let maxTime = latest.reduce(0) { max($0, $1.time) }
                     return RegionProbe(region: region, reachable: true, maxTime: maxTime)
                 } catch {
@@ -287,7 +287,7 @@ public func pullMiFitnessBatch(
         }
         group.addTask {
             await runRowsStream("resting_latest") {
-                try await client.fetchLatest(["resting_heart_rate"], limit: isIncremental ? 7 : max(days + 5, 60))
+                try await client.fetchLatest(keys: ["resting_heart_rate"], limit: isIncremental ? 7 : max(days + 5, 60))
             }
         }
         group.addTask {
