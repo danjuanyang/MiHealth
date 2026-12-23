@@ -454,21 +454,28 @@ public final class MiDataClient: @unchecked Sendable {
         }
 
         var buckets = Array(repeating: [RawFitnessEntry](), count: chunks.count)
-        try await withThrowingTaskGroup(of: Void.self) { group in
+        try await withThrowingTaskGroup(of: [(Int, [RawFitnessEntry])].self) { group in
             for worker in 0..<min(workers, chunks.count) {
                 group.addTask {
                     var idx = worker
+                    var local: [(Int, [RawFitnessEntry])] = []
                     while idx < chunks.count {
-                        buckets[idx] = try await self.fetchAllByTime(
+                        let rows = try await self.fetchAllByTime(
                             key: key,
                             startSec: chunks[idx].0,
                             endSec: chunks[idx].1
                         )
+                        local.append((idx, rows))
                         idx += workers
                     }
+                    return local
                 }
             }
-            try await group.waitForAll()
+            for try await local in group {
+                for (idx, rows) in local {
+                    buckets[idx] = rows
+                }
+            }
         }
         return buckets.flatMap { $0 }
     }
