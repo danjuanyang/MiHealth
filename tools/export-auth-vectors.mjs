@@ -1369,6 +1369,22 @@ function normalizeValue(value, ids) {
   return value;
 }
 
+/**
+ * 递归按键排序，使序列化文本的键序与 Swift 侧 `MiJSON.jsonString()` 完全一致。
+ * 占位符按「文本首次出现顺序」编号，两侧必须先有相同的键序才可比。
+ */
+function sortKeysDeep(value) {
+  if (Array.isArray(value)) return value.map(sortKeysDeep);
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(
+      Object.keys(value)
+        .sort()
+        .map((k) => [k, sortKeysDeep(value[k])]),
+    );
+  }
+  return value;
+}
+
 function outcomeOf(fn) {
   try {
     return { kind: 'value', value: fn() };
@@ -1453,10 +1469,10 @@ async function runFlow(scenario) {
   }
 
   const ids = new Map();
-  return {
-    requests: requests.map((r) => normalizeValue(r, ids)),
-    outcomes: rawOutcomes.map((o) => normalizeValue(o, ids)),
-  };
+  // 与 Swift 侧同构：先按键排序序列化整份 {requests, outcomes}，再在文本上编号。
+  // 这样占位符编号顺序只取决于键序，不再受 JS 对象插入顺序影响。
+  const sortedText = JSON.stringify(sortKeysDeep({ requests, outcomes: rawOutcomes }));
+  return JSON.parse(normalizeText(sortedText, ids));
 }
 
 const flowVectors = [];

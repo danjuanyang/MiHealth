@@ -113,7 +113,7 @@ final class AuthFlowTests: XCTestCase {
                     }
 
                 case "sendOtp":
-                    guard let from = step["captchaFrom"]?.intValue, let pending = challenges[from] else {
+                    guard let from = step["challengeFrom"]?.intValue, let pending = challenges[from] else {
                         throw AuthError.message("flow \(name): missing challenge for sendOtp")
                     }
                     do {
@@ -133,7 +133,7 @@ final class AuthFlowTests: XCTestCase {
                     }
 
                 case "verifyOtp":
-                    guard let from = step["captchaFrom"]?.intValue, let pending = challenges[from] else {
+                    guard let from = step["challengeFrom"]?.intValue, let pending = challenges[from] else {
                         throw AuthError.message("flow \(name): missing challenge for verifyOtp")
                     }
                     do {

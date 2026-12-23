@@ -2525,48 +2525,48 @@
         }
       ],
       "expected": {
+        "outcomes": [
+          {
+            "kind": "credentials",
+            "value": {
+              "cUserId": "c_888001",
+              "deviceId": "<id1>",
+              "passToken": "pt_header",
+              "region": "cn",
+              "serviceToken": "st_ok",
+              "ssecurity": "c3NlY19zYW1wbGU=",
+              "userId": "888001"
+            }
+          }
+        ],
         "requests": [
           {
-            "method": "GET",
-            "url": "https://account.xiaomi.com/pass/serviceLogin?sid=miothealth&_json=true",
+            "body": null,
             "headers": {
               "cookie": "deviceId=<id1>",
               "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
             },
-            "body": null
+            "method": "GET",
+            "url": "https://account.xiaomi.com/pass/serviceLogin?sid=miothealth&_json=true"
           },
           {
-            "method": "POST",
-            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2",
+            "body": "sid=miothealth&hash=DE94A7926DC53BF46B17C406083A45CB&callback=https%3A%2F%2Fsts-hlth.io.mi.com%2Fhealthapp%2Fsts&qs=%3Fsid%3Dmiothealth%26_json%3Dtrue&user=user%40example.com&_json=true&_locale=en&_sign=sign_1",
             "headers": {
               "content-type": "application/x-www-form-urlencoded",
               "cookie": "deviceId=<id1>",
               "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
             },
-            "body": "sid=miothealth&hash=DE94A7926DC53BF46B17C406083A45CB&callback=https%3A%2F%2Fsts-hlth.io.mi.com%2Fhealthapp%2Fsts&qs=%3Fsid%3Dmiothealth%26_json%3Dtrue&user=user%40example.com&_json=true&_locale=en&_sign=sign_1"
+            "method": "POST",
+            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2"
           },
           {
-            "method": "GET",
-            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2/end?clientSign=gfAzkznIn%2Fhw9cgqLuQow1QbngQ%3D&_userIdNeedEncrypt=true",
+            "body": null,
             "headers": {
               "cookie": "deviceId=<id1>",
               "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
             },
-            "body": null
-          }
-        ],
-        "outcomes": [
-          {
-            "kind": "credentials",
-            "value": {
-              "userId": "888001",
-              "ssecurity": "c3NlY19zYW1wbGU=",
-              "serviceToken": "st_ok",
-              "passToken": "pt_header",
-              "deviceId": "<id1>",
-              "region": "cn",
-              "cUserId": "c_888001"
-            }
+            "method": "GET",
+            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2/end?clientSign=gfAzkznIn%2Fhw9cgqLuQow1QbngQ%3D&_userIdNeedEncrypt=true"
           }
         ]
       }
@@ -2657,76 +2657,76 @@
         }
       ],
       "expected": {
-        "requests": [
-          {
-            "method": "GET",
-            "url": "https://account.xiaomi.com/pass/serviceLogin?sid=miothealth&_json=true",
-            "headers": {
-              "cookie": "deviceId=<id1>",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": null
-          },
-          {
-            "method": "POST",
-            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2",
-            "headers": {
-              "content-type": "application/x-www-form-urlencoded",
-              "cookie": "deviceId=<id1>",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": "sid=miothealth&hash=9856E3223CA9C208255F69A5527154D8&callback=https%3A%2F%2Fsts-hlth.io.mi.com%2Fhealthapp%2Fsts&qs=%3Fsid%3Dmiothealth%26_json%3Dtrue&user=user%40example.com&_json=true&_locale=en&_sign=sign_1"
-          },
-          {
-            "method": "GET",
-            "url": "https://account.xiaomi.com/pass/getCode?icodeType=login&k=1",
-            "headers": {
-              "cookie": "deviceId=<id1>",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": null
-          },
-          {
-            "method": "POST",
-            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2",
-            "headers": {
-              "content-type": "application/x-www-form-urlencoded",
-              "cookie": "deviceId=<id1>; ick=ick_header",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": "sid=miothealth&hash=9856E3223CA9C208255F69A5527154D8&callback=https%3A%2F%2Fsts-hlth.io.mi.com%2Fhealthapp%2Fsts&qs=%3Fsid%3Dmiothealth%26_json%3Dtrue&user=user%40example.com&_json=true&_locale=en&_sign=sign_1&captCode=ABCD"
-          },
-          {
-            "method": "GET",
-            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2/end?clientSign=aj1FckROZW7DBnNHVOfrWHWkZCg%3D&_userIdNeedEncrypt=true",
-            "headers": {
-              "cookie": "deviceId=<id1>",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": null
-          }
-        ],
         "outcomes": [
           {
             "kind": "challenge",
             "value": {
-              "type": "captcha",
-              "challengeId": "<id2>",
+              "captchaImageBase64": "data:image/jpeg;base64,aGVsbG8tY2FwdGNoYQ==",
+              "challengeId": "<id1>",
               "message": "Xiaomi requires a captcha verification.",
-              "captchaImageBase64": "data:image/jpeg;base64,aGVsbG8tY2FwdGNoYQ=="
+              "type": "captcha"
             }
           },
           {
             "kind": "credentials",
             "value": {
-              "userId": "888002",
-              "ssecurity": "c3NlY19zYW1wbGU=",
-              "serviceToken": "st_ok",
+              "cUserId": "",
+              "deviceId": "<id2>",
               "passToken": "",
-              "deviceId": "<id1>",
               "region": "cn",
-              "cUserId": ""
+              "serviceToken": "st_ok",
+              "ssecurity": "c3NlY19zYW1wbGU=",
+              "userId": "888002"
             }
+          }
+        ],
+        "requests": [
+          {
+            "body": null,
+            "headers": {
+              "cookie": "deviceId=<id2>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "GET",
+            "url": "https://account.xiaomi.com/pass/serviceLogin?sid=miothealth&_json=true"
+          },
+          {
+            "body": "sid=miothealth&hash=9856E3223CA9C208255F69A5527154D8&callback=https%3A%2F%2Fsts-hlth.io.mi.com%2Fhealthapp%2Fsts&qs=%3Fsid%3Dmiothealth%26_json%3Dtrue&user=user%40example.com&_json=true&_locale=en&_sign=sign_1",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded",
+              "cookie": "deviceId=<id2>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "POST",
+            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2"
+          },
+          {
+            "body": null,
+            "headers": {
+              "cookie": "deviceId=<id2>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "GET",
+            "url": "https://account.xiaomi.com/pass/getCode?icodeType=login&k=1"
+          },
+          {
+            "body": "sid=miothealth&hash=9856E3223CA9C208255F69A5527154D8&callback=https%3A%2F%2Fsts-hlth.io.mi.com%2Fhealthapp%2Fsts&qs=%3Fsid%3Dmiothealth%26_json%3Dtrue&user=user%40example.com&_json=true&_locale=en&_sign=sign_1&captCode=ABCD",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded",
+              "cookie": "deviceId=<id2>; ick=ick_header",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "POST",
+            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2"
+          },
+          {
+            "body": null,
+            "headers": {
+              "cookie": "deviceId=<id2>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "GET",
+            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2/end?clientSign=aj1FckROZW7DBnNHVOfrWHWkZCg%3D&_userIdNeedEncrypt=true"
           }
         ]
       }
@@ -2897,141 +2897,141 @@
         }
       ],
       "expected": {
-        "requests": [
-          {
-            "method": "GET",
-            "url": "https://account.xiaomi.com/pass/serviceLogin?sid=miothealth&_json=true",
-            "headers": {
-              "cookie": "deviceId=<id1>",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": null
-          },
-          {
-            "method": "POST",
-            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2",
-            "headers": {
-              "content-type": "application/x-www-form-urlencoded",
-              "cookie": "deviceId=<id1>",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": "sid=miothealth&hash=B19F8B4865A65343110B6790F3ACACC7&callback=https%3A%2F%2Fsts-hlth.io.mi.com%2Fhealthapp%2Fsts&qs=%3Fsid%3Dmiothealth%26_json%3Dtrue&user=13800138000&_json=true&_locale=en&_sign=sign_1"
-          },
-          {
-            "method": "GET",
-            "url": "https://account.xiaomi.com/identity/authStart?context=ctx_phone_1&sid=miothealth&flag=4",
-            "headers": {
-              "cookie": "deviceId=<id1>",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": null
-          },
-          {
-            "method": "GET",
-            "url": "https://account.xiaomi.com/fe/service/identity/authStart?context=ctx_phone_1&sid=miothealth&flag=4",
-            "headers": {
-              "cookie": "deviceId=<id1>; identity_session=sess_hop1",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": null
-          },
-          {
-            "method": "GET",
-            "url": "https://account.xiaomi.com/identity/list?context=ctx_phone_1&sid=miothealth&flag=4&_locale=en_US",
-            "headers": {
-              "cookie": "deviceId=<id1>; identity_session=sess_hop2",
-              "referer": "https://account.xiaomi.com/fe/service/identity/authStart?context=ctx_phone_1&sid=miothealth&flag=4",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": null
-          },
-          {
-            "method": "GET",
-            "url": "https://account.xiaomi.com/identity/auth/verifyPhone?_flag=4&_json=true",
-            "headers": {
-              "cookie": "deviceId=<id1>; identity_session=sess_final",
-              "referer": "https://account.xiaomi.com/fe/service/identity/authStart?context=ctx_phone_1&sid=miothealth&flag=4",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": null
-          },
-          {
-            "method": "POST",
-            "url": "https://account.xiaomi.com/identity/auth/sendPhoneTicket?_dc=<ts>&sid=miothealth&context=ctx_phone_1&mask=0&_locale=en_US",
-            "headers": {
-              "content-type": "application/x-www-form-urlencoded",
-              "cookie": "deviceId=<id1>; identity_session=sess_final",
-              "referer": "https://account.xiaomi.com/fe/service/identity/verifyPhone?context=ctx_phone_1&sid=miothealth&flag=4",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS",
-              "x-requested-with": "XMLHttpRequest"
-            },
-            "body": "_flag=4&retry=0&icode=&_json=true"
-          },
-          {
-            "method": "POST",
-            "url": "https://account.xiaomi.com/identity/auth/verifyPhone?_dc=<ts>&_flag=4&_json=true&sid=miothealth&context=ctx_phone_1&mask=0&_locale=en_US",
-            "headers": {
-              "content-type": "application/x-www-form-urlencoded",
-              "cookie": "deviceId=<id1>; identity_session=sess_final",
-              "referer": "https://account.xiaomi.com/fe/service/identity/verifyPhone?context=ctx_phone_1&sid=miothealth&flag=4",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS",
-              "x-requested-with": "XMLHttpRequest"
-            },
-            "body": "_flag=4&ticket=123456&trust=true&_json=true"
-          },
-          {
-            "method": "GET",
-            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2/end?userId=888003",
-            "headers": {
-              "cookie": "deviceId=<id1>; identity_session=sess_final",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": null
-          },
-          {
-            "method": "GET",
-            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2/end?userId=888003",
-            "headers": {
-              "cookie": "deviceId=<id1>; identity_session=sess_final",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": null
-          },
-          {
-            "method": "GET",
-            "url": "https://sts-hlth.io.mi.com/healthapp/sts?p_idc=China&ticket=1",
-            "headers": {
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": null
-          }
-        ],
         "outcomes": [
           {
             "kind": "challenge",
             "value": {
-              "type": "otp",
-              "challengeId": "<id2>",
-              "channel": "phone",
               "availableChannels": [
                 "phone"
               ],
+              "challengeId": "<id1>",
+              "channel": "phone",
               "maskedTarget": "138****8000",
+              "message": "SMS verification code sent to 138****8000. Enter the 6-digit code below.",
               "notificationUrl": "https://account.xiaomi.com/identity/authStart?context=ctx_phone_1&sid=miothealth&flag=4",
-              "message": "SMS verification code sent to 138****8000. Enter the 6-digit code below."
+              "type": "otp"
             }
           },
           {
             "kind": "credentials",
             "value": {
-              "userId": "888003",
-              "ssecurity": "ssec_phone_ok",
-              "serviceToken": "st_phone",
+              "cUserId": "c_888003",
+              "deviceId": "<id2>",
               "passToken": "pt_phone_ok",
-              "deviceId": "<id1>",
               "region": "cn",
-              "cUserId": "c_888003"
+              "serviceToken": "st_phone",
+              "ssecurity": "ssec_phone_ok",
+              "userId": "888003"
             }
+          }
+        ],
+        "requests": [
+          {
+            "body": null,
+            "headers": {
+              "cookie": "deviceId=<id2>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "GET",
+            "url": "https://account.xiaomi.com/pass/serviceLogin?sid=miothealth&_json=true"
+          },
+          {
+            "body": "sid=miothealth&hash=B19F8B4865A65343110B6790F3ACACC7&callback=https%3A%2F%2Fsts-hlth.io.mi.com%2Fhealthapp%2Fsts&qs=%3Fsid%3Dmiothealth%26_json%3Dtrue&user=13800138000&_json=true&_locale=en&_sign=sign_1",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded",
+              "cookie": "deviceId=<id2>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "POST",
+            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2"
+          },
+          {
+            "body": null,
+            "headers": {
+              "cookie": "deviceId=<id2>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "GET",
+            "url": "https://account.xiaomi.com/identity/authStart?context=ctx_phone_1&sid=miothealth&flag=4"
+          },
+          {
+            "body": null,
+            "headers": {
+              "cookie": "deviceId=<id2>; identity_session=sess_hop1",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "GET",
+            "url": "https://account.xiaomi.com/fe/service/identity/authStart?context=ctx_phone_1&sid=miothealth&flag=4"
+          },
+          {
+            "body": null,
+            "headers": {
+              "cookie": "deviceId=<id2>; identity_session=sess_hop2",
+              "referer": "https://account.xiaomi.com/fe/service/identity/authStart?context=ctx_phone_1&sid=miothealth&flag=4",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "GET",
+            "url": "https://account.xiaomi.com/identity/list?context=ctx_phone_1&sid=miothealth&flag=4&_locale=en_US"
+          },
+          {
+            "body": null,
+            "headers": {
+              "cookie": "deviceId=<id2>; identity_session=sess_final",
+              "referer": "https://account.xiaomi.com/fe/service/identity/authStart?context=ctx_phone_1&sid=miothealth&flag=4",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "GET",
+            "url": "https://account.xiaomi.com/identity/auth/verifyPhone?_flag=4&_json=true"
+          },
+          {
+            "body": "_flag=4&retry=0&icode=&_json=true",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded",
+              "cookie": "deviceId=<id2>; identity_session=sess_final",
+              "referer": "https://account.xiaomi.com/fe/service/identity/verifyPhone?context=ctx_phone_1&sid=miothealth&flag=4",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS",
+              "x-requested-with": "XMLHttpRequest"
+            },
+            "method": "POST",
+            "url": "https://account.xiaomi.com/identity/auth/sendPhoneTicket?_dc=<ts>&sid=miothealth&context=ctx_phone_1&mask=0&_locale=en_US"
+          },
+          {
+            "body": "_flag=4&ticket=123456&trust=true&_json=true",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded",
+              "cookie": "deviceId=<id2>; identity_session=sess_final",
+              "referer": "https://account.xiaomi.com/fe/service/identity/verifyPhone?context=ctx_phone_1&sid=miothealth&flag=4",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS",
+              "x-requested-with": "XMLHttpRequest"
+            },
+            "method": "POST",
+            "url": "https://account.xiaomi.com/identity/auth/verifyPhone?_dc=<ts>&_flag=4&_json=true&sid=miothealth&context=ctx_phone_1&mask=0&_locale=en_US"
+          },
+          {
+            "body": null,
+            "headers": {
+              "cookie": "deviceId=<id2>; identity_session=sess_final",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "GET",
+            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2/end?userId=888003"
+          },
+          {
+            "body": null,
+            "headers": {
+              "cookie": "deviceId=<id2>; identity_session=sess_final",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "GET",
+            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2/end?userId=888003"
+          },
+          {
+            "body": null,
+            "headers": {
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "GET",
+            "url": "https://sts-hlth.io.mi.com/healthapp/sts?p_idc=China&ticket=1"
           }
         ]
       }
@@ -3174,123 +3174,123 @@
         }
       ],
       "expected": {
-        "requests": [
-          {
-            "method": "GET",
-            "url": "https://account.xiaomi.com/pass/serviceLogin?sid=miothealth&_json=true",
-            "headers": {
-              "cookie": "deviceId=<id1>",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": null
-          },
-          {
-            "method": "POST",
-            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2",
-            "headers": {
-              "content-type": "application/x-www-form-urlencoded",
-              "cookie": "deviceId=<id1>",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": "sid=miothealth&hash=71E0DE5A596B7022B8B78136365F7634&callback=https%3A%2F%2Fsts-hlth.io.mi.com%2Fhealthapp%2Fsts&qs=%3Fsid%3Dmiothealth%26_json%3Dtrue&user=user%40example.com&_json=true&_locale=en&_sign=sign_1"
-          },
-          {
-            "method": "GET",
-            "url": "https://account.xiaomi.com/identity/authStart?context=ctx_email_1&sid=miothealth",
-            "headers": {
-              "cookie": "deviceId=<id1>",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": null
-          },
-          {
-            "method": "GET",
-            "url": "https://account.xiaomi.com/identity/list?context=ctx_email_1&sid=miothealth&_locale=en_US",
-            "headers": {
-              "cookie": "deviceId=<id1>",
-              "referer": "https://account.xiaomi.com/identity/authStart?context=ctx_email_1&sid=miothealth",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": null
-          },
-          {
-            "method": "GET",
-            "url": "https://account.xiaomi.com/identity/auth/verifyEmail?_flag=8&_json=true",
-            "headers": {
-              "cookie": "deviceId=<id1>",
-              "referer": "https://account.xiaomi.com/identity/authStart?context=ctx_email_1&sid=miothealth",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": null
-          },
-          {
-            "method": "POST",
-            "url": "https://account.xiaomi.com/identity/auth/sendEmailTicket?_dc=<ts>&sid=miothealth&context=ctx_email_1&mask=0&_locale=en_US",
-            "headers": {
-              "content-type": "application/x-www-form-urlencoded",
-              "cookie": "deviceId=<id1>",
-              "referer": "https://account.xiaomi.com/identity/verifyEmail?context=ctx_email_1&sid=miothealth",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS",
-              "x-requested-with": "XMLHttpRequest"
-            },
-            "body": "_flag=8&retry=0&icode=&_json=true"
-          },
-          {
-            "method": "POST",
-            "url": "https://account.xiaomi.com/identity/auth/verifyEmail?_dc=<ts>&_flag=8&_json=true&sid=miothealth&context=ctx_email_1&mask=0&_locale=en_US",
-            "headers": {
-              "content-type": "application/x-www-form-urlencoded",
-              "cookie": "deviceId=<id1>",
-              "referer": "https://account.xiaomi.com/identity/verifyEmail?context=ctx_email_1&sid=miothealth",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS",
-              "x-requested-with": "XMLHttpRequest"
-            },
-            "body": "_flag=8&ticket=654321&trust=true&_json=true"
-          },
-          {
-            "method": "GET",
-            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2/end?userId=888004",
-            "headers": {
-              "cookie": "deviceId=<id1>",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": null
-          },
-          {
-            "method": "GET",
-            "url": "https://sts-hlth.io.mi.com/healthapp/sts?p_idc=Singapore&ticket=2",
-            "headers": {
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": null
-          }
-        ],
         "outcomes": [
           {
             "kind": "challenge",
             "value": {
-              "type": "otp",
-              "challengeId": "<id2>",
-              "channel": "email",
               "availableChannels": [
                 "email"
               ],
+              "challengeId": "<id1>",
+              "channel": "email",
               "maskedTarget": "u***@e.com",
+              "message": "Verification code sent to u***@e.com. Enter the 6-digit code below.",
               "notificationUrl": "https://account.xiaomi.com/identity/authStart?context=ctx_email_1&sid=miothealth",
-              "message": "Verification code sent to u***@e.com. Enter the 6-digit code below."
+              "type": "otp"
             }
           },
           {
             "kind": "credentials",
             "value": {
-              "userId": "888004",
-              "ssecurity": "ssec_email_ok",
-              "serviceToken": "st_email",
+              "cUserId": "",
+              "deviceId": "<id2>",
               "passToken": "pt_email_ok",
-              "deviceId": "<id1>",
               "region": "sg",
-              "cUserId": ""
+              "serviceToken": "st_email",
+              "ssecurity": "ssec_email_ok",
+              "userId": "888004"
             }
+          }
+        ],
+        "requests": [
+          {
+            "body": null,
+            "headers": {
+              "cookie": "deviceId=<id2>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "GET",
+            "url": "https://account.xiaomi.com/pass/serviceLogin?sid=miothealth&_json=true"
+          },
+          {
+            "body": "sid=miothealth&hash=71E0DE5A596B7022B8B78136365F7634&callback=https%3A%2F%2Fsts-hlth.io.mi.com%2Fhealthapp%2Fsts&qs=%3Fsid%3Dmiothealth%26_json%3Dtrue&user=user%40example.com&_json=true&_locale=en&_sign=sign_1",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded",
+              "cookie": "deviceId=<id2>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "POST",
+            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2"
+          },
+          {
+            "body": null,
+            "headers": {
+              "cookie": "deviceId=<id2>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "GET",
+            "url": "https://account.xiaomi.com/identity/authStart?context=ctx_email_1&sid=miothealth"
+          },
+          {
+            "body": null,
+            "headers": {
+              "cookie": "deviceId=<id2>",
+              "referer": "https://account.xiaomi.com/identity/authStart?context=ctx_email_1&sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "GET",
+            "url": "https://account.xiaomi.com/identity/list?context=ctx_email_1&sid=miothealth&_locale=en_US"
+          },
+          {
+            "body": null,
+            "headers": {
+              "cookie": "deviceId=<id2>",
+              "referer": "https://account.xiaomi.com/identity/authStart?context=ctx_email_1&sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "GET",
+            "url": "https://account.xiaomi.com/identity/auth/verifyEmail?_flag=8&_json=true"
+          },
+          {
+            "body": "_flag=8&retry=0&icode=&_json=true",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded",
+              "cookie": "deviceId=<id2>",
+              "referer": "https://account.xiaomi.com/identity/verifyEmail?context=ctx_email_1&sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS",
+              "x-requested-with": "XMLHttpRequest"
+            },
+            "method": "POST",
+            "url": "https://account.xiaomi.com/identity/auth/sendEmailTicket?_dc=<ts>&sid=miothealth&context=ctx_email_1&mask=0&_locale=en_US"
+          },
+          {
+            "body": "_flag=8&ticket=654321&trust=true&_json=true",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded",
+              "cookie": "deviceId=<id2>",
+              "referer": "https://account.xiaomi.com/identity/verifyEmail?context=ctx_email_1&sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS",
+              "x-requested-with": "XMLHttpRequest"
+            },
+            "method": "POST",
+            "url": "https://account.xiaomi.com/identity/auth/verifyEmail?_dc=<ts>&_flag=8&_json=true&sid=miothealth&context=ctx_email_1&mask=0&_locale=en_US"
+          },
+          {
+            "body": null,
+            "headers": {
+              "cookie": "deviceId=<id2>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "GET",
+            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2/end?userId=888004"
+          },
+          {
+            "body": null,
+            "headers": {
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "GET",
+            "url": "https://sts-hlth.io.mi.com/healthapp/sts?p_idc=Singapore&ticket=2"
           }
         ]
       }
@@ -3414,162 +3414,162 @@
         }
       ],
       "expected": {
-        "requests": [
-          {
-            "method": "GET",
-            "url": "https://account.xiaomi.com/pass/serviceLogin?sid=miothealth&_json=true",
-            "headers": {
-              "cookie": "deviceId=<id1>",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": null
-          },
-          {
-            "method": "POST",
-            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2",
-            "headers": {
-              "content-type": "application/x-www-form-urlencoded",
-              "cookie": "deviceId=<id1>",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": "sid=miothealth&hash=84370C680CDDFDBB99846993A814859F&callback=https%3A%2F%2Fsts-hlth.io.mi.com%2Fhealthapp%2Fsts&qs=%3Fsid%3Dmiothealth%26_json%3Dtrue&user=13800138000&_json=true&_locale=en&_sign=sign_1"
-          },
-          {
-            "method": "GET",
-            "url": "https://account.xiaomi.com/identity/authStart?context=ctx_fb&sid=miothealth",
-            "headers": {
-              "cookie": "deviceId=<id1>",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": null
-          },
-          {
-            "method": "GET",
-            "url": "https://account.xiaomi.com/identity/list?context=ctx_fb&sid=miothealth&_locale=en_US",
-            "headers": {
-              "cookie": "deviceId=<id1>",
-              "referer": "https://account.xiaomi.com/identity/authStart?context=ctx_fb&sid=miothealth",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": null
-          },
-          {
-            "method": "GET",
-            "url": "https://account.xiaomi.com/identity/auth/verifyPhone?_flag=4&_json=true",
-            "headers": {
-              "cookie": "deviceId=<id1>",
-              "referer": "https://account.xiaomi.com/identity/authStart?context=ctx_fb&sid=miothealth",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": null
-          },
-          {
-            "method": "POST",
-            "url": "https://account.xiaomi.com/identity/auth/sendPhoneTicket?_dc=<ts>&sid=miothealth&context=ctx_fb&mask=0&_locale=en_US",
-            "headers": {
-              "content-type": "application/x-www-form-urlencoded",
-              "cookie": "deviceId=<id1>",
-              "referer": "https://account.xiaomi.com/identity/verifyPhone?context=ctx_fb&sid=miothealth",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS",
-              "x-requested-with": "XMLHttpRequest"
-            },
-            "body": "_flag=4&retry=0&icode=&_json=true"
-          },
-          {
-            "method": "GET",
-            "url": "https://account.xiaomi.com/identity/auth/verifyEmail?_flag=8&_json=true",
-            "headers": {
-              "cookie": "deviceId=<id1>",
-              "referer": "https://account.xiaomi.com/identity/authStart?context=ctx_fb&sid=miothealth",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": null
-          },
-          {
-            "method": "POST",
-            "url": "https://account.xiaomi.com/identity/auth/sendEmailTicket?_dc=<ts>&sid=miothealth&context=ctx_fb&mask=0&_locale=en_US",
-            "headers": {
-              "content-type": "application/x-www-form-urlencoded",
-              "cookie": "deviceId=<id1>",
-              "referer": "https://account.xiaomi.com/identity/verifyEmail?context=ctx_fb&sid=miothealth",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS",
-              "x-requested-with": "XMLHttpRequest"
-            },
-            "body": "_flag=8&retry=0&icode=&_json=true"
-          },
-          {
-            "method": "GET",
-            "url": "https://account.xiaomi.com/identity/auth/verifyPhone?_flag=4&_json=true",
-            "headers": {
-              "cookie": "deviceId=<id1>",
-              "referer": "https://account.xiaomi.com/identity/authStart?context=ctx_fb&sid=miothealth",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": null
-          },
-          {
-            "method": "POST",
-            "url": "https://account.xiaomi.com/identity/auth/sendPhoneTicket?_dc=<ts>&sid=miothealth&context=ctx_fb&mask=0&_locale=en_US",
-            "headers": {
-              "content-type": "application/x-www-form-urlencoded",
-              "cookie": "deviceId=<id1>",
-              "referer": "https://account.xiaomi.com/identity/verifyPhone?context=ctx_fb&sid=miothealth",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS",
-              "x-requested-with": "XMLHttpRequest"
-            },
-            "body": "_flag=4&retry=1&icode=&_json=true"
-          },
-          {
-            "method": "GET",
-            "url": "https://account.xiaomi.com/identity/auth/verifyEmail?_flag=8&_json=true",
-            "headers": {
-              "cookie": "deviceId=<id1>",
-              "referer": "https://account.xiaomi.com/identity/authStart?context=ctx_fb&sid=miothealth",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": null
-          },
-          {
-            "method": "POST",
-            "url": "https://account.xiaomi.com/identity/auth/sendEmailTicket?_dc=<ts>&sid=miothealth&context=ctx_fb&mask=0&_locale=en_US",
-            "headers": {
-              "content-type": "application/x-www-form-urlencoded",
-              "cookie": "deviceId=<id1>",
-              "referer": "https://account.xiaomi.com/identity/verifyEmail?context=ctx_fb&sid=miothealth",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS",
-              "x-requested-with": "XMLHttpRequest"
-            },
-            "body": "_flag=8&retry=1&icode=&_json=true"
-          }
-        ],
         "outcomes": [
           {
             "kind": "challenge",
             "value": {
-              "type": "otp",
-              "challengeId": "<id2>",
-              "channel": "email",
               "availableChannels": [
                 "phone",
                 "email"
               ],
+              "challengeId": "<id1>",
+              "channel": "email",
               "maskedTarget": "u***@e.com",
+              "message": "Verification code sent to u***@e.com. Enter the 6-digit code below.",
               "notificationUrl": "https://account.xiaomi.com/identity/authStart?context=ctx_fb&sid=miothealth",
-              "message": "Verification code sent to u***@e.com. Enter the 6-digit code below."
+              "type": "otp"
             }
           },
           {
             "kind": "sendOtp",
             "value": {
-              "channel": "email",
               "availableChannels": [
                 "phone",
                 "email"
               ],
+              "channel": "email",
               "maskedTarget": "u***@e.com",
-              "sent": true,
-              "message": "Verification code sent to u***@e.com. Enter the 6-digit code below."
+              "message": "Verification code sent to u***@e.com. Enter the 6-digit code below.",
+              "sent": true
             }
+          }
+        ],
+        "requests": [
+          {
+            "body": null,
+            "headers": {
+              "cookie": "deviceId=<id2>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "GET",
+            "url": "https://account.xiaomi.com/pass/serviceLogin?sid=miothealth&_json=true"
+          },
+          {
+            "body": "sid=miothealth&hash=84370C680CDDFDBB99846993A814859F&callback=https%3A%2F%2Fsts-hlth.io.mi.com%2Fhealthapp%2Fsts&qs=%3Fsid%3Dmiothealth%26_json%3Dtrue&user=13800138000&_json=true&_locale=en&_sign=sign_1",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded",
+              "cookie": "deviceId=<id2>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "POST",
+            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2"
+          },
+          {
+            "body": null,
+            "headers": {
+              "cookie": "deviceId=<id2>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "GET",
+            "url": "https://account.xiaomi.com/identity/authStart?context=ctx_fb&sid=miothealth"
+          },
+          {
+            "body": null,
+            "headers": {
+              "cookie": "deviceId=<id2>",
+              "referer": "https://account.xiaomi.com/identity/authStart?context=ctx_fb&sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "GET",
+            "url": "https://account.xiaomi.com/identity/list?context=ctx_fb&sid=miothealth&_locale=en_US"
+          },
+          {
+            "body": null,
+            "headers": {
+              "cookie": "deviceId=<id2>",
+              "referer": "https://account.xiaomi.com/identity/authStart?context=ctx_fb&sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "GET",
+            "url": "https://account.xiaomi.com/identity/auth/verifyPhone?_flag=4&_json=true"
+          },
+          {
+            "body": "_flag=4&retry=0&icode=&_json=true",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded",
+              "cookie": "deviceId=<id2>",
+              "referer": "https://account.xiaomi.com/identity/verifyPhone?context=ctx_fb&sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS",
+              "x-requested-with": "XMLHttpRequest"
+            },
+            "method": "POST",
+            "url": "https://account.xiaomi.com/identity/auth/sendPhoneTicket?_dc=<ts>&sid=miothealth&context=ctx_fb&mask=0&_locale=en_US"
+          },
+          {
+            "body": null,
+            "headers": {
+              "cookie": "deviceId=<id2>",
+              "referer": "https://account.xiaomi.com/identity/authStart?context=ctx_fb&sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "GET",
+            "url": "https://account.xiaomi.com/identity/auth/verifyEmail?_flag=8&_json=true"
+          },
+          {
+            "body": "_flag=8&retry=0&icode=&_json=true",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded",
+              "cookie": "deviceId=<id2>",
+              "referer": "https://account.xiaomi.com/identity/verifyEmail?context=ctx_fb&sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS",
+              "x-requested-with": "XMLHttpRequest"
+            },
+            "method": "POST",
+            "url": "https://account.xiaomi.com/identity/auth/sendEmailTicket?_dc=<ts>&sid=miothealth&context=ctx_fb&mask=0&_locale=en_US"
+          },
+          {
+            "body": null,
+            "headers": {
+              "cookie": "deviceId=<id2>",
+              "referer": "https://account.xiaomi.com/identity/authStart?context=ctx_fb&sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "GET",
+            "url": "https://account.xiaomi.com/identity/auth/verifyPhone?_flag=4&_json=true"
+          },
+          {
+            "body": "_flag=4&retry=1&icode=&_json=true",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded",
+              "cookie": "deviceId=<id2>",
+              "referer": "https://account.xiaomi.com/identity/verifyPhone?context=ctx_fb&sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS",
+              "x-requested-with": "XMLHttpRequest"
+            },
+            "method": "POST",
+            "url": "https://account.xiaomi.com/identity/auth/sendPhoneTicket?_dc=<ts>&sid=miothealth&context=ctx_fb&mask=0&_locale=en_US"
+          },
+          {
+            "body": null,
+            "headers": {
+              "cookie": "deviceId=<id2>",
+              "referer": "https://account.xiaomi.com/identity/authStart?context=ctx_fb&sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "GET",
+            "url": "https://account.xiaomi.com/identity/auth/verifyEmail?_flag=8&_json=true"
+          },
+          {
+            "body": "_flag=8&retry=1&icode=&_json=true",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded",
+              "cookie": "deviceId=<id2>",
+              "referer": "https://account.xiaomi.com/identity/verifyEmail?context=ctx_fb&sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS",
+              "x-requested-with": "XMLHttpRequest"
+            },
+            "method": "POST",
+            "url": "https://account.xiaomi.com/identity/auth/sendEmailTicket?_dc=<ts>&sid=miothealth&context=ctx_fb&mask=0&_locale=en_US"
           }
         ]
       }
@@ -3724,140 +3724,140 @@
         }
       ],
       "expected": {
-        "requests": [
-          {
-            "method": "GET",
-            "url": "https://account.xiaomi.com/pass/serviceLogin?sid=miothealth&_json=true",
-            "headers": {
-              "cookie": "deviceId=<id1>",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": null
-          },
-          {
-            "method": "POST",
-            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2",
-            "headers": {
-              "content-type": "application/x-www-form-urlencoded",
-              "cookie": "deviceId=<id1>",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": "sid=miothealth&hash=4F03E86304EFE9591EE2DA39A3D65FFF&callback=https%3A%2F%2Fsts-hlth.io.mi.com%2Fhealthapp%2Fsts&qs=%3Fsid%3Dmiothealth%26_json%3Dtrue&user=user%40example.com&_json=true&_locale=en&_sign=sign_1"
-          },
-          {
-            "method": "GET",
-            "url": "https://account.xiaomi.com/identity/authStart?context=ctx_retry&sid=miothealth",
-            "headers": {
-              "cookie": "deviceId=<id1>",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": null
-          },
-          {
-            "method": "GET",
-            "url": "https://account.xiaomi.com/identity/list?context=ctx_retry&sid=miothealth&_locale=en_US",
-            "headers": {
-              "cookie": "deviceId=<id1>",
-              "referer": "https://account.xiaomi.com/identity/authStart?context=ctx_retry&sid=miothealth",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": null
-          },
-          {
-            "method": "GET",
-            "url": "https://account.xiaomi.com/identity/auth/verifyEmail?_flag=8&_json=true",
-            "headers": {
-              "cookie": "deviceId=<id1>",
-              "referer": "https://account.xiaomi.com/identity/authStart?context=ctx_retry&sid=miothealth",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": null
-          },
-          {
-            "method": "POST",
-            "url": "https://account.xiaomi.com/identity/auth/sendEmailTicket?_dc=<ts>&sid=miothealth&context=ctx_retry&mask=0&_locale=en_US",
-            "headers": {
-              "content-type": "application/x-www-form-urlencoded",
-              "cookie": "deviceId=<id1>",
-              "referer": "https://account.xiaomi.com/identity/verifyEmail?context=ctx_retry&sid=miothealth",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS",
-              "x-requested-with": "XMLHttpRequest"
-            },
-            "body": "_flag=8&retry=0&icode=&_json=true"
-          },
-          {
-            "method": "POST",
-            "url": "https://account.xiaomi.com/identity/auth/verifyEmail?_dc=<ts>&_flag=8&_json=true&sid=miothealth&context=ctx_retry&mask=0&_locale=en_US",
-            "headers": {
-              "content-type": "application/x-www-form-urlencoded",
-              "cookie": "deviceId=<id1>",
-              "referer": "https://account.xiaomi.com/identity/verifyEmail?context=ctx_retry&sid=miothealth",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS",
-              "x-requested-with": "XMLHttpRequest"
-            },
-            "body": "_flag=8&ticket=000000&trust=true&_json=true"
-          },
-          {
-            "method": "POST",
-            "url": "https://account.xiaomi.com/identity/auth/verifyEmail?_dc=<ts>&_flag=8&_json=true&sid=miothealth&context=ctx_retry&mask=0&_locale=en_US",
-            "headers": {
-              "content-type": "application/x-www-form-urlencoded",
-              "cookie": "deviceId=<id1>",
-              "referer": "https://account.xiaomi.com/identity/verifyEmail?context=ctx_retry&sid=miothealth",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS",
-              "x-requested-with": "XMLHttpRequest"
-            },
-            "body": "_flag=8&ticket=111111&trust=true&_json=true"
-          },
-          {
-            "method": "GET",
-            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2/end?userId=888006",
-            "headers": {
-              "cookie": "deviceId=<id1>",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": null
-          },
-          {
-            "method": "GET",
-            "url": "https://sts-hlth.io.mi.com/healthapp/sts?p_idc=China&ticket=3",
-            "headers": {
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": null
-          }
-        ],
         "outcomes": [
           {
             "kind": "challenge",
             "value": {
-              "type": "otp",
-              "challengeId": "<id2>",
-              "channel": "email",
               "availableChannels": [
                 "email"
               ],
+              "challengeId": "<id1>",
+              "channel": "email",
               "maskedTarget": "u***@e.com",
+              "message": "Verification code sent to u***@e.com. Enter the 6-digit code below.",
               "notificationUrl": "https://account.xiaomi.com/identity/authStart?context=ctx_retry&sid=miothealth",
-              "message": "Verification code sent to u***@e.com. Enter the 6-digit code below."
+              "type": "otp"
             }
           },
           {
             "kind": "error",
-            "name": "Error",
-            "message": "验证码错误 (code 70014)"
+            "message": "验证码错误 (code 70014)",
+            "name": "Error"
           },
           {
             "kind": "credentials",
             "value": {
-              "userId": "888006",
-              "ssecurity": "ssec_retry",
-              "serviceToken": "st_retry",
+              "cUserId": "",
+              "deviceId": "<id2>",
               "passToken": "pt_retry",
-              "deviceId": "<id1>",
               "region": "cn",
-              "cUserId": ""
+              "serviceToken": "st_retry",
+              "ssecurity": "ssec_retry",
+              "userId": "888006"
             }
+          }
+        ],
+        "requests": [
+          {
+            "body": null,
+            "headers": {
+              "cookie": "deviceId=<id2>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "GET",
+            "url": "https://account.xiaomi.com/pass/serviceLogin?sid=miothealth&_json=true"
+          },
+          {
+            "body": "sid=miothealth&hash=4F03E86304EFE9591EE2DA39A3D65FFF&callback=https%3A%2F%2Fsts-hlth.io.mi.com%2Fhealthapp%2Fsts&qs=%3Fsid%3Dmiothealth%26_json%3Dtrue&user=user%40example.com&_json=true&_locale=en&_sign=sign_1",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded",
+              "cookie": "deviceId=<id2>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "POST",
+            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2"
+          },
+          {
+            "body": null,
+            "headers": {
+              "cookie": "deviceId=<id2>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "GET",
+            "url": "https://account.xiaomi.com/identity/authStart?context=ctx_retry&sid=miothealth"
+          },
+          {
+            "body": null,
+            "headers": {
+              "cookie": "deviceId=<id2>",
+              "referer": "https://account.xiaomi.com/identity/authStart?context=ctx_retry&sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "GET",
+            "url": "https://account.xiaomi.com/identity/list?context=ctx_retry&sid=miothealth&_locale=en_US"
+          },
+          {
+            "body": null,
+            "headers": {
+              "cookie": "deviceId=<id2>",
+              "referer": "https://account.xiaomi.com/identity/authStart?context=ctx_retry&sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "GET",
+            "url": "https://account.xiaomi.com/identity/auth/verifyEmail?_flag=8&_json=true"
+          },
+          {
+            "body": "_flag=8&retry=0&icode=&_json=true",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded",
+              "cookie": "deviceId=<id2>",
+              "referer": "https://account.xiaomi.com/identity/verifyEmail?context=ctx_retry&sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS",
+              "x-requested-with": "XMLHttpRequest"
+            },
+            "method": "POST",
+            "url": "https://account.xiaomi.com/identity/auth/sendEmailTicket?_dc=<ts>&sid=miothealth&context=ctx_retry&mask=0&_locale=en_US"
+          },
+          {
+            "body": "_flag=8&ticket=000000&trust=true&_json=true",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded",
+              "cookie": "deviceId=<id2>",
+              "referer": "https://account.xiaomi.com/identity/verifyEmail?context=ctx_retry&sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS",
+              "x-requested-with": "XMLHttpRequest"
+            },
+            "method": "POST",
+            "url": "https://account.xiaomi.com/identity/auth/verifyEmail?_dc=<ts>&_flag=8&_json=true&sid=miothealth&context=ctx_retry&mask=0&_locale=en_US"
+          },
+          {
+            "body": "_flag=8&ticket=111111&trust=true&_json=true",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded",
+              "cookie": "deviceId=<id2>",
+              "referer": "https://account.xiaomi.com/identity/verifyEmail?context=ctx_retry&sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS",
+              "x-requested-with": "XMLHttpRequest"
+            },
+            "method": "POST",
+            "url": "https://account.xiaomi.com/identity/auth/verifyEmail?_dc=<ts>&_flag=8&_json=true&sid=miothealth&context=ctx_retry&mask=0&_locale=en_US"
+          },
+          {
+            "body": null,
+            "headers": {
+              "cookie": "deviceId=<id2>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "GET",
+            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2/end?userId=888006"
+          },
+          {
+            "body": null,
+            "headers": {
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "GET",
+            "url": "https://sts-hlth.io.mi.com/healthapp/sts?p_idc=China&ticket=3"
           }
         ]
       }
@@ -3994,127 +3994,127 @@
         }
       ],
       "expected": {
-        "requests": [
-          {
-            "method": "GET",
-            "url": "https://account.xiaomi.com/pass/serviceLogin?sid=miothealth&_json=true",
-            "headers": {
-              "cookie": "deviceId=<id1>",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": null
-          },
-          {
-            "method": "POST",
-            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2",
-            "headers": {
-              "content-type": "application/x-www-form-urlencoded",
-              "cookie": "deviceId=<id1>",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": "sid=miothealth&hash=54C72579B6B261DB6160161A1C5B1221&callback=https%3A%2F%2Fsts-hlth.io.mi.com%2Fhealthapp%2Fsts&qs=%3Fsid%3Dmiothealth%26_json%3Dtrue&user=user%40example.com&_json=true&_locale=en&_sign=sign_1"
-          },
-          {
-            "method": "GET",
-            "url": "https://account.xiaomi.com/identity/authStart?context=ctx_sec&sid=miothealth",
-            "headers": {
-              "cookie": "deviceId=<id1>",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": null
-          },
-          {
-            "method": "GET",
-            "url": "https://account.xiaomi.com/identity/list?context=ctx_sec&sid=miothealth&_locale=en_US",
-            "headers": {
-              "cookie": "deviceId=<id1>",
-              "referer": "https://account.xiaomi.com/identity/authStart?context=ctx_sec&sid=miothealth",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": null
-          },
-          {
-            "method": "GET",
-            "url": "https://account.xiaomi.com/identity/auth/verifyEmail?_flag=8&_json=true",
-            "headers": {
-              "cookie": "deviceId=<id1>",
-              "referer": "https://account.xiaomi.com/identity/authStart?context=ctx_sec&sid=miothealth",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": null
-          },
-          {
-            "method": "POST",
-            "url": "https://account.xiaomi.com/identity/auth/sendEmailTicket?_dc=<ts>&sid=miothealth&context=ctx_sec&mask=0&_locale=en_US",
-            "headers": {
-              "content-type": "application/x-www-form-urlencoded",
-              "cookie": "deviceId=<id1>",
-              "referer": "https://account.xiaomi.com/identity/verifyEmail?context=ctx_sec&sid=miothealth",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS",
-              "x-requested-with": "XMLHttpRequest"
-            },
-            "body": "_flag=8&retry=0&icode=&_json=true"
-          },
-          {
-            "method": "POST",
-            "url": "https://account.xiaomi.com/identity/auth/verifyEmail?_dc=<ts>&_flag=8&_json=true&sid=miothealth&context=ctx_sec&mask=0&_locale=en_US",
-            "headers": {
-              "content-type": "application/x-www-form-urlencoded",
-              "cookie": "deviceId=<id1>",
-              "referer": "https://account.xiaomi.com/identity/verifyEmail?context=ctx_sec&sid=miothealth",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS",
-              "x-requested-with": "XMLHttpRequest"
-            },
-            "body": "_flag=8&ticket=222222&trust=true&_json=true"
-          },
-          {
-            "method": "GET",
-            "url": "https://account.xiaomi.com/fe/service/setEmail?x=1",
-            "headers": {
-              "cookie": "deviceId=<id1>",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": null
-          },
-          {
-            "method": "GET",
-            "url": "https://account.xiaomi.com/pass/serviceLogin?sid=miothealth&_json=true&callback=https%3A%2F%2Fsts-hlth.io.mi.com%2Fhealthapp%2Fsts&d=<id1>",
-            "headers": {
-              "cookie": "deviceId=<id1>",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": null
-          },
-          {
-            "method": "POST",
-            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2",
-            "headers": {
-              "content-type": "application/x-www-form-urlencoded",
-              "cookie": "deviceId=<id1>",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": "sid=miothealth&hash=54C72579B6B261DB6160161A1C5B1221&callback=&qs=&user=user%40example.com&_json=true&_locale=en"
-          }
-        ],
         "outcomes": [
           {
             "kind": "challenge",
             "value": {
-              "type": "otp",
-              "challengeId": "<id2>",
-              "channel": "email",
               "availableChannels": [
                 "email"
               ],
+              "challengeId": "<id1>",
+              "channel": "email",
               "maskedTarget": "u***@e.com",
+              "message": "Verification code sent to u***@e.com. Enter the 6-digit code below.",
               "notificationUrl": "https://account.xiaomi.com/identity/authStart?context=ctx_sec&sid=miothealth",
-              "message": "Verification code sent to u***@e.com. Enter the 6-digit code below."
+              "type": "otp"
             }
           },
           {
             "kind": "error",
-            "name": "Error",
-            "message": "Xiaomi requires completing account security setup (such as binding a recovery email) before signing in. Please sign in once at account.xiaomi.com, finish the prompt, and then sign in here again."
+            "message": "Xiaomi requires completing account security setup (such as binding a recovery email) before signing in. Please sign in once at account.xiaomi.com, finish the prompt, and then sign in here again.",
+            "name": "Error"
+          }
+        ],
+        "requests": [
+          {
+            "body": null,
+            "headers": {
+              "cookie": "deviceId=<id2>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "GET",
+            "url": "https://account.xiaomi.com/pass/serviceLogin?sid=miothealth&_json=true"
+          },
+          {
+            "body": "sid=miothealth&hash=54C72579B6B261DB6160161A1C5B1221&callback=https%3A%2F%2Fsts-hlth.io.mi.com%2Fhealthapp%2Fsts&qs=%3Fsid%3Dmiothealth%26_json%3Dtrue&user=user%40example.com&_json=true&_locale=en&_sign=sign_1",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded",
+              "cookie": "deviceId=<id2>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "POST",
+            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2"
+          },
+          {
+            "body": null,
+            "headers": {
+              "cookie": "deviceId=<id2>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "GET",
+            "url": "https://account.xiaomi.com/identity/authStart?context=ctx_sec&sid=miothealth"
+          },
+          {
+            "body": null,
+            "headers": {
+              "cookie": "deviceId=<id2>",
+              "referer": "https://account.xiaomi.com/identity/authStart?context=ctx_sec&sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "GET",
+            "url": "https://account.xiaomi.com/identity/list?context=ctx_sec&sid=miothealth&_locale=en_US"
+          },
+          {
+            "body": null,
+            "headers": {
+              "cookie": "deviceId=<id2>",
+              "referer": "https://account.xiaomi.com/identity/authStart?context=ctx_sec&sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "GET",
+            "url": "https://account.xiaomi.com/identity/auth/verifyEmail?_flag=8&_json=true"
+          },
+          {
+            "body": "_flag=8&retry=0&icode=&_json=true",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded",
+              "cookie": "deviceId=<id2>",
+              "referer": "https://account.xiaomi.com/identity/verifyEmail?context=ctx_sec&sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS",
+              "x-requested-with": "XMLHttpRequest"
+            },
+            "method": "POST",
+            "url": "https://account.xiaomi.com/identity/auth/sendEmailTicket?_dc=<ts>&sid=miothealth&context=ctx_sec&mask=0&_locale=en_US"
+          },
+          {
+            "body": "_flag=8&ticket=222222&trust=true&_json=true",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded",
+              "cookie": "deviceId=<id2>",
+              "referer": "https://account.xiaomi.com/identity/verifyEmail?context=ctx_sec&sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS",
+              "x-requested-with": "XMLHttpRequest"
+            },
+            "method": "POST",
+            "url": "https://account.xiaomi.com/identity/auth/verifyEmail?_dc=<ts>&_flag=8&_json=true&sid=miothealth&context=ctx_sec&mask=0&_locale=en_US"
+          },
+          {
+            "body": null,
+            "headers": {
+              "cookie": "deviceId=<id2>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "GET",
+            "url": "https://account.xiaomi.com/fe/service/setEmail?x=1"
+          },
+          {
+            "body": null,
+            "headers": {
+              "cookie": "deviceId=<id2>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "GET",
+            "url": "https://account.xiaomi.com/pass/serviceLogin?sid=miothealth&_json=true&callback=https%3A%2F%2Fsts-hlth.io.mi.com%2Fhealthapp%2Fsts&d=<id2>"
+          },
+          {
+            "body": "sid=miothealth&hash=54C72579B6B261DB6160161A1C5B1221&callback=&qs=&user=user%40example.com&_json=true&_locale=en",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded",
+              "cookie": "deviceId=<id2>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "POST",
+            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2"
           }
         ]
       }
@@ -4171,41 +4171,41 @@
         }
       ],
       "expected": {
+        "outcomes": [
+          {
+            "kind": "error",
+            "message": "Blocked unexpected STS redirect host: evil.example.com",
+            "name": "Error"
+          }
+        ],
         "requests": [
           {
-            "method": "GET",
-            "url": "https://account.xiaomi.com/pass/serviceLogin?sid=miothealth&_json=true",
+            "body": null,
             "headers": {
               "cookie": "deviceId=<id1>",
               "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
             },
-            "body": null
+            "method": "GET",
+            "url": "https://account.xiaomi.com/pass/serviceLogin?sid=miothealth&_json=true"
           },
           {
-            "method": "POST",
-            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2",
+            "body": "sid=miothealth&hash=5176A9232C4664310DADDEEBF797682D&callback=https%3A%2F%2Fsts-hlth.io.mi.com%2Fhealthapp%2Fsts&qs=%3Fsid%3Dmiothealth%26_json%3Dtrue&user=user%40example.com&_json=true&_locale=en&_sign=sign_1",
             "headers": {
               "content-type": "application/x-www-form-urlencoded",
               "cookie": "deviceId=<id1>",
               "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
             },
-            "body": "sid=miothealth&hash=5176A9232C4664310DADDEEBF797682D&callback=https%3A%2F%2Fsts-hlth.io.mi.com%2Fhealthapp%2Fsts&qs=%3Fsid%3Dmiothealth%26_json%3Dtrue&user=user%40example.com&_json=true&_locale=en&_sign=sign_1"
+            "method": "POST",
+            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2"
           },
           {
-            "method": "GET",
-            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2/end?clientSign=lYDt1C6YfjkQe1MUYq8mKSDkRWY%3D&_userIdNeedEncrypt=true",
+            "body": null,
             "headers": {
               "cookie": "deviceId=<id1>",
               "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
             },
-            "body": null
-          }
-        ],
-        "outcomes": [
-          {
-            "kind": "error",
-            "name": "Error",
-            "message": "Blocked unexpected STS redirect host: evil.example.com"
+            "method": "GET",
+            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2/end?clientSign=lYDt1C6YfjkQe1MUYq8mKSDkRWY%3D&_userIdNeedEncrypt=true"
           }
         ]
       }
@@ -4256,38 +4256,38 @@
         }
       ],
       "expected": {
-        "requests": [
-          {
-            "method": "GET",
-            "url": "https://account.xiaomi.com/pass/serviceLogin?sid=miothealth&_json=true&callback=https%3A%2F%2Fsts-hlth.io.mi.com%2Fhealthapp%2Fsts&d=<id1>",
-            "headers": {
-              "cookie": "deviceId=<id1>; userId=888009; passToken=pt_long_lived",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": null
-          },
-          {
-            "method": "GET",
-            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2/end?clientSign=PvJ7o7%2BD%2BlVJVY9SLFTyLAFD8UY%3D&_userIdNeedEncrypt=true",
-            "headers": {
-              "cookie": "deviceId=<id1>",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": null
-          }
-        ],
         "outcomes": [
           {
             "kind": "credentials",
             "value": {
-              "userId": "888009",
-              "ssecurity": "c3NlY19zYW1wbGU=",
-              "serviceToken": "st_ok",
-              "passToken": "pt_long_lived",
+              "cUserId": "c_888009",
               "deviceId": "<id1>",
+              "passToken": "pt_long_lived",
               "region": "cn",
-              "cUserId": "c_888009"
+              "serviceToken": "st_ok",
+              "ssecurity": "c3NlY19zYW1wbGU=",
+              "userId": "888009"
             }
+          }
+        ],
+        "requests": [
+          {
+            "body": null,
+            "headers": {
+              "cookie": "deviceId=<id1>; userId=888009; passToken=pt_long_lived",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "GET",
+            "url": "https://account.xiaomi.com/pass/serviceLogin?sid=miothealth&_json=true&callback=https%3A%2F%2Fsts-hlth.io.mi.com%2Fhealthapp%2Fsts&d=<id1>"
+          },
+          {
+            "body": null,
+            "headers": {
+              "cookie": "deviceId=<id1>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "GET",
+            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2/end?clientSign=PvJ7o7%2BD%2BlVJVY9SLFTyLAFD8UY%3D&_userIdNeedEncrypt=true"
           }
         ]
       }
@@ -4322,22 +4322,22 @@
         }
       ],
       "expected": {
+        "outcomes": [
+          {
+            "kind": "error",
+            "message": "Mi session refresh rejected (code 70016). Please sign in again.",
+            "name": "MiAuthExpiredError"
+          }
+        ],
         "requests": [
           {
-            "method": "GET",
-            "url": "https://account.xiaomi.com/pass/serviceLogin?sid=miothealth&_json=true&callback=https%3A%2F%2Fsts-hlth.io.mi.com%2Fhealthapp%2Fsts&d=<id1>",
+            "body": null,
             "headers": {
               "cookie": "deviceId=<id1>; userId=888010; passToken=pt_dead",
               "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
             },
-            "body": null
-          }
-        ],
-        "outcomes": [
-          {
-            "kind": "error",
-            "name": "MiAuthExpiredError",
-            "message": "Mi session refresh rejected (code 70016). Please sign in again."
+            "method": "GET",
+            "url": "https://account.xiaomi.com/pass/serviceLogin?sid=miothealth&_json=true&callback=https%3A%2F%2Fsts-hlth.io.mi.com%2Fhealthapp%2Fsts&d=<id1>"
           }
         ]
       }
@@ -4435,75 +4435,75 @@
         }
       ],
       "expected": {
-        "requests": [
-          {
-            "method": "GET",
-            "url": "https://account.xiaomi.com/pass/serviceLogin?sid=miothealth&_json=true",
-            "headers": {
-              "cookie": "deviceId=<id1>",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": null
-          },
-          {
-            "method": "POST",
-            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2",
-            "headers": {
-              "content-type": "application/x-www-form-urlencoded",
-              "cookie": "deviceId=<id1>",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": "sid=miothealth&hash=7B17D535E87720C8A7AEE913928456DF&callback=https%3A%2F%2Fsts-hlth.io.mi.com%2Fhealthapp%2Fsts&qs=%3Fsid%3Dmiothealth%26_json%3Dtrue&user=user%40example.com&_json=true&_locale=en&_sign=sign_1"
-          },
-          {
-            "method": "GET",
-            "url": "https://account.xiaomi.com/identity/authStart?context=ctx_blind&sid=miothealth",
-            "headers": {
-              "cookie": "deviceId=<id1>",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": null
-          },
-          {
-            "method": "GET",
-            "url": "https://account.xiaomi.com/identity/list?context=ctx_blind&sid=miothealth&_locale=en_US",
-            "headers": {
-              "cookie": "deviceId=<id1>",
-              "referer": "https://account.xiaomi.com/identity/authStart?context=ctx_blind&sid=miothealth",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": null
-          },
-          {
-            "method": "GET",
-            "url": "https://account.xiaomi.com/identity/auth/verifyEmail?_flag=8&_json=true",
-            "headers": {
-              "cookie": "deviceId=<id1>",
-              "referer": "https://account.xiaomi.com/identity/authStart?context=ctx_blind&sid=miothealth",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": null
-          }
-        ],
         "outcomes": [
           {
             "kind": "challenge",
             "value": {
-              "type": "otp",
-              "challengeId": "<id2>",
-              "channel": "email",
               "availableChannels": [
                 "email"
               ],
+              "challengeId": "<id1>",
+              "channel": "email",
               "maskedTarget": "",
+              "message": "Could not auto-send verification code (channel unavailable). Please click Resend or try another verification method.",
               "notificationUrl": "https://account.xiaomi.com/identity/authStart?context=ctx_blind&sid=miothealth",
-              "message": "Could not auto-send verification code (channel unavailable). Please click Resend or try another verification method."
+              "type": "otp"
             }
           },
           {
             "kind": "error",
-            "name": "Error",
-            "message": "No verification code has been sent for this session yet. Please click Resend (or complete the captcha to send a code) first."
+            "message": "No verification code has been sent for this session yet. Please click Resend (or complete the captcha to send a code) first.",
+            "name": "Error"
+          }
+        ],
+        "requests": [
+          {
+            "body": null,
+            "headers": {
+              "cookie": "deviceId=<id2>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "GET",
+            "url": "https://account.xiaomi.com/pass/serviceLogin?sid=miothealth&_json=true"
+          },
+          {
+            "body": "sid=miothealth&hash=7B17D535E87720C8A7AEE913928456DF&callback=https%3A%2F%2Fsts-hlth.io.mi.com%2Fhealthapp%2Fsts&qs=%3Fsid%3Dmiothealth%26_json%3Dtrue&user=user%40example.com&_json=true&_locale=en&_sign=sign_1",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded",
+              "cookie": "deviceId=<id2>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "POST",
+            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2"
+          },
+          {
+            "body": null,
+            "headers": {
+              "cookie": "deviceId=<id2>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "GET",
+            "url": "https://account.xiaomi.com/identity/authStart?context=ctx_blind&sid=miothealth"
+          },
+          {
+            "body": null,
+            "headers": {
+              "cookie": "deviceId=<id2>",
+              "referer": "https://account.xiaomi.com/identity/authStart?context=ctx_blind&sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "GET",
+            "url": "https://account.xiaomi.com/identity/list?context=ctx_blind&sid=miothealth&_locale=en_US"
+          },
+          {
+            "body": null,
+            "headers": {
+              "cookie": "deviceId=<id2>",
+              "referer": "https://account.xiaomi.com/identity/authStart?context=ctx_blind&sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "GET",
+            "url": "https://account.xiaomi.com/identity/auth/verifyEmail?_flag=8&_json=true"
           }
         ]
       }
@@ -4624,128 +4624,128 @@
         }
       ],
       "expected": {
-        "requests": [
-          {
-            "method": "GET",
-            "url": "https://account.xiaomi.com/pass/serviceLogin?sid=miothealth&_json=true",
-            "headers": {
-              "cookie": "deviceId=<id1>",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": null
-          },
-          {
-            "method": "POST",
-            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2",
-            "headers": {
-              "content-type": "application/x-www-form-urlencoded",
-              "cookie": "deviceId=<id1>",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": "sid=miothealth&hash=9D2982501D78D6EF3DE129038E8DCD9A&callback=https%3A%2F%2Fsts-hlth.io.mi.com%2Fhealthapp%2Fsts&qs=%3Fsid%3Dmiothealth%26_json%3Dtrue&user=13900139000&_json=true&_locale=en&_sign=sign_1"
-          },
-          {
-            "method": "GET",
-            "url": "https://account.xiaomi.com/identity/authStart?context=ctx_cap&sid=miothealth",
-            "headers": {
-              "cookie": "deviceId=<id1>",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": null
-          },
-          {
-            "method": "GET",
-            "url": "https://account.xiaomi.com/identity/list?context=ctx_cap&sid=miothealth&_locale=en_US",
-            "headers": {
-              "cookie": "deviceId=<id1>",
-              "referer": "https://account.xiaomi.com/identity/authStart?context=ctx_cap&sid=miothealth",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": null
-          },
-          {
-            "method": "GET",
-            "url": "https://account.xiaomi.com/identity/auth/verifyPhone?_flag=4&_json=true",
-            "headers": {
-              "cookie": "deviceId=<id1>",
-              "referer": "https://account.xiaomi.com/identity/authStart?context=ctx_cap&sid=miothealth",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": null
-          },
-          {
-            "method": "POST",
-            "url": "https://account.xiaomi.com/identity/auth/sendPhoneTicket?_dc=<ts>&sid=miothealth&context=ctx_cap&mask=0&_locale=en_US",
-            "headers": {
-              "content-type": "application/x-www-form-urlencoded",
-              "cookie": "deviceId=<id1>",
-              "referer": "https://account.xiaomi.com/identity/verifyPhone?context=ctx_cap&sid=miothealth",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS",
-              "x-requested-with": "XMLHttpRequest"
-            },
-            "body": "_flag=4&retry=0&icode=&_json=true"
-          },
-          {
-            "method": "GET",
-            "url": "https://account.xiaomi.com/pass/getCode?k=otp",
-            "headers": {
-              "cookie": "deviceId=<id1>",
-              "referer": "https://account.xiaomi.com/identity/verifyPhone?context=ctx_cap&sid=miothealth",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": null
-          },
-          {
-            "method": "GET",
-            "url": "https://account.xiaomi.com/identity/auth/verifyPhone?_flag=4&_json=true",
-            "headers": {
-              "cookie": "deviceId=<id1>",
-              "referer": "https://account.xiaomi.com/identity/authStart?context=ctx_cap&sid=miothealth",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": null
-          },
-          {
-            "method": "POST",
-            "url": "https://account.xiaomi.com/identity/auth/sendPhoneTicket?_dc=<ts>&sid=miothealth&context=ctx_cap&mask=0&_locale=en_US",
-            "headers": {
-              "content-type": "application/x-www-form-urlencoded",
-              "cookie": "deviceId=<id1>; ick=ick_otp",
-              "referer": "https://account.xiaomi.com/identity/verifyPhone?context=ctx_cap&sid=miothealth",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS",
-              "x-requested-with": "XMLHttpRequest"
-            },
-            "body": "_flag=4&retry=0&icode=WXYZ&_json=true&ick=ick_otp"
-          }
-        ],
         "outcomes": [
           {
             "kind": "challenge",
             "value": {
-              "type": "otp",
-              "challengeId": "<id2>",
-              "channel": "phone",
               "availableChannels": [
                 "phone"
               ],
-              "maskedTarget": "139****9000",
-              "notificationUrl": "https://account.xiaomi.com/identity/authStart?context=ctx_cap&sid=miothealth",
               "captchaImageBase64": "data:image/jpeg;base64,b3RwLWNhcHRjaGE=",
+              "challengeId": "<id1>",
+              "channel": "phone",
+              "maskedTarget": "139****9000",
+              "message": "Enter the captcha below to send the SMS code to 139****9000.",
+              "notificationUrl": "https://account.xiaomi.com/identity/authStart?context=ctx_cap&sid=miothealth",
               "otpSendNeedsCaptcha": true,
-              "message": "Enter the captcha below to send the SMS code to 139****9000."
+              "type": "otp"
             }
           },
           {
             "kind": "sendOtp",
             "value": {
-              "channel": "phone",
               "availableChannels": [
                 "phone"
               ],
+              "channel": "phone",
               "maskedTarget": "139****9000",
-              "sent": true,
-              "message": "SMS verification code sent to 139****9000. Enter the 6-digit code below."
+              "message": "SMS verification code sent to 139****9000. Enter the 6-digit code below.",
+              "sent": true
             }
+          }
+        ],
+        "requests": [
+          {
+            "body": null,
+            "headers": {
+              "cookie": "deviceId=<id2>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "GET",
+            "url": "https://account.xiaomi.com/pass/serviceLogin?sid=miothealth&_json=true"
+          },
+          {
+            "body": "sid=miothealth&hash=9D2982501D78D6EF3DE129038E8DCD9A&callback=https%3A%2F%2Fsts-hlth.io.mi.com%2Fhealthapp%2Fsts&qs=%3Fsid%3Dmiothealth%26_json%3Dtrue&user=13900139000&_json=true&_locale=en&_sign=sign_1",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded",
+              "cookie": "deviceId=<id2>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "POST",
+            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2"
+          },
+          {
+            "body": null,
+            "headers": {
+              "cookie": "deviceId=<id2>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "GET",
+            "url": "https://account.xiaomi.com/identity/authStart?context=ctx_cap&sid=miothealth"
+          },
+          {
+            "body": null,
+            "headers": {
+              "cookie": "deviceId=<id2>",
+              "referer": "https://account.xiaomi.com/identity/authStart?context=ctx_cap&sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "GET",
+            "url": "https://account.xiaomi.com/identity/list?context=ctx_cap&sid=miothealth&_locale=en_US"
+          },
+          {
+            "body": null,
+            "headers": {
+              "cookie": "deviceId=<id2>",
+              "referer": "https://account.xiaomi.com/identity/authStart?context=ctx_cap&sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "GET",
+            "url": "https://account.xiaomi.com/identity/auth/verifyPhone?_flag=4&_json=true"
+          },
+          {
+            "body": "_flag=4&retry=0&icode=&_json=true",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded",
+              "cookie": "deviceId=<id2>",
+              "referer": "https://account.xiaomi.com/identity/verifyPhone?context=ctx_cap&sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS",
+              "x-requested-with": "XMLHttpRequest"
+            },
+            "method": "POST",
+            "url": "https://account.xiaomi.com/identity/auth/sendPhoneTicket?_dc=<ts>&sid=miothealth&context=ctx_cap&mask=0&_locale=en_US"
+          },
+          {
+            "body": null,
+            "headers": {
+              "cookie": "deviceId=<id2>",
+              "referer": "https://account.xiaomi.com/identity/verifyPhone?context=ctx_cap&sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "GET",
+            "url": "https://account.xiaomi.com/pass/getCode?k=otp"
+          },
+          {
+            "body": null,
+            "headers": {
+              "cookie": "deviceId=<id2>",
+              "referer": "https://account.xiaomi.com/identity/authStart?context=ctx_cap&sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "GET",
+            "url": "https://account.xiaomi.com/identity/auth/verifyPhone?_flag=4&_json=true"
+          },
+          {
+            "body": "_flag=4&retry=0&icode=WXYZ&_json=true&ick=ick_otp",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded",
+              "cookie": "deviceId=<id2>; ick=ick_otp",
+              "referer": "https://account.xiaomi.com/identity/verifyPhone?context=ctx_cap&sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS",
+              "x-requested-with": "XMLHttpRequest"
+            },
+            "method": "POST",
+            "url": "https://account.xiaomi.com/identity/auth/sendPhoneTicket?_dc=<ts>&sid=miothealth&context=ctx_cap&mask=0&_locale=en_US"
           }
         ]
       }
@@ -4887,125 +4887,125 @@
         }
       ],
       "expected": {
-        "requests": [
-          {
-            "method": "GET",
-            "url": "https://account.xiaomi.com/pass/serviceLogin?sid=miothealth&_json=true",
-            "headers": {
-              "cookie": "deviceId=<id1>",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": null
-          },
-          {
-            "method": "POST",
-            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2",
-            "headers": {
-              "content-type": "application/x-www-form-urlencoded",
-              "cookie": "deviceId=<id1>",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": "sid=miothealth&hash=445338FF058A8AD169D75D698E628062&callback=https%3A%2F%2Fsts-hlth.io.mi.com%2Fhealthapp%2Fsts&qs=%3Fsid%3Dmiothealth%26_json%3Dtrue&user=user%40example.com&_json=true&_locale=en&_sign=sign_1"
-          },
-          {
-            "method": "GET",
-            "url": "https://account.xiaomi.com/identity/authStart?sid=miothealth",
-            "headers": {
-              "cookie": "deviceId=<id1>",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": null
-          },
-          {
-            "method": "GET",
-            "url": "https://account.xiaomi.com/identity/list?sid=miothealth&_locale=en_US",
-            "headers": {
-              "cookie": "deviceId=<id1>",
-              "referer": "https://account.xiaomi.com/identity/authStart?sid=miothealth",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": null
-          },
-          {
-            "method": "GET",
-            "url": "https://account.xiaomi.com/identity/auth/verifyEmail?_flag=8&_json=true",
-            "headers": {
-              "cookie": "deviceId=<id1>",
-              "referer": "https://account.xiaomi.com/identity/authStart?sid=miothealth",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": null
-          },
-          {
-            "method": "POST",
-            "url": "https://account.xiaomi.com/identity/auth/sendEmailTicket?_dc=<ts>",
-            "headers": {
-              "content-type": "application/x-www-form-urlencoded",
-              "cookie": "deviceId=<id1>",
-              "referer": "https://account.xiaomi.com/identity/verifyEmail?sid=miothealth",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS",
-              "x-requested-with": "XMLHttpRequest"
-            },
-            "body": "_flag=8&retry=0&icode=&_json=true"
-          },
-          {
-            "method": "POST",
-            "url": "https://account.xiaomi.com/identity/auth/verifyEmail?_dc=<ts>",
-            "headers": {
-              "content-type": "application/x-www-form-urlencoded",
-              "cookie": "deviceId=<id1>",
-              "referer": "https://account.xiaomi.com/identity/verifyEmail?sid=miothealth",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS",
-              "x-requested-with": "XMLHttpRequest"
-            },
-            "body": "_flag=8&ticket=333333&trust=true&_json=true"
-          },
-          {
-            "method": "POST",
-            "url": "https://account.xiaomi.com/pass/loginStep2",
-            "headers": {
-              "content-type": "application/x-www-form-urlencoded",
-              "cookie": "userId=888011; passToken=pt_inline; deviceId=<id1>; step1Token=st1_tok",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": "user=888011&code=333333&_sign=sign_step2&qs=%3Fsid%3Dmiothealth%26_json%3Dtrue&callback=https%3A%2F%2Fsts-hlth.io.mi.com%2Fhealthapp%2Fsts&trust=true&sid=miothealth&_json=true&_locale=en"
-          },
-          {
-            "method": "GET",
-            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2/end?clientSign=5fW6JY9sGxK%2BlVtb4XdXmRfioPg%3D&_userIdNeedEncrypt=true",
-            "headers": {
-              "cookie": "deviceId=<id1>",
-              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
-            },
-            "body": null
-          }
-        ],
         "outcomes": [
           {
             "kind": "challenge",
             "value": {
-              "type": "otp",
-              "challengeId": "<id2>",
-              "channel": "email",
               "availableChannels": [
                 "email"
               ],
+              "challengeId": "<id1>",
+              "channel": "email",
               "maskedTarget": "u***@e.com",
+              "message": "Verification code sent to u***@e.com. Enter the 6-digit code below.",
               "notificationUrl": "https://account.xiaomi.com/identity/authStart?sid=miothealth",
-              "message": "Verification code sent to u***@e.com. Enter the 6-digit code below."
+              "type": "otp"
             }
           },
           {
             "kind": "credentials",
             "value": {
-              "userId": "888011",
-              "ssecurity": "c3NlY19zMg==",
-              "serviceToken": "st_ok",
+              "cUserId": "",
+              "deviceId": "<id2>",
               "passToken": "pt_inline",
-              "deviceId": "<id1>",
               "region": "cn",
-              "cUserId": ""
+              "serviceToken": "st_ok",
+              "ssecurity": "c3NlY19zMg==",
+              "userId": "888011"
             }
+          }
+        ],
+        "requests": [
+          {
+            "body": null,
+            "headers": {
+              "cookie": "deviceId=<id2>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "GET",
+            "url": "https://account.xiaomi.com/pass/serviceLogin?sid=miothealth&_json=true"
+          },
+          {
+            "body": "sid=miothealth&hash=445338FF058A8AD169D75D698E628062&callback=https%3A%2F%2Fsts-hlth.io.mi.com%2Fhealthapp%2Fsts&qs=%3Fsid%3Dmiothealth%26_json%3Dtrue&user=user%40example.com&_json=true&_locale=en&_sign=sign_1",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded",
+              "cookie": "deviceId=<id2>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "POST",
+            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2"
+          },
+          {
+            "body": null,
+            "headers": {
+              "cookie": "deviceId=<id2>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "GET",
+            "url": "https://account.xiaomi.com/identity/authStart?sid=miothealth"
+          },
+          {
+            "body": null,
+            "headers": {
+              "cookie": "deviceId=<id2>",
+              "referer": "https://account.xiaomi.com/identity/authStart?sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "GET",
+            "url": "https://account.xiaomi.com/identity/list?sid=miothealth&_locale=en_US"
+          },
+          {
+            "body": null,
+            "headers": {
+              "cookie": "deviceId=<id2>",
+              "referer": "https://account.xiaomi.com/identity/authStart?sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "GET",
+            "url": "https://account.xiaomi.com/identity/auth/verifyEmail?_flag=8&_json=true"
+          },
+          {
+            "body": "_flag=8&retry=0&icode=&_json=true",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded",
+              "cookie": "deviceId=<id2>",
+              "referer": "https://account.xiaomi.com/identity/verifyEmail?sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS",
+              "x-requested-with": "XMLHttpRequest"
+            },
+            "method": "POST",
+            "url": "https://account.xiaomi.com/identity/auth/sendEmailTicket?_dc=<ts>"
+          },
+          {
+            "body": "_flag=8&ticket=333333&trust=true&_json=true",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded",
+              "cookie": "deviceId=<id2>",
+              "referer": "https://account.xiaomi.com/identity/verifyEmail?sid=miothealth",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS",
+              "x-requested-with": "XMLHttpRequest"
+            },
+            "method": "POST",
+            "url": "https://account.xiaomi.com/identity/auth/verifyEmail?_dc=<ts>"
+          },
+          {
+            "body": "user=888011&code=333333&_sign=sign_step2&qs=%3Fsid%3Dmiothealth%26_json%3Dtrue&callback=https%3A%2F%2Fsts-hlth.io.mi.com%2Fhealthapp%2Fsts&trust=true&sid=miothealth&_json=true&_locale=en",
+            "headers": {
+              "content-type": "application/x-www-form-urlencoded",
+              "cookie": "userId=888011; passToken=pt_inline; deviceId=<id2>; step1Token=st1_tok",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "POST",
+            "url": "https://account.xiaomi.com/pass/loginStep2"
+          },
+          {
+            "body": null,
+            "headers": {
+              "cookie": "deviceId=<id2>",
+              "user-agent": "APP/com.xiaomi.miwatch.pro APPV/3.49.1 iosPassportSDK/4.2.64 iOS/18.7.8 MK/aVBob25lMTQsMw== DEVT/aVBob25l DEVS/aU9T BRA/QXBwbGU= L/en_US miHSTS"
+            },
+            "method": "GET",
+            "url": "https://account.xiaomi.com/pass/serviceLoginAuth2/end?clientSign=5fW6JY9sGxK%2BlVtb4XdXmRfioPg%3D&_userIdNeedEncrypt=true"
           }
         ]
       }
