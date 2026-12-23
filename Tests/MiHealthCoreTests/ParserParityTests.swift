@@ -79,7 +79,9 @@ final class ParserParityTests: XCTestCase {
                 zoneOffsetSec: item.zoneOffsetSec,
                 tzIn15Min: item.tzIn15Min
             )
-            XCTAssertEqual(actual, item.expected, "zoneOffsetSec=\(item.zoneOffsetSec.map(String.init) ?? "nil") tzIn15Min=\(item.tzIn15Min.map(String.init) ?? "nil")")
+            let secText = item.zoneOffsetSec.map { String($0) } ?? "nil"
+            let quarterText = item.tzIn15Min.map { String($0) } ?? "nil"
+            XCTAssertEqual(actual, item.expected, "zoneOffsetSec=\(secText) tzIn15Min=\(quarterText)")
         }
     }
 
@@ -150,14 +152,16 @@ final class ParserParityTests: XCTestCase {
     func testDeviceModelParity() throws {
         let vectors = try loadVectors()
         for item in vectors.deviceModels.sanitize {
-            XCTAssertEqual(sanitizeDeviceModel(item.raw), item.expected, "sanitize(\(item.raw ?? "nil"))")
+            let rawText = item.raw ?? "nil"
+            XCTAssertEqual(sanitizeDeviceModel(item.raw), item.expected, "sanitize(\(rawText))")
         }
         XCTAssertEqual(
             parsePrimaryWearableModel(vectors.deviceModels.primary.sources),
             vectors.deviceModels.primary.expected
         )
         for item in vectors.deviceModels.resolve {
-            XCTAssertEqual(resolveWearableModelName(item.raw), item.expected, "resolve(\(item.raw ?? "nil"))")
+            let rawText = item.raw ?? "nil"
+            XCTAssertEqual(resolveWearableModelName(item.raw), item.expected, "resolve(\(rawText))")
         }
     }
 
