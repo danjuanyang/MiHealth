@@ -105,7 +105,8 @@ final class MiDataClientTests: XCTestCase {
             payload: .object([("key", .string("heart_rate")), ("start_time", .number(1797980000))])
         )
         XCTAssertEqual(res["code"]?.intValue, 0)
-        XCTAssertEqual(await transport.requestCount(), 1)
+        let n1 = await transport.requestCount()
+        XCTAssertEqual(n1, 1)
     }
 
     func testFetchAllByTimePagination() async throws {
@@ -134,7 +135,8 @@ final class MiDataClientTests: XCTestCase {
         XCTAssertEqual(rows.count, 2)
         XCTAssertEqual(rows[0].time, 100)
         XCTAssertEqual(rows[1].value, "{\"bpm\":65}")
-        XCTAssertEqual(await transport.requestCount(), 2)
+        let n2 = await transport.requestCount()
+        XCTAssertEqual(n2, 2)
     }
 
     func testAuthExpiredAndPlainJsonError() async throws {
