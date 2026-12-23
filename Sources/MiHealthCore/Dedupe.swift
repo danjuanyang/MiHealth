@@ -53,9 +53,12 @@ public protocol SleepDedupeRecord {
     var breathQuality: Int? { get set }
     var inBedStartTs: Int? { get set }
     var inBedEndTs: Int? { get set }
-    var tzIn15Min: Int? { get set }
     var tzOffsetMin: Int? { get set }
 
+    /// 原版用 `'tzIn15Min' in target` 判断字段是否存在；Swift 用钩子表达同一语义：
+    /// 返回 nil 表示「字段不存在或为空」，此时不接受捐赠。
+    var donatableTzIn15Min: Int? { get }
+    mutating func applyDonatedTzIn15Min(_ value: Int)
     /// 原版用 `'inBedStart' in target` 判断字段是否存在；Swift 用钩子表达同一语义。
     mutating func applyDonatedInBedStart(_ ts: Int)
     mutating func applyDonatedInBedEnd(_ ts: Int)
@@ -65,6 +68,8 @@ public protocol SleepDedupeRecord {
 }
 
 public extension SleepDedupeRecord {
+    var donatableTzIn15Min: Int? { nil }
+    mutating func applyDonatedTzIn15Min(_ value: Int) {}
     mutating func applyDonatedInBedStart(_ ts: Int) {}
     mutating func applyDonatedInBedEnd(_ ts: Int) {}
     var donationDate: String? { nil }
@@ -72,8 +77,16 @@ public extension SleepDedupeRecord {
 }
 
 extension SleepSession: SleepDedupeRecord {
+    public var donatableTzIn15Min: Int? { tzIn15Min }
+    public mutating func applyDonatedTzIn15Min(_ value: Int) { tzIn15Min = value }
     public mutating func applyDonatedInBedStart(_ ts: Int) { inBedStart = ts }
     public mutating func applyDonatedInBedEnd(_ ts: Int) { inBedEnd = ts }
+}
+
+/// 入库行没有 `inBedStart` / `inBedEnd` / `tzIn15Min`（原版 `Omit`），但带 `date`。
+extension StoredSleepRow: SleepDedupeRecord {
+    public var donationDate: String? { date }
+    public mutating func applyDonatedDate(_ date: String) { self.date = date }
 }
 
 public func hasSleepStages<T: SleepDedupeRecord>(_ row: T) -> Bool {
@@ -97,7 +110,9 @@ public func donateSleepSignals<T: SleepDedupeRecord>(_ target: inout T, _ donor:
     if target.breathRate == nil { target.breathRate = donor.breathRate }
     if target.breathQuality == nil { target.breathQuality = donor.breathQuality }
     if target.tzOffsetMin == nil { target.tzOffsetMin = donor.tzOffsetMin }
-    if target.tzIn15Min == nil { target.tzIn15Min = donor.tzIn15Min }
+    if target.donatableTzIn15Min == nil, let donorTz = donor.donatableTzIn15Min {
+        target.applyDonatedTzIn15Min(donorTz)
+    }
 
     if target.inBedStartTs == nil,
        let donorTs = donor.inBedStartTs,

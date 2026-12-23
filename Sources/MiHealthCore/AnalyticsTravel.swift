@@ -83,35 +83,52 @@ public enum TravelAnalytics {
             return nil
         }
 
-        var year = y
-        if year >= 0 && year <= 99 { year += 1900 }
+        let normalized = normalizeUtcDateParts(year: y, month: mo, day: d)
+        return daysFromCivil(year: normalized.year, month: normalized.month, day: normalized.day)
+    }
+
+    /// 等价于 `new Date(Date.UTC(year, month - 1, day))` 的年月日归一化结果。
+    ///
+    /// - 0–99 的年份按 JS 语义映射到 1900+year；
+    /// - 月份与日期溢出时自动进位 / 退位。
+    static func normalizeUtcDateParts(year: Int, month: Int, day: Int) -> (year: Int, month: Int, day: Int) {
+        var y = year
+        if y >= 0 && y <= 99 { y += 1900 }
 
         // 月份归一化：等价于 Date.UTC 的 (year, monthIndex) 进位
-        var monthIndex = mo - 1
-        year += Int((Double(monthIndex) / 12.0).rounded(.down))
+        var monthIndex = month - 1
+        y += Int((Double(monthIndex) / 12.0).rounded(.down))
         monthIndex = ((monthIndex % 12) + 12) % 12
 
         // 日期归一化：逐月进位 / 退位
-        var day = d
-        while day > daysInMonth(year: year, monthIndex: monthIndex) {
-            day -= daysInMonth(year: year, monthIndex: monthIndex)
+        var d = day
+        while d > daysInMonth(year: y, monthIndex: monthIndex) {
+            d -= daysInMonth(year: y, monthIndex: monthIndex)
             monthIndex += 1
-            if monthIndex == 12 { monthIndex = 0; year += 1 }
+            if monthIndex == 12 { monthIndex = 0; y += 1 }
         }
-        while day < 1 {
+        while d < 1 {
             monthIndex -= 1
-            if monthIndex < 0 { monthIndex = 11; year -= 1 }
-            day += daysInMonth(year: year, monthIndex: monthIndex)
+            if monthIndex < 0 { monthIndex = 11; y -= 1 }
+            d += daysInMonth(year: y, monthIndex: monthIndex)
         }
 
-        return daysFromCivil(year: year, month: monthIndex + 1, day: day)
+        return (y, monthIndex + 1, d)
     }
 
-    private static func isLeapYear(_ year: Int) -> Bool {
+    /// 等价于 `new Date(Date.UTC(year, month - 1, day)).getUTCDay()`（0 = 周日，6 = 周六）。
+    static func utcDayOfWeek(year: Int, month: Int, day: Int) -> Int {
+        let normalized = normalizeUtcDateParts(year: year, month: month, day: day)
+        let dayNumber = daysFromCivil(year: normalized.year, month: normalized.month, day: normalized.day)
+        // 1970-01-01（dayNumber = 0）是周四（getUTCDay() = 4）
+        return (((dayNumber + 4) % 7) + 7) % 7
+    }
+
+    static func isLeapYear(_ year: Int) -> Bool {
         (year % 4 == 0 && year % 100 != 0) || year % 400 == 0
     }
 
-    private static func daysInMonth(year: Int, monthIndex: Int) -> Int {
+    static func daysInMonth(year: Int, monthIndex: Int) -> Int {
         switch monthIndex {
         case 0, 2, 4, 6, 7, 9, 11: return 31
         case 3, 5, 8, 10: return 30
@@ -120,7 +137,7 @@ public enum TravelAnalytics {
     }
 
     /// Howard Hinnant 的 `days_from_civil`：返回自 1970-01-01 起的整天数。
-    private static func daysFromCivil(year: Int, month: Int, day: Int) -> Int {
+    static func daysFromCivil(year: Int, month: Int, day: Int) -> Int {
         var y = year
         if month <= 2 { y -= 1 }
         let era = (y >= 0 ? y : y - 399) / 400
