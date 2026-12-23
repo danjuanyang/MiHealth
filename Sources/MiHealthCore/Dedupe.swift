@@ -387,3 +387,66 @@ public func dedupeStoredWorkouts(_ rows: [WorkoutRecord]) -> [WorkoutRecord] {
     if rows.count <= 1 { return rows }
     return clusterAndMergeWorkouts(rows.map { RankedWorkout(record: $0, richness: workoutRichnessScore($0, phone: false)) })
 }
+
+public struct RankedWorkoutRow: Sendable, Equatable {
+    public var row: StoredWorkoutRow
+    public var richness: Int
+
+    public init(row: StoredWorkoutRow, richness: Int) {
+        self.row = row
+        self.richness = richness
+    }
+}
+
+/// 与 `dedupeStoredWorkouts` 同构，但保留每条记录的 `date`。
+///
+/// 原项目 `dedupeStoredWorkouts<T extends WorkoutRecord>` 是泛型的，`{...ranked[0].record}`
+/// 会连同 `date` 一起展开；Swift 侧 `WorkoutRecord` 不含 `date`，因此单独提供带日期的版本，
+/// 供 `buildCardioFitnessSeries` 这类需要按日期切窗的调用方使用。
+public func dedupeStoredWorkoutRows(_ rows: [StoredWorkoutRow]) -> [StoredWorkoutRow] {
+    if rows.count <= 1 { return rows }
+    let items = rows.map { RankedWorkoutRow(row: $0, richness: workoutRichnessScore($0.record, phone: false)) }
+    let sorted = items.stableSorted { $0.row.record.startTime < $1.row.record.startTime }
+
+    func effectiveEnd(_ r: WorkoutRecord) -> Int {
+        r.endTime > r.startTime ? r.endTime : r.startTime + max(1, r.durationSec)
+    }
+
+    var clusters: [[RankedWorkoutRow]] = []
+    for item in sorted {
+        let itemEnd = effectiveEnd(item.row.record)
+        var matchedIndex: Int?
+        for (ci, cluster) in clusters.enumerated() {
+            let overlaps = cluster.contains { other in
+                let otherEnd = effectiveEnd(other.row.record)
+                let overlapSec = min(itemEnd, otherEnd) - max(item.row.record.startTime, other.row.record.startTime)
+                if overlapSec <= 0 { return false }
+                let minSpan = max(1, min(itemEnd - item.row.record.startTime, otherEnd - other.row.record.startTime))
+                return Double(overlapSec) / Double(minSpan) >= 0.8
+            }
+            if overlaps {
+                matchedIndex = ci
+                break
+            }
+        }
+        if let ci = matchedIndex {
+            clusters[ci].append(item)
+        } else {
+            clusters.append([item])
+        }
+    }
+
+    let merged: [StoredWorkoutRow] = clusters.map { cluster in
+        let ranked = cluster.stableSorted { a, b in
+            if a.richness != b.richness { return a.richness > b.richness }
+            return a.row.record.durationSec > b.row.record.durationSec
+        }
+        var winner = ranked[0].row
+        for i in 1..<ranked.count {
+            donateWorkoutSignals(&winner.record, ranked[i].row.record)
+        }
+        return winner
+    }
+
+    return merged.stableSorted { $0.record.startTime > $1.record.startTime }
+}

@@ -52,6 +52,58 @@ extension Array {
     }
 }
 
+// MARK: - NaN 传播
+
+/// 以下工具保证与 JavaScript 完全一致的 NaN / Infinity 语义。
+///
+/// Swift 的 `max` / `min` 遇到 NaN 会返回另一个操作数（吞掉 NaN），
+/// `JsMath.roundInt` 也会把 NaN 钳成 0；而 JS 的 `Math.max` / `Math.min` / `Math.round`
+/// 一律传播 NaN。统计内核里 `rawTrimp`、基线样本等都可能是 NaN，必须显式对齐。
+
+/// 等价于 `Math.max(a, b)`：任一操作数为 NaN 时返回 NaN。
+@inline(__always)
+public func jsMax(_ a: Double, _ b: Double) -> Double {
+    if a.isNaN || b.isNaN { return .nan }
+    return max(a, b)
+}
+
+/// 等价于 `Math.min(a, b)`：任一操作数为 NaN 时返回 NaN。
+@inline(__always)
+public func jsMin(_ a: Double, _ b: Double) -> Double {
+    if a.isNaN || b.isNaN { return .nan }
+    return min(a, b)
+}
+
+/// 等价于 `Math.max(lo, Math.min(hi, n))`，NaN 传播。
+@inline(__always)
+public func jsClamp(_ n: Double, _ lo: Double, _ hi: Double) -> Double {
+    jsMax(lo, jsMin(hi, n))
+}
+
+/// 等价于 `Math.round(x)`，NaN / ±Infinity 原样返回（`JsMath.round` 已满足）。
+@inline(__always)
+public func jsRound(_ x: Double) -> Double {
+    JsMath.round(x)
+}
+
+/// 等价于 `Math.round(x * 10) / 10`，NaN / ±Infinity 原样返回。
+@inline(__always)
+public func jsRound1(_ x: Double) -> Double {
+    JsMath.round(x * 10) / 10.0
+}
+
+/// 等价于 `Math.round(x * 100) / 100`，NaN / ±Infinity 原样返回。
+@inline(__always)
+public func jsRound2(_ x: Double) -> Double {
+    JsMath.round(x * 100) / 100.0
+}
+
+/// 等价于 `Math.round(x * 10000) / 10000`，NaN / ±Infinity 原样返回。
+@inline(__always)
+public func jsRound4(_ x: Double) -> Double {
+    JsMath.round(x * 10000) / 10000.0
+}
+
 extension Character {
     /// 仅 ASCII 小写字母，等价于正则字符类 `[a-z]`。
     var isAsciiLowercase: Bool {
