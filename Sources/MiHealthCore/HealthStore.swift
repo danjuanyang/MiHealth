@@ -153,6 +153,7 @@ public final class HealthStore: @unchecked Sendable {
 
     // MARK: - 批量 Upsert
 
+    @discardableResult
     private func streamUpsert<T>(
         _ spec: StorageSchema.UpsertSpec,
         _ items: [T],
@@ -195,17 +196,18 @@ public final class HealthStore: @unchecked Sendable {
         shouldCancel: (() -> Bool)? = nil
     ) throws -> SyncResult {
         let s = StorageSchema.upserts
-        let allOk =
-            (try streamUpsert(s.heartRate, batch.heartRate, encode: { RowCodec.encodeHeartRateParams($0, timeZone: timeZone) }, shouldCancel: shouldCancel)) &&
-            (try streamUpsert(s.restingHr, batch.restingHr, encode: RowCodec.encodeRestingHrParams, shouldCancel: shouldCancel)) &&
-            (try streamUpsert(s.sleep, batch.sleep, encode: { RowCodec.encodeSleepParams($0, timeZone: timeZone) }, shouldCancel: shouldCancel)) &&
-            (try streamUpsert(s.spo2, batch.spo2, encode: { RowCodec.encodeSpO2Params($0, timeZone: timeZone) }, shouldCancel: shouldCancel)) &&
-            (try streamUpsert(s.stress, batch.stress, encode: { RowCodec.encodeStressParams($0, timeZone: timeZone) }, shouldCancel: shouldCancel)) &&
-            (try streamUpsert(s.steps, batch.steps, encode: { RowCodec.encodeStepsParams($0, timeZone: timeZone) }, shouldCancel: shouldCancel)) &&
-            (try streamUpsert(s.calories, batch.calories, encode: { RowCodec.encodeCaloriesParams($0, timeZone: timeZone) }, shouldCancel: shouldCancel)) &&
-            (try streamUpsert(s.workouts, batch.workouts, encode: { RowCodec.encodeWorkoutParams($0, timeZone: timeZone) }, shouldCancel: shouldCancel))
+        let results = [
+            try streamUpsert(s.heartRate, batch.heartRate, encode: { RowCodec.encodeHeartRateParams($0, timeZone: timeZone) }, shouldCancel: shouldCancel),
+            try streamUpsert(s.restingHr, batch.restingHr, encode: RowCodec.encodeRestingHrParams, shouldCancel: shouldCancel),
+            try streamUpsert(s.sleep, batch.sleep, encode: { RowCodec.encodeSleepParams($0, timeZone: timeZone) }, shouldCancel: shouldCancel),
+            try streamUpsert(s.spo2, batch.spo2, encode: { RowCodec.encodeSpO2Params($0, timeZone: timeZone) }, shouldCancel: shouldCancel),
+            try streamUpsert(s.stress, batch.stress, encode: { RowCodec.encodeStressParams($0, timeZone: timeZone) }, shouldCancel: shouldCancel),
+            try streamUpsert(s.steps, batch.steps, encode: { RowCodec.encodeStepsParams($0, timeZone: timeZone) }, shouldCancel: shouldCancel),
+            try streamUpsert(s.calories, batch.calories, encode: { RowCodec.encodeCaloriesParams($0, timeZone: timeZone) }, shouldCancel: shouldCancel),
+            try streamUpsert(s.workouts, batch.workouts, encode: { RowCodec.encodeWorkoutParams($0, timeZone: timeZone) }, shouldCancel: shouldCancel),
+        ]
 
-        guard allOk else { return .empty }
+        guard results.allSatisfy({ $0 }) else { return .empty }
         return SyncResult(
             heartRate: batch.heartRate.count,
             restingHr: batch.restingHr.count,
