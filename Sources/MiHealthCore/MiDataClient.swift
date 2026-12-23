@@ -441,17 +441,18 @@ public final class MiDataClient: @unchecked Sendable {
             return try await fetchAllByTime(key: key, startSec: s, endSec: e)
         }
 
-        var chunks: [(Int, Int)] = []
+        var builtChunks: [(Int, Int)] = []
         var cursor = e
         while cursor > s {
             var chunkStart = max(s, cursor - chunk - overlap)
             if overlap >= 3600 && chunkStart > s {
                 chunkStart = max(s, (chunkStart / 3600) * 3600)
             }
-            chunks.append((chunkStart, cursor))
+            builtChunks.append((chunkStart, cursor))
             if chunkStart <= s { break }
             cursor -= chunk
         }
+        let chunks = builtChunks
 
         var buckets = Array(repeating: [RawFitnessEntry](), count: chunks.count)
         try await withThrowingTaskGroup(of: [(Int, [RawFitnessEntry])].self) { group in
