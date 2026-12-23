@@ -15,13 +15,15 @@ final class StatisticsSupportTests: XCTestCase {
             let actualMedian = StatisticsSupport.median(item.values)
 
             if let expected = item.mean {
-                XCTAssertEqual(actualMean, expected, accuracy: 1e-9, "mean: \(item.name)")
+                XCTAssertNotNil(actualMean, "mean: \(item.name)")
+                XCTAssertEqual(actualMean!, expected, accuracy: 1e-9, "mean: \(item.name)")
             } else {
                 XCTAssertNil(actualMean, "mean: \(item.name)")
             }
 
             if let expected = item.median {
-                XCTAssertEqual(actualMedian, expected, accuracy: 1e-9, "median: \(item.name)")
+                XCTAssertNotNil(actualMedian, "median: \(item.name)")
+                XCTAssertEqual(actualMedian!, expected, accuracy: 1e-9, "median: \(item.name)")
             } else {
                 XCTAssertNil(actualMedian, "median: \(item.name)")
             }
