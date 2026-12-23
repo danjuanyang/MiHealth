@@ -80,7 +80,7 @@ public final class SQLiteDatabase: @unchecked Sendable {
         try bind(stmt, values: bindings, sql: sql)
         let stepRc = sqlite3_step(stmt)
         guard stepRc == SQLITE_DONE || stepRc == SQLITE_ROW else {
-            throw SQLiteError.step(message: "\(lastErrorMessage()) (rc=\(stepRc))")
+            throw SQLiteError.step("\(lastErrorMessage()) (rc=\(stepRc))")
         }
         return Int(sqlite3_changes(handle))
     }
@@ -104,7 +104,7 @@ public final class SQLiteDatabase: @unchecked Sendable {
             let rc = sqlite3_step(stmt)
             if rc == SQLITE_DONE { break }
             guard rc == SQLITE_ROW else {
-                throw SQLiteError.step(message: "\(lastErrorMessage()) (rc=\(rc))")
+                throw SQLiteError.step("\(lastErrorMessage()) (rc=\(rc))")
             }
             try consume(row)
         }
@@ -134,7 +134,7 @@ public final class SQLiteDatabase: @unchecked Sendable {
             case .null: rc = sqlite3_bind_null(stmt, pos)
             }
             guard rc == SQLITE_OK else {
-                throw SQLiteError.bind(message: "\(lastErrorMessage()) (rc=\(rc)) at param \(pos)")
+                throw SQLiteError.bind("\(lastErrorMessage()) (rc=\(rc)) at param \(pos)")
             }
         }
     }

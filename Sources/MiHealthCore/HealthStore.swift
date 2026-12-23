@@ -6,7 +6,7 @@ public final class HealthStore: @unchecked Sendable {
     /// 与 `CapacitorSqliteHealthStore` 一致的参数与事务上限。
     private static let maxSqlVars = 850
     private static let statementsPerTx = 8
-    private static let sampleRetentionDays = 155
+    public static let sampleRetentionDays = 155
     private static let dailyRetentionDays = 365
 
     public let db: SQLiteDatabase
@@ -161,8 +161,8 @@ public final class HealthStore: @unchecked Sendable {
         shouldCancel: (() -> Bool)? = nil
     ) throws -> Bool {
         guard !items.isEmpty else { return true }
-        let rowsPerStmt = max(1, StorageSchema.maxSqlVars / spec.colsPerRow)
-        let rowsPerTx = rowsPerStmt * StorageSchema.statementsPerTx
+        let rowsPerStmt = max(1, HealthStore.maxSqlVars / spec.colsPerRow)
+        let rowsPerTx = rowsPerStmt * HealthStore.statementsPerTx
 
         var txStart = 0
         while txStart < items.count {
