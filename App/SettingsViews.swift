@@ -34,7 +34,7 @@ private struct SettingsCardShell<Content: View>: View {
 }
 
 @MainActor
-private func settingsCardShell<Content: View>(@ViewBuilder _ content: () -> Content) -> SettingsCardShell<Content> {
+private func settingsCardShell<Content: View>(@ViewBuilder _ content: @escaping () -> Content) -> SettingsCardShell<Content> {
     SettingsCardShell(content: content)
 }
 
