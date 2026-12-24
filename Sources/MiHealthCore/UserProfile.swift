@@ -63,15 +63,6 @@ public struct UserProfileSettings: Codable, Sendable, Equatable {
 
 public let defaultUserProfile = UserProfileSettings()
 
-private func roundCoarseCoord(_ value: Double) -> Double {
-    (value * 10).rounded() / 10
-}
-
-private func isValidCoarseLocation(_ lat: Double?, _ lon: Double?) -> Bool {
-    guard let lat, let lon else { return false }
-    return lat.isFinite && lon.isFinite && (-90...90).contains(lat) && (-180...180).contains(lon)
-}
-
 /// 与原项目 `normalizeUserProfilePatch` 逐字段一致；仅默认语言改为 `zh-CN`。
 public func normalizeUserProfilePatch(
     current: UserProfileSettings,
