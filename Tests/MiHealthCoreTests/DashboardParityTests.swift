@@ -788,13 +788,12 @@ final class DashboardParityTests: XCTestCase {
         let vectors = try DashboardTestSupport.loadVectors()
         for item in try cases(vectors, "dashboardHelpers", "attachWorkoutVo2Estimates") {
             let workouts = try DashboardTestSupport.workoutSummaries(item["workouts"])
-            let rhrByDate = try DashboardTestSupport.orderedMap(item["rhrByDate"], Double?.self)
+            // 这两个映射在导出脚本里是普通对象（按日期查表，顺序无关），不是键值对数组。
+            let rhrByDate = try DashboardTestSupport.decode([String: Double?].self, item["rhrByDate"])
             let maxHrRaw = item["maxHrByDate"]
-            let maxHrByDate: OrderedMap<Double>?
-            if maxHrRaw == nil || maxHrRaw!.isNull {
-                maxHrByDate = nil
-            } else {
-                let map = try DashboardTestSupport.orderedMap(maxHrRaw, Double.self)
+            var maxHrByDate: [String: Double]?
+            if let maxHrRaw, !maxHrRaw.isNull {
+                let map = try DashboardTestSupport.decode([String: Double].self, maxHrRaw)
                 maxHrByDate = map.isEmpty ? nil : map
             }
             let actual = attachWorkoutVo2Estimates(

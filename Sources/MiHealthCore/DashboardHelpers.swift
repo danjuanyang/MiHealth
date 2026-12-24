@@ -878,7 +878,9 @@ public func downsampleHr(
         let end = min(i + bucketSize, samples.count)
         let slice = samples[i..<end]
         let avgBpm = jsRound(Double(slice.reduce(0) { $0 + $1.bpm }) / Double(slice.count))
-        let midTs = slice[slice.count / 2].timestamp
+        // `ArraySlice` 保留原数组的绝对下标，必须从 `startIndex` 起算，
+        // 否则从第二个桶开始 `slice[slice.count / 2]` 就会越界（等价于 JS 的相对下标）。
+        let midTs = slice[slice.startIndex + slice.count / 2].timestamp
         out.append(HeartRatePoint(ts: midTs, bpm: JsMath.roundInt(avgBpm)))
         i += bucketSize
     }
