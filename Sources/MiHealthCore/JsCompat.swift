@@ -117,3 +117,17 @@ extension Character {
         return v >= 48 && v <= 57
     }
 }
+
+// MARK: - 字符串格式化
+
+/// 等价于 `x.toFixed(1)`：按精确十进制值四舍五入到 1 位小数（远离零），
+/// `-0` 输出 `"0.0"`（JS 的 `toFixed` 不会给负零加符号）。
+public func jsToFixed1(_ x: Double) -> String {
+    if x.isNaN { return "NaN" }
+    if x.isInfinite { return x > 0 ? "Infinity" : "-Infinity" }
+    let negative = x < 0
+    let scaled = JsMath.roundInt((abs(x) * 10).rounded(.toNearestOrAwayFromZero))
+    let intPart = scaled / 10
+    let frac = scaled % 10
+    return (negative ? "-" : "") + "\(intPart).\(frac)"
+}
