@@ -171,6 +171,20 @@ struct BaselineLineChart: View {
     private let padR: Double = 12
     private let padY: Double = 16
 
+    private var boundsMinV: Double {
+        var minVal = points.compactMap { $0.value }.filter { $0.isFinite }.min() ?? 0
+        if let mean { minVal = min(minVal, mean) }
+        if let mean, let std { minVal = min(minVal, mean - std) }
+        return max(0, floor(minVal - 4))
+    }
+
+    private var boundsMaxV: Double {
+        var maxVal = points.compactMap { $0.value }.filter { $0.isFinite }.max() ?? 0
+        if let mean { maxVal = max(maxVal, mean) }
+        if let mean, let std { maxVal = max(maxVal, mean + std) }
+        return max(boundsMinV + 10, ceil(maxVal + 4))
+    }
+
     var body: some View {
         let valid = points.enumerated().filter { ($0.element.value ?? .nan).isFinite }
         if valid.isEmpty {
@@ -178,19 +192,8 @@ struct BaselineLineChart: View {
         } else {
             GeometryReader { geo in
                 let w = Double(geo.size.width)
-                let values = points.compactMap { $0.value }.filter { $0.isFinite }
-                var minVal = values.min() ?? 0
-                var maxVal = values.max() ?? 0
-                if let mean {
-                    minVal = min(minVal, mean)
-                    maxVal = max(maxVal, mean)
-                }
-                if let mean, let std {
-                    minVal = min(minVal, mean - std)
-                    maxVal = max(maxVal, mean + std)
-                }
-                let minV = max(0, floor(minVal - 4))
-                let maxV = max(minV + 10, ceil(maxVal + 4))
+                let minV = boundsMinV
+                let maxV = boundsMaxV
                 let spanV = max(10, maxV - minV)
                 let toX: (Int) -> Double = { i in xPos(i, points.count, padX, w - padR) }
                 let toY: (Double) -> Double = { v in
@@ -768,7 +771,7 @@ struct CaloriesTrendChart: View {
                             ctx.fill(Path(roundedRect: rect, cornerRadius: 2.5 * sx),
                                      with: .color(Palette.amber.opacity(activeIdx == i ? 0.95 : 0.65)))
                         }
-                        if let active, let idx = activeIdx, activeCal > 0 {
+                        if let idx = activeIdx, activeCal > 0 {
                             let x = toX(idx) * sx
                             let y = toY(activeCal) * sy
                             var vline = Path()

@@ -185,6 +185,26 @@ public struct SyncLastCounts: Codable, Sendable, Equatable {
     public var calories: Int?
     public var workouts: Int?
     public var stress: Int?
+
+    public init(
+        heartRate: Int = 0,
+        restingHr: Int = 0,
+        sleep: Int = 0,
+        spo2: Int = 0,
+        steps: Int = 0,
+        calories: Int? = nil,
+        workouts: Int? = nil,
+        stress: Int? = nil
+    ) {
+        self.heartRate = heartRate
+        self.restingHr = restingHr
+        self.sleep = sleep
+        self.spo2 = spo2
+        self.steps = steps
+        self.calories = calories
+        self.workouts = workouts
+        self.stress = stress
+    }
 }
 
 public struct SyncStatusInfo: Codable, Sendable, Equatable {

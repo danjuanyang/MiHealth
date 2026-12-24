@@ -604,9 +604,7 @@ struct CardioFitnessTrendChart: View {
         let active: CardioFitnessTrendPoint? = activeIdx.flatMap { $0 < valid.count ? valid[$0] : nil }
         let ax = active != nil ? toX(activeIdx ?? 0) : 0
 
-        return GeometryReader { geo in
-            let sx = geo.size.width / w
-            let sy = geo.size.height / totalH
+        return GeometryReader { _ in
             ZStack(alignment: .topLeading) {
                 Canvas { ctx, size in
                     let sx = size.width / w

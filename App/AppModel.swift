@@ -11,9 +11,9 @@ final class AppModel {
 
     let store: HealthStore
     private let keychain: KeychainStore
-    private static let credentialAccount = "mi_credentials"
+    nonisolated private static let credentialAccount = "mi_credentials"
     /// 登录挑战归属标识（本机单一用户，与原项目默认用户 ID 语义一致，跨登录保持不变）。
-    private static let authOwnerId = "local"
+    nonisolated private static let authOwnerId = "local"
 
     private(set) var profile: UserProfileSettings
     private(set) var syncStatus: SyncStatusInfo
@@ -397,16 +397,16 @@ final class AppModel {
             doneStatus.consecutiveFailures = hasPartialFailures ? (prevStatus.consecutiveFailures ?? 0) + 1 : 0
             doneStatus.authExpired = false
             doneStatus.deviceModel = batch.deviceModel ?? prevStatus.deviceModel
-            var counts = SyncLastCounts()
-            counts.heartRate = result.heartRate
-            counts.restingHr = result.restingHr
-            counts.sleep = result.sleep
-            counts.spo2 = result.spo2
-            counts.steps = result.steps
-            counts.calories = result.calories
-            counts.workouts = result.workouts
-            counts.stress = result.stress
-            doneStatus.lastCounts = counts
+            doneStatus.lastCounts = SyncLastCounts(
+                heartRate: result.heartRate,
+                restingHr: result.restingHr,
+                sleep: result.sleep,
+                spo2: result.spo2,
+                steps: result.steps,
+                calories: result.calories,
+                workouts: result.workouts,
+                stress: result.stress
+            )
 
             // 提交批次（数据 + 状态）并保留策略清理，放在后台避免阻塞主线程。
             let commitError: String? = await Task.detached(priority: .utility) {
@@ -642,7 +642,7 @@ final class AppModel {
 
     // MARK: - 跨线程 epoch 守卫
 
-    private static let epochLock = NSLock()
+    nonisolated(unsafe) private static let epochLock = NSLock()
     nonisolated(unsafe) private static var sharedEpoch = 0
 
     nonisolated static func currentEpochMatches(_ epoch: Int) -> Bool {

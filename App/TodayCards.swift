@@ -401,7 +401,7 @@ struct RecoveryBreakdownCard: View {
     private struct Row {
         let key: String
         let label: String
-        let value: Int?
+        let value: Double?
         let included: Bool
         let weight: Double
         let color: Color
@@ -441,8 +441,8 @@ struct RecoveryBreakdownCard: View {
             sleepDetail = "\(Fmt.minutes(Double(data.sleep.durationMin))) / \(Copy.sleepNeedShort) \(Fmt.minutes(Double(data.sleep.sleepNeedMin))) · \(Copy.deepRemLabel) \(data.sleep.restorativePct)%"
         }
         return [
-            Row(key: "hrv", label: Copy.hrvContrib, value: r.hrvComponent, included: includeHrv, weight: 0.45, color: Palette.emerald, detail: hrvDetail),
-            Row(key: "rhr", label: Copy.rhrContrib, value: r.rhrComponent, included: includeRhr, weight: 0.30, color: Palette.rose, detail: rhrDetail),
+            Row(key: "hrv", label: Copy.hrvContrib, value: r.hrvComponent.map { Double($0) }, included: includeHrv, weight: 0.45, color: Palette.emerald, detail: hrvDetail),
+            Row(key: "rhr", label: Copy.rhrContrib, value: r.rhrComponent.map { Double($0) }, included: includeRhr, weight: 0.30, color: Palette.rose, detail: rhrDetail),
             Row(key: "sleep", label: Copy.sleepContrib, value: r.sleepComponent, included: includeSleep, weight: 0.25, color: Palette.indigo, detail: sleepDetail),
         ]
     }
@@ -471,7 +471,7 @@ struct RecoveryBreakdownCard: View {
                                 .foregroundStyle(.secondary)
                         }
                         Spacer(minLength: 4)
-                        Text(row.value.map { "\($0)%" } ?? "—")
+                        Text(row.value.map { "\(Int(JsMath.round($0)))%" } ?? "—")
                             .font(.caption.weight(.semibold))
                             .monospacedDigit()
                     }
@@ -480,7 +480,7 @@ struct RecoveryBreakdownCard: View {
                             Capsule().fill(Color.primary.opacity(0.1))
                             Capsule()
                                 .fill(row.color)
-                                .frame(width: max(0, geo.size.width * min(100, max(0, Double(row.value ?? 0))) / 100))
+                                .frame(width: max(0, geo.size.width * min(100, max(0, row.value ?? 0)) / 100))
                         }
                     }
                     .frame(height: 6)

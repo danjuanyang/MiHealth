@@ -171,7 +171,7 @@ enum Fmt {
         compact: Bool = false,
         tzOffsetMin: Int?
     ) -> (timeText: String, tzTag: String?) {
-        if let tz = tzOffsetMin, tz.isFinite, tz >= -720, tz <= 840 {
+        if let tz = tzOffsetMin, tz >= -720, tz <= 840 {
             let shifted = Date(timeIntervalSince1970: TimeInterval(startTime + tz * 60))
             var cal = Calendar(identifier: .gregorian)
             cal.timeZone = TimeZone(secondsFromGMT: 0)!
