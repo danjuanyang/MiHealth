@@ -15,7 +15,7 @@ public enum CaloriesSource: String, Sendable, Equatable, Codable {
 
 /// 聚合层使用的用户档案：字段与原项目 `UserProfileSettings` 一致，
 /// 但 `age` / `customMaxHr` / 时区偏移保持 JS 的 number 语义（可能是非有限数）。
-public struct DashboardProfile: Sendable, Equatable {
+public struct DashboardProfile: Sendable, Equatable, Codable {
     public var age: Double
     public var sex: BiologicalSex
     public var customMaxHr: Double?
@@ -169,7 +169,7 @@ public struct HourlyStepsPoint: Sendable, Equatable, Codable {
 
 /// 睡眠段的起止窗口。空数组时原版 `Math.min()` / `Math.max()` 返回 ±Infinity，
 /// 这里保留该语义而不是提前返回 nil。
-public struct EpisodeWindow: Sendable, Equatable {
+public struct EpisodeWindow: Sendable, Equatable, Codable {
     public var startTime: Double
     public var endTime: Double
 
@@ -189,7 +189,7 @@ public struct HrvRange: Sendable, Equatable, Codable {
     }
 }
 
-public struct HrvExtraction: Sendable, Equatable {
+public struct HrvExtraction: Sendable, Equatable, Codable {
     public var avg: Double?
     public var range: HrvRange?
 
@@ -199,7 +199,7 @@ public struct HrvExtraction: Sendable, Equatable {
     }
 }
 
-public struct ActiveCaloriesResult: Sendable, Equatable {
+public struct ActiveCaloriesResult: Sendable, Equatable, Codable {
     public var kcal: Double
     public var source: CaloriesSource
 
@@ -209,7 +209,7 @@ public struct ActiveCaloriesResult: Sendable, Equatable {
     }
 }
 
-public struct DailyOverview: Sendable, Equatable {
+public struct DailyOverview: Sendable, Equatable, Codable {
     public var date: String
     public var recovery: RecoveryResult
     public var healthMonitor: HealthMonitorResult
@@ -306,7 +306,7 @@ public struct DailyOverview: Sendable, Equatable {
     }
 }
 
-public struct TrendPoint: Sendable, Equatable {
+public struct TrendPoint: Sendable, Equatable, Codable {
     public var date: String
     public var recoveryScore: Double?
     public var recoveryZone: RecoveryZone
@@ -361,7 +361,7 @@ public struct TrendPoint: Sendable, Equatable {
     }
 }
 
-public struct TrendsResponse: Sendable, Equatable {
+public struct TrendsResponse: Sendable, Equatable, Codable {
     public var days: Int
     public var hrvBaselineMean: Double?
     public var hrvBaselineStd: Double?
@@ -1176,5 +1176,49 @@ public func maxHrWorkouts(_ rows: [StoredWorkoutRow]) -> [MaxHrWorkout] {
             maxHr: row.record.maxHr.map(Double.init),
             zonesSec: PartialWorkoutHrZonesSec(row.record.zonesSec)
         )
+    }
+}
+
+// MARK: - Codable
+
+/// `WorkoutSummary` 在原项目里是 `StoredWorkoutRow & { spo2Avg, spo2Min, spo2Max, vo2MaxEstimate, ... }`，
+/// 即**扁平**结构：`WorkoutRecord` 的字段与 `date`、摘要字段在同一层。
+/// Swift 侧 `StoredWorkoutRow` 是 `{ record, date }`，因此这里手工做扁平编解码。
+extension WorkoutSummary: Codable {
+    private enum SummaryKeys: String, CodingKey {
+        case date
+        case spo2Avg, spo2Min, spo2Max, vo2MaxEstimate
+        case vo2ExcludedByElevation, vo2HeatAdjusted, heatStressLevel
+    }
+
+    public init(from decoder: Decoder) throws {
+        let record = try WorkoutRecord(from: decoder)
+        let c = try decoder.container(keyedBy: SummaryKeys.self)
+        let date = try c.decode(String.self, forKey: .date)
+        self.init(
+            row: StoredWorkoutRow(record: record, date: date),
+            spo2Avg: try c.decodeIfPresent(Double.self, forKey: .spo2Avg),
+            spo2Min: try c.decodeIfPresent(Double.self, forKey: .spo2Min),
+            spo2Max: try c.decodeIfPresent(Double.self, forKey: .spo2Max),
+            vo2MaxEstimate: try c.decodeIfPresent(Double.self, forKey: .vo2MaxEstimate),
+            vo2ExcludedByElevation: try c.decodeIfPresent(Bool.self, forKey: .vo2ExcludedByElevation),
+            vo2HeatAdjusted: try c.decodeIfPresent(Bool.self, forKey: .vo2HeatAdjusted),
+            heatStressLevel: try c.decodeIfPresent(HeatStressLevel.self, forKey: .heatStressLevel)
+        )
+    }
+
+    public func encode(to encoder: Encoder) throws {
+        try row.record.encode(to: encoder)
+        var c = encoder.container(keyedBy: SummaryKeys.self)
+        try c.encode(row.date, forKey: .date)
+        // `summarizeWorkoutSpO2` / `attachWorkoutVo2Estimates` 总是写出这四个键（可能是 null）。
+        try c.encode(spo2Avg, forKey: .spo2Avg)
+        try c.encode(spo2Min, forKey: .spo2Min)
+        try c.encode(spo2Max, forKey: .spo2Max)
+        try c.encode(vo2MaxEstimate, forKey: .vo2MaxEstimate)
+        // 这三个键在原版是条件展开：不存在时必须省略，而不是写 null。
+        try c.encodeIfPresent(vo2ExcludedByElevation, forKey: .vo2ExcludedByElevation)
+        try c.encodeIfPresent(vo2HeatAdjusted, forKey: .vo2HeatAdjusted)
+        try c.encodeIfPresent(heatStressLevel, forKey: .heatStressLevel)
     }
 }

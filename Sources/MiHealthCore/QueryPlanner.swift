@@ -5,7 +5,7 @@ import Foundation
 /// 查询窗口规划（今日 / 趋势各自需要哪些日期范围）与批量 SpO2 装配，
 /// 让「取数」与「计算」分离：`computeDailyOverview` / `computeTrends` 只吃快照。
 
-public struct DailyQueryWindow: Sendable, Equatable {
+public struct DailyQueryWindow: Sendable, Equatable, Codable {
     public var todayInTz: String
     public var nowHourInTz: Double
     public var effectiveDate: String
@@ -42,7 +42,7 @@ public struct DailyQueryWindow: Sendable, Equatable {
     }
 }
 
-public struct TrendsQueryWindow: Sendable, Equatable {
+public struct TrendsQueryWindow: Sendable, Equatable, Codable {
     public var clampedDays: Int
     public var todayInTz: String
     public var nowHourInTz: Double
