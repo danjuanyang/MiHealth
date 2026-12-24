@@ -25,8 +25,17 @@ struct SettingsView: View {
     }
 }
 
-private func settingsCardShell<Content: View>(@ViewBuilder _ content: @escaping () -> Content) -> some View {
-    SolidCard(content: content)
+private struct SettingsCardShell<Content: View>: View {
+    @ViewBuilder var content: () -> Content
+
+    var body: some View {
+        SolidCard(content: content)
+    }
+}
+
+@MainActor
+private func settingsCardShell<Content: View>(@ViewBuilder _ content: () -> Content) -> SettingsCardShell<Content> {
+    SettingsCardShell(content: content)
 }
 
 // MARK: - 小米账号
