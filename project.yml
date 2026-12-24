@@ -39,6 +39,7 @@ targets:
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
         UILaunchScreen: {}
+        NSLocationWhenInUseUsageDescription: 仅在开启“户外跑步温湿度补偿”时请求一次粗略位置（城市级精度），用于查询当时气温与露点；默认关闭。
     dependencies:
       - package: MiHealthCore
 
