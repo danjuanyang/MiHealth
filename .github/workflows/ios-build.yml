@@ -32,7 +32,7 @@ jobs:
           xcodebuild test \
             -project MiHealth.xcodeproj \
             -scheme MiHealthTests \
-            -destination 'platform=iOS Simulator,name=iPhone 16' \
+            -destination 'platform=iOS Simulator,name=iPhone 17' \
             -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO
 
