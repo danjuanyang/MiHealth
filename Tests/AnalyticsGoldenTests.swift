@@ -77,7 +77,7 @@ final class AnalyticsGoldenTests: XCTestCase {
     private struct TargetJSON: Decodable { let minPct: Double; let maxPct: Double; let adviceCode: String }
 
     private func loadGolden() throws -> GoldenFile {
-        let url = Bundle(for: AnalyticsGoldenTests.self).url(forResource: "golden", withExtension: "json", subdirectory: "Fixtures")
+        let url = Bundle(for: AnalyticsGoldenTests.self).url(forResource: "golden", withExtension: "json")
             ?? Bundle.main.url(forResource: "golden", withExtension: "json")
         guard let u = url else { throw NSError(domain: "AnalyticsGoldenTests", code: 1, userInfo: [NSLocalizedDescriptionKey: "golden.json not found"]) }
         return try JSONDecoder().decode(GoldenFile.self, from: Data(contentsOf: u))
