@@ -1,9 +1,5 @@
-.build/
-DerivedData/
+node_modules/
+.golden-entry.bundle.mjs
+build/
 MiHealth.xcodeproj/
-App/Info.plist
-Payload/
 *.ipa
-.DS_Store
-Tests/Golden/private/
-*.pdf

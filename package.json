@@ -1,0 +1,16 @@
+{
+  "name": "mihealth-ios",
+  "version": "2.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Native iOS port of miband-pulse core (JSCore protocol bundle + Swift analytics)",
+  "scripts": {
+    "build:protocol": "node scripts/build-protocol.mjs",
+    "smoke:protocol": "node scripts/smoke-protocol.mjs",
+    "export:golden": "node scripts/export-golden.mjs",
+    "prepare": "npm run build:protocol && npm run smoke:protocol && npm run export:golden"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}

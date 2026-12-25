@@ -1,21 +1,10 @@
 name: MiHealth
-
 options:
-  bundleIdPrefix: local.mihealth
+  bundleIdPrefix: dev.mihealth
   deploymentTarget:
-    iOS: "26.0"
+    iOS: "17.0"
+  xcodeVersion: "26.0"
   createIntermediateGroups: true
-
-packages:
-  MiHealthCore:
-    path: .
-
-settings:
-  base:
-    IPHONEOS_DEPLOYMENT_TARGET: "26.0"
-    SWIFT_VERSION: "6.0"
-    TARGETED_DEVICE_FAMILY: "1,2"
-    SDKROOT: iphoneos
 
 targets:
   MiHealth:
@@ -23,28 +12,42 @@ targets:
     platform: iOS
     sources:
       - path: App
-    info:
-      path: App/Info.plist
-      properties:
-        CFBundleDisplayName: MiHealth
-        CFBundleExecutable: $(EXECUTABLE_NAME)
-        CFBundleIdentifier: $(PRODUCT_BUNDLE_IDENTIFIER)
-        CFBundleName: $(PRODUCT_NAME)
-        CFBundlePackageType: APPL
-        CFBundleShortVersionString: 0.0.1
-        CFBundleVersion: "1"
-        LSRequiresIPhoneOS: true
-        UIRequiredDeviceCapabilities:
-          - arm64
-        UISupportedInterfaceOrientations:
-          - UIInterfaceOrientationPortrait
-        UILaunchScreen: {}
-        NSLocationWhenInUseUsageDescription: 仅在开启“户外跑步温湿度补偿”时请求一次粗略位置（城市级精度），用于查询当时气温与露点；默认关闭。
-    dependencies:
-      - package: MiHealthCore
+      - path: Cloud
+      - path: Store
+      - path: Analytics
+      - path: Resources/miprotocol.js
+        buildPhase: resources
+      - path: Resources/LICENSE-miband-pulse.txt
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.mihealth.ios
+        MARKETING_VERSION: "2.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "5.9"
+        TARGETED_DEVICE_FAMILY: "1"
+        IPHONEOS_DEPLOYMENT_TARGET: "17.0"
+        SDKROOT: iphoneos
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_CFBundleDisplayName: MiHealth
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: ""
+        DEVELOPMENT_TEAM: ""
+        ENABLE_PREVIEWS: YES
 
-schemes:
-  MiHealth:
-    build:
-      targets:
-        MiHealth: [build, run, test, profile, analyze, archive]
+  MiHealthTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: Tests
+    dependencies:
+      - target: MiHealth
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.mihealth.ios.tests
+        SWIFT_VERSION: "5.9"
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/MiHealth.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/MiHealth"
+        BUNDLE_LOADER: "$(TEST_HOST)"

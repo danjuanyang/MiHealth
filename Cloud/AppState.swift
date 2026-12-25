@@ -1,0 +1,162 @@
+import Foundation
+import SwiftUI
+
+/// Coordinates login, sync, local storage and Swift analytics for the SwiftUI views.
+@MainActor
+final class AppState: ObservableObject {
+    @Published var isLoggedIn = false
+    @Published var loginChallenge: PendingLoginChallenge?
+    @Published var otpResult: SendOtpResult?
+    @Published var errorMessage: String?
+    @Published var isBusy = false
+    @Published var lastSyncAt: String?
+    @Published var report: DailyReport?
+
+    var profile: UserProfile {
+        get {
+            let d = UserDefaults.standard
+            var p = UserProfile()
+            if d.object(forKey: "profile.age") != nil { p.age = d.integer(forKey: "profile.age") }
+            if let sex = d.string(forKey: "profile.sex") { p.sex = sex }
+            if d.object(forKey: "profile.heightCm") != nil { p.heightCm = d.double(forKey: "profile.heightCm") }
+            if d.object(forKey: "profile.weightKg") != nil { p.weightKg = d.double(forKey: "profile.weightKg") }
+            if d.object(forKey: "profile.customMaxHr") != nil { p.customMaxHr = d.integer(forKey: "profile.customMaxHr") }
+            if d.object(forKey: "profile.baseSleepNeedMin") != nil { p.baseSleepNeedMin = d.integer(forKey: "profile.baseSleepNeedMin") }
+            return p
+        }
+        set {
+            let d = UserDefaults.standard
+            d.set(newValue.age, forKey: "profile.age")
+            d.set(newValue.sex, forKey: "profile.sex")
+            d.set(newValue.heightCm, forKey: "profile.heightCm")
+            d.set(newValue.weightKg, forKey: "profile.weightKg")
+            d.set(newValue.customMaxHr, forKey: "profile.customMaxHr")
+            d.set(newValue.baseSleepNeedMin, forKey: "profile.baseSleepNeedMin")
+            recomputeReport()
+        }
+    }
+
+    init() {
+        isLoggedIn = KeychainStore.loadCredentials() != nil
+        lastSyncAt = MetricsRepo.shared.getKv("last_sync_at")
+        if isLoggedIn { recomputeReport() }
+    }
+
+    // MARK: Login (exact original miband-pulse flow via JS bundle)
+
+    func login(account: String, password: String) async {
+        isBusy = true; errorMessage = nil; loginChallenge = nil; otpResult = nil
+        defer { isBusy = false }
+        do {
+            let deviceId = KeychainStore.get("device_id")
+            let outcome = try await MiProtocolBridge.shared.call(
+                "login", args: ["account": account, "password": password, "deviceId": deviceId as Any],
+                as: LoginOutcome.self
+            )
+            switch outcome {
+            case .success(let creds):
+                KeychainStore.saveCredentials(creds)
+                isLoggedIn = true
+                await sync()
+            case .challenge(let challenge):
+                loginChallenge = challenge
+            }
+        } catch {
+            errorMessage = String(describing: error)
+        }
+    }
+
+    func sendOtp(code: String? = nil, channel: String? = nil) async {
+        guard let challenge = loginChallenge else { return }
+        isBusy = true; errorMessage = nil
+        defer { isBusy = false }
+        do {
+            var args: [String: Any] = ["challengeId": challenge.challengeId, "allowChannelFallback": true]
+            if let code = code, !code.isEmpty { args["captchaCode"] = code }
+            if let channel = channel { args["channel"] = channel }
+            otpResult = try await MiProtocolBridge.shared.call("sendOtp", args: args, as: SendOtpResult.self)
+        } catch {
+            errorMessage = String(describing: error)
+        }
+    }
+
+    func verifyOtp(_ code: String) async {
+        guard let challenge = loginChallenge else { return }
+        isBusy = true; errorMessage = nil
+        defer { isBusy = false }
+        do {
+            let creds = try await MiProtocolBridge.shared.call(
+                "verifyOtp", args: ["challengeId": challenge.challengeId, "code": code],
+                as: MiCredentials.self
+            )
+            KeychainStore.saveCredentials(creds)
+            loginChallenge = nil
+            otpResult = nil
+            isLoggedIn = true
+            await sync()
+        } catch {
+            errorMessage = String(describing: error)
+        }
+    }
+
+    func logout() {
+        KeychainStore.clearCredentials()
+        isLoggedIn = false
+        loginChallenge = nil
+        otpResult = nil
+        report = nil
+    }
+
+    // MARK: Sync
+
+    func sync() async {
+        guard var creds = KeychainStore.loadCredentials() else { return }
+        isBusy = true; errorMessage = nil
+        defer { isBusy = false }
+        do {
+            // Refresh short-lived serviceToken when needed (original refreshSession).
+            do {
+                creds = try await MiProtocolBridge.shared.call("refreshSession", args: ["credentials": credsJSON(creds)], as: MiCredentials.self)
+                KeychainStore.saveCredentials(creds)
+            } catch {
+                // passToken may still be valid; pullMiFitnessBatch handles MiAuthExpiredError.
+            }
+            let region = try? await MiProtocolBridge.shared.call("discoverRegion", args: ["credentials": credsJSON(creds)], as: String.self)
+            if let region = region, !region.isEmpty { creds.region = region; KeychainStore.saveCredentials(creds) }
+
+            let since = MetricsRepo.shared.getKv("last_sync_at").flatMap { Double($0) }
+            let batchJson = try await MiProtocolBridge.shared.call("pull", args: [
+                "credentials": credsJSON(creds),
+                "days": 60,
+                "timeZone": TimeZone.current.identifier,
+                "sinceSec": since as Any
+            ])
+            guard let data = batchJson.data(using: .utf8),
+                  let batch = try? JSONDecoder().decode(ParsedSyncBatch.self, from: data) else {
+                throw MiBridgeError.invalidResponse
+            }
+            if !batch.failedStreams.isEmpty {
+                errorMessage = "部分数据流同步失败：" + batch.failedStreams.map { $0.name }.joined(separator: "、")
+            }
+            await MainActor.run { MetricsRepo.shared.ingest(batch, timeZone: TimeZone.current.identifier) }
+            MetricsRepo.shared.setKv("last_sync_at", String(Int(Date().timeIntervalSince1970)))
+            lastSyncAt = MetricsRepo.shared.getKv("last_sync_at")
+            recomputeReport()
+        } catch {
+            errorMessage = String(describing: error)
+        }
+    }
+
+    private func credsJSON(_ creds: MiCredentials) -> [String: Any] {
+        (try? JSONSerialization.jsonObject(with: JSONEncoder().encode(creds))) as? [String: Any] ?? [:]
+    }
+
+    func recomputeReport() {
+        guard isLoggedIn else { return }
+        let profile = self.profile
+        Task.detached(priority: .utility) {
+            let r = DailyReportBuilder.build(profile: profile)
+            await MainActor.run { self.report = r }
+        }
+    }
+}
