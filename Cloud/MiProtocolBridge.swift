@@ -66,7 +66,7 @@ final class MiProtocolBridge {
             return typed ?? arrayVal
         }
         cryptoObj.setObject(getRandomValues, forKeyedSubscript: "getRandomValues")
-        ctx.setObject(cryptoObj, forKeyedSubscript: "crypto")
+        ctx.setObject(cryptoObj, forKeyedSubscript: "crypto" as NSString)
 
         // 2) setTimeout / clearTimeout (region.ts fresh-grace + client.ts retry backoff)
         let setTimer: @convention(block) (JSValue, JSValue) -> JSValue = { [weak self] fn, delayVal in
@@ -89,8 +89,8 @@ final class MiProtocolBridge {
             let id = idVal.toInt32()
             self.timers.removeValue(forKey: Int(id))?.cancel()
         }
-        ctx.setObject(setTimer, forKeyedSubscript: "setTimeout")
-        ctx.setObject(clearTimer, forKeyedSubscript: "clearTimeout")
+        ctx.setObject(setTimer, forKeyedSubscript: "setTimeout" as NSString)
+        ctx.setObject(clearTimer, forKeyedSubscript: "clearTimeout" as NSString)
 
         // 3) __miNativeRequest(reqJson, resolve(respJson), reject(errMsg))
         let nativeRequest: @convention(block) (String, JSValue, JSValue) -> Void = { [weak self] reqJson, resolve, reject in
@@ -112,7 +112,7 @@ final class MiProtocolBridge {
                 }
             }
         }
-        ctx.setObject(nativeRequest, forKeyedSubscript: "__miNativeRequest")
+        ctx.setObject(nativeRequest, forKeyedSubscript: "__miNativeRequest" as NSString)
 
         // 4) banner polyfills + protocol bundle (order matters: polyfills run first)
         ctx.evaluateScript(source)

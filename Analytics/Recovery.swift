@@ -67,7 +67,7 @@ enum RecoveryEngine {
         }
         if jetLagDamped { notes.append("jet_lag_protected") }
 
-        let sleepComponent = sleepScore
+        let sleepComponent: Int? = sleepScore.map { Int($0.rounded()) }
         let calibrating = (hrvComponent != nil && validHrv.count < 7) || (rhrComponent != nil && validRhr.count < 7)
 
         let hrvEstablished = hrvComponent != nil && validHrv.count >= 3
@@ -78,7 +78,7 @@ enum RecoveryEngine {
         var weighted: [(score: Double, weight: Double)] = []
         if includeHrv, let c = hrvComponent { weighted.append((Double(c), 0.45)) }
         if includeRhr, let c = rhrComponent { weighted.append((Double(c), 0.30)) }
-        if let s = sleepComponent { weighted.append((s, 0.25)) }
+        if let s = sleepComponent { weighted.append((Double(s), 0.25)) }
 
         let hrvBaseline: BaselineStats? = (rawHrvStats != nil && lnHrvStats != nil)
             ? BaselineStats(mean: round1(exp(lnHrvStats!.mean)), std: round1(rawHrvStats!.std), count: rawHrvStats!.count)
