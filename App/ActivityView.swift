@@ -20,7 +20,7 @@ struct ActivityView: View {
                             VStack(alignment: .leading) {
                                 Text("近 7 日负荷（%）").font(.headline)
                                 Chart(week) { p in
-                                    BarMark(x: .value("日期", p.date.suffix(5)), y: .value("负荷", p.strainPct))
+                                    BarMark(x: .value("日期", String(p.date.suffix(5))), y: .value("负荷", p.strainPct))
                                     RuleMark(y: .value("目标上限", p.targetMaxPct))
                                         .foregroundStyle(.orange.opacity(0.6))
                                         .lineStyle(StrokeStyle(lineWidth: 1, dash: [4, 3]))

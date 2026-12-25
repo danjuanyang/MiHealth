@@ -21,9 +21,9 @@ struct TrendsView: View {
                                 Text("恢复度").font(.headline)
                                 Chart(points) { p in
                                     if let score = p.recoveryScore {
-                                        LineMark(x: .value("日期", p.date.suffix(5)), y: .value("恢复度", score))
+                                        LineMark(x: .value("日期", String(p.date.suffix(5))), y: .value("恢复度", score))
                                             .foregroundStyle(Theme.zoneColor(r.recovery.zone))
-                                        PointMark(x: .value("日期", p.date.suffix(5)), y: .value("恢复度", score))
+                                        PointMark(x: .value("日期", String(p.date.suffix(5))), y: .value("恢复度", score))
                                     }
                                 }
                                 .frame(height: 180)
@@ -35,7 +35,7 @@ struct TrendsView: View {
                                 Text("睡眠分数").font(.headline)
                                 Chart(points) { p in
                                     if let score = p.sleepScore {
-                                        BarMark(x: .value("日期", p.date.suffix(5)), y: .value("睡眠", score))
+                                        BarMark(x: .value("日期", String(p.date.suffix(5))), y: .value("睡眠", score))
                                     }
                                 }
                                 .frame(height: 160)
