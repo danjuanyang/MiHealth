@@ -135,8 +135,8 @@ final class AppState: ObservableObject {
                   let batch = try? JSONDecoder().decode(ParsedSyncBatch.self, from: data) else {
                 throw MiBridgeError.invalidResponse
             }
-            if !batch.failedStreams.isEmpty {
-                errorMessage = "部分数据流同步失败：" + batch.failedStreams.map { $0.name }.joined(separator: "、")
+            if let failed = batch.failedStreams, !failed.isEmpty {
+                errorMessage = "部分数据流同步失败：" + failed.map { $0.name }.joined(separator: "、")
             }
             await MainActor.run { MetricsRepo.shared.ingest(batch, timeZone: TimeZone.current.identifier) }
             MetricsRepo.shared.setKv("last_sync_at", String(Int(Date().timeIntervalSince1970)))

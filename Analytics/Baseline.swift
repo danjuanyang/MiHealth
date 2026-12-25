@@ -99,7 +99,7 @@ enum Baseline {
                 cluster.contains { other in
                     let overlap = min(row.endTime, other.endTime) - max(row.startTime, other.startTime)
                     let span = max(1, min(row.endTime - row.startTime, other.endTime - other.startTime))
-                    return overlap > 0 && (overlap >= 0.5 * Double(span) || abs(row.startTime - other.startTime) <= 300)
+                    return overlap > 0 && (Double(overlap) >= 0.5 * Double(span) || abs(row.startTime - other.startTime) <= 300)
                 }
             }) {
                 clusters[idx].append(row)
