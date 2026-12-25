@@ -13,7 +13,7 @@ enum SleepEngine {
     private static func extractSleepLatencyMin(_ episode: [LocalSleepRow]) -> Int? {
         guard let first = episode.min(by: { $0.startTime < $1.startTime }) else { return nil }
         guard let inBed = first.inBedStartTs, inBed > 0, inBed <= first.startTime else { return nil }
-        let lat = Int(((first.startTime - inBed) / 60).rounded())
+        let lat = Int((Double(first.startTime - inBed) / 60.0).rounded())
         return lat >= 0 && lat <= 240 ? lat : nil
     }
 

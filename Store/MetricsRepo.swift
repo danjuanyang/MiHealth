@@ -218,7 +218,7 @@ final class MetricsRepo {
     func heartRate(on date: String) -> [(ts: Int, bpm: Int)] {
         var out: [(Int, Int)] = []
         queryRows("SELECT ts, bpm FROM heart_rate_samples WHERE date = ? ORDER BY ts", [date]) { stmt in
-            out.append((Int(sqlite3_column_int64(stmt, 0)), Int(sqlite3_column_int32(stmt, 1))))
+            out.append((Int(sqlite3_column_int64(stmt, 0)), Int(sqlite3_column_int(stmt, 1))))
         }
         return out
     }
@@ -226,7 +226,7 @@ final class MetricsRepo {
     func restingHr(on date: String) -> Int? {
         var out: Int?
         queryRows("SELECT bpm FROM resting_hr_daily WHERE date = ?", [date]) { stmt in
-            out = Int(sqlite3_column_int32(stmt, 0))
+            out = Int(sqlite3_column_int(stmt, 0))
         }
         return out
     }
@@ -234,7 +234,7 @@ final class MetricsRepo {
     func spo2(on date: String) -> [Int] {
         var out: [Int] = []
         queryRows("SELECT value FROM spo2_samples WHERE date = ? ORDER BY ts", [date]) { stmt in
-            out.append(Int(sqlite3_column_int32(stmt, 0)))
+            out.append(Int(sqlite3_column_int(stmt, 0)))
         }
         return out
     }
