@@ -48,8 +48,11 @@ struct LoginView: View {
                             // OTP challenge: loginWithPassword auto-sends a code, so show the
                             // verification input immediately instead of forcing a duplicate send.
                             if app.otpSent {
-                                if let target = ch.maskedTarget {
+                                if let target = ch.maskedTarget, !target.isEmpty {
                                     Text("验证码已发送至 \(target)").font(.caption).foregroundStyle(.secondary)
+                                } else {
+                                    Text("验证码自动发送未成功（见上方提示），请点「重新发送验证码」或切换接收方式。")
+                                        .font(.caption).foregroundStyle(.secondary)
                                 }
                                 TextField("短信 / 邮箱验证码", text: $otpCode)
                                     .keyboardType(.numberPad)
@@ -84,6 +87,8 @@ struct LoginView: View {
                     Section {
                         Text(err).foregroundStyle(.red).font(.footnote)
                         Text("若反复出现 20024（用户行为被限制），请确认未走代理/VPN，并在「设置」中重置登录指纹后间隔数小时再试。")
+                            .font(.caption2).foregroundStyle(.secondary)
+                        Text("若发送验证码报「非法请求」，多为小米风控/频控：请先等待 30–60 分钟，期间勿反复点击重发；也可切换接收方式（短信 ↔ 邮箱）后再试。")
                             .font(.caption2).foregroundStyle(.secondary)
                     }
                 }

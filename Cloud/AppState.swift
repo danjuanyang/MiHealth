@@ -122,7 +122,10 @@ final class AppState: ObservableObject {
     }
 
     func logout() {
-        KeychainStore.clearCredentials()
+        // Keep the stable device fingerprint: it identifies THIS device, not the account.
+        // Wiping it on logout makes every re-login look like a brand-new device, which
+        // tightens Xiaomi risk control (observed as 非法请求 on auto-send OTP).
+        KeychainStore.delete("mi_credentials")
         isLoggedIn = false
         loginChallenge = nil
         otpSent = false
