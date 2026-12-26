@@ -7,6 +7,13 @@ struct LoginView: View {
     @State private var otpCode = ""
     @State private var captchaCode = ""
 
+    private func decodeImage(_ base64: String?) -> UIImage? {
+        guard let b64 = base64 else { return nil }
+        let cleaned = b64.replacingOccurrences(of: "data:image/jpeg;base64,", with: "")
+        guard let data = Data(base64Encoded: cleaned) else { return nil }
+        return UIImage(data: data)
+    }
+
     var body: some View {
         NavigationStack {
             Form {
@@ -21,28 +28,53 @@ struct LoginView: View {
                     }
                 }
 
-                if let challenge = app.loginChallenge {
-                    Section("安全验证 · \(challenge.message)") {
-                        if let b64 = challenge.captchaImageBase64,
-                           let data = Data(base64Encoded: b64.replacingOccurrences(of: "data:image/jpeg;base64,", with: "")),
-                           let image = UIImage(data: data) {
-                            Image(uiImage: image).resizable().scaledToFit().frame(maxHeight: 120)
+                if let ch = app.loginChallenge {
+                    Section(ch.type == "captcha" ? "图形验证码" : "安全验证") {
+                        Text(ch.message).font(.footnote).foregroundStyle(.secondary)
+
+                        if ch.type == "captcha" {
+                            if let image = decodeImage(ch.captchaImageBase64) {
+                                Image(uiImage: image).resizable().scaledToFit().frame(maxHeight: 120)
+                            }
                             TextField("图形验证码", text: $captchaCode)
-                            Button("提交验证码并发送 OTP") { Task { await app.sendOtp(code: captchaCode) } }
+                            Button("验证并继续登录") {
+                                Task {
+                                    await app.login(account: account, password: password,
+                                                    captchaChallengeId: ch.challengeId, captchaCode: captchaCode)
+                                }
+                            }
+                            .disabled(captchaCode.isEmpty)
                         } else {
-                            Button("发送验证码") { Task { await app.sendOtp() } }
-                        }
-                        if app.otpResult != nil {
-                            TextField("短信 / 邮箱验证码", text: $otpCode).keyboardType(.numberPad)
-                            Button("验证并登录") { Task { await app.verifyOtp(otpCode) } }
-                                .disabled(otpCode.isEmpty)
-                        }
-                        if let channels = challenge.availableChannels, channels.count > 1 {
-                            Picker("接收方式", selection: Binding(
-                                get: { app.otpResult?.channel ?? channels[0] },
-                                set: { channel in Task { await app.sendOtp(channel: channel) } }
-                            )) {
-                                ForEach(channels, id: \.self) { Text($0 == "phone" ? "短信" : "邮箱").tag($0) }
+                            // OTP challenge: loginWithPassword auto-sends a code, so show the
+                            // verification input immediately instead of forcing a duplicate send.
+                            if app.otpSent {
+                                if let target = ch.maskedTarget {
+                                    Text("验证码已发送至 \(target)").font(.caption).foregroundStyle(.secondary)
+                                }
+                                TextField("短信 / 邮箱验证码", text: $otpCode)
+                                    .keyboardType(.numberPad)
+                                    .textContentType(.oneTimeCode)
+                                Button("验证并登录") { Task { await app.verifyOtp(otpCode) } }
+                                    .disabled(otpCode.isEmpty)
+                                Button("重新发送验证码") { Task { await app.sendOtp() } }
+                                    .font(.footnote)
+                            } else {
+                                // Auto-send needed a captcha first (or failed), show it now.
+                                if let b64 = app.sendOtpCaptchaBase64 ?? ch.captchaImageBase64,
+                                   let image = decodeImage(b64) {
+                                    Image(uiImage: image).resizable().scaledToFit().frame(maxHeight: 120)
+                                    TextField("图形验证码", text: $captchaCode)
+                                }
+                                Button("发送验证码") { Task { await app.sendOtp(code: captchaCode) } }
+                            }
+
+                            if let channels = ch.availableChannels, channels.count > 1 {
+                                Picker("接收方式", selection: Binding(
+                                    get: { ch.channel ?? channels[0] },
+                                    set: { channel in Task { await app.sendOtp(channel: channel) } }
+                                )) {
+                                    ForEach(channels, id: \.self) { Text($0 == "phone" ? "短信" : "邮箱").tag($0) }
+                                }
                             }
                         }
                     }
@@ -51,7 +83,7 @@ struct LoginView: View {
                 if let err = app.errorMessage {
                     Section {
                         Text(err).foregroundStyle(.red).font(.footnote)
-                        Text("登录流程与小米官方协议一致；若使用蜂窝数据失败，请核对网络代理与系统时间。")
+                        Text("若反复出现 20024（用户行为被限制），请确认未走代理/VPN，并在「设置」中重置登录指纹后间隔数小时再试。")
                             .font(.caption2).foregroundStyle(.secondary)
                     }
                 }
@@ -63,7 +95,9 @@ struct LoginView: View {
             }
             .navigationTitle("MiHealth")
             .overlay {
-                if app.isBusy { ProgressView().padding().background(.regularMaterial, in: RoundedRectangle(cornerRadius: 12)) }
+                if app.isBusy {
+                    ProgressView().padding().background(.regularMaterial, in: RoundedRectangle(cornerRadius: 12))
+                }
             }
         }
     }

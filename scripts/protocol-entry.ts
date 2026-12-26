@@ -32,11 +32,14 @@ async function dispatch(method: string, args: Record<string, any>): Promise<unkn
   switch (method) {
     case 'login': {
       // Keep exact original argument order; transport is the 5th parameter.
+      const captcha = args.captcha && args.captcha.challengeId
+        ? { challengeId: String(args.captcha.challengeId), code: String(args.captcha.code ?? '') }
+        : undefined;
       return await loginWithPassword(
         String(args.account ?? ''),
         String(args.password ?? ''),
         args.deviceId ? String(args.deviceId) : undefined,
-        undefined,
+        captcha,
         t,
       );
     }

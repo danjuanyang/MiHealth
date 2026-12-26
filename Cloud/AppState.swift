@@ -6,7 +6,8 @@ import SwiftUI
 final class AppState: ObservableObject {
     @Published var isLoggedIn = false
     @Published var loginChallenge: PendingLoginChallenge?
-    @Published var otpResult: SendOtpResult?
+    @Published var otpSent = false
+    @Published var sendOtpCaptchaBase64: String?
     @Published var errorMessage: String?
     @Published var isBusy = false
     @Published var lastSyncAt: String?
@@ -42,24 +43,42 @@ final class AppState: ObservableObject {
         if isLoggedIn { recomputeReport() }
     }
 
+    private func persistCredentials(_ creds: MiCredentials) {
+        KeychainStore.saveCredentials(creds)
+        // Stable device fingerprint: loginWithPassword generates a random wb_ deviceId
+        // when none is supplied. Persist it so subsequent attempts do not look like
+        // a brand-new device each time (which triggers Xiaomi risk control code 20024).
+        KeychainStore.set(creds.deviceId, for: "device_id")
+    }
+
     // MARK: Login (exact original miband-pulse flow via JS bundle)
 
-    func login(account: String, password: String) async {
-        isBusy = true; errorMessage = nil; loginChallenge = nil; otpResult = nil
+    func login(account: String, password: String,
+               captchaChallengeId: String? = nil, captchaCode: String? = nil) async {
+        isBusy = true; errorMessage = nil; sendOtpCaptchaBase64 = nil
         defer { isBusy = false }
         do {
-            let deviceId = KeychainStore.get("device_id")
-            let outcome = try await MiProtocolBridge.shared.call(
-                "login", args: ["account": account, "password": password, "deviceId": deviceId as Any],
-                as: LoginOutcome.self
-            )
+            var args: [String: Any] = [
+                "account": account,
+                "password": password,
+                "deviceId": KeychainStore.get("device_id") as Any
+            ]
+            if let cid = captchaChallengeId, let code = captchaCode {
+                args["captcha"] = ["challengeId": cid, "code": code]
+            }
+            let outcome = try await MiProtocolBridge.shared.call("login", args: args, as: LoginOutcome.self)
             switch outcome {
             case .success(let creds):
-                KeychainStore.saveCredentials(creds)
+                persistCredentials(creds)
+                loginChallenge = nil
+                otpSent = false
                 isLoggedIn = true
                 await sync()
             case .challenge(let challenge):
                 loginChallenge = challenge
+                // loginWithPassword auto-sends OTP when notificationUrl is present.
+                // Show the OTP input immediately; never trigger a duplicate send.
+                otpSent = challenge.type == "otp" && challenge.otpSendNeedsCaptcha != true
             }
         } catch {
             errorMessage = String(describing: error)
@@ -74,7 +93,9 @@ final class AppState: ObservableObject {
             var args: [String: Any] = ["challengeId": challenge.challengeId, "allowChannelFallback": true]
             if let code = code, !code.isEmpty { args["captchaCode"] = code }
             if let channel = channel { args["channel"] = channel }
-            otpResult = try await MiProtocolBridge.shared.call("sendOtp", args: args, as: SendOtpResult.self)
+            let result = try await MiProtocolBridge.shared.call("sendOtp", args: args, as: SendOtpResult.self)
+            otpSent = result.sent
+            sendOtpCaptchaBase64 = result.captchaImageBase64
         } catch {
             errorMessage = String(describing: error)
         }
@@ -89,9 +110,10 @@ final class AppState: ObservableObject {
                 "verifyOtp", args: ["challengeId": challenge.challengeId, "code": code],
                 as: MiCredentials.self
             )
-            KeychainStore.saveCredentials(creds)
+            persistCredentials(creds)
             loginChallenge = nil
-            otpResult = nil
+            otpSent = false
+            sendOtpCaptchaBase64 = nil
             isLoggedIn = true
             await sync()
         } catch {
@@ -103,8 +125,15 @@ final class AppState: ObservableObject {
         KeychainStore.clearCredentials()
         isLoggedIn = false
         loginChallenge = nil
-        otpResult = nil
+        otpSent = false
+        sendOtpCaptchaBase64 = nil
         report = nil
+    }
+
+    /// Clears only the device fingerprint for recovering from Xiaomi risk control (20024).
+    func resetDeviceFingerprint() {
+        KeychainStore.delete("device_id")
+        logout()
     }
 
     // MARK: Sync
@@ -114,15 +143,14 @@ final class AppState: ObservableObject {
         isBusy = true; errorMessage = nil
         defer { isBusy = false }
         do {
-            // Refresh short-lived serviceToken when needed (original refreshSession).
             do {
                 creds = try await MiProtocolBridge.shared.call("refreshSession", args: ["credentials": credsJSON(creds)], as: MiCredentials.self)
-                KeychainStore.saveCredentials(creds)
+                persistCredentials(creds)
             } catch {
                 // passToken may still be valid; pullMiFitnessBatch handles MiAuthExpiredError.
             }
             let region = try? await MiProtocolBridge.shared.call("discoverRegion", args: ["credentials": credsJSON(creds)], as: String.self)
-            if let region = region, !region.isEmpty { creds.region = region; KeychainStore.saveCredentials(creds) }
+            if let region = region, !region.isEmpty { creds.region = region; persistCredentials(creds) }
 
             let since = MetricsRepo.shared.getKv("last_sync_at").flatMap { Double($0) }
             let batchJson = try await MiProtocolBridge.shared.call("pull", args: [

@@ -22,6 +22,8 @@ struct SettingsView: View {
 
                 Section("小米账号") {
                     Button("退出登录并清除凭证", role: .destructive) { app.logout() }
+                    Button("重置登录指纹（用于风控 20024 后恢复）") { app.resetDeviceFingerprint() }
+                        .font(.footnote)
                 }
 
                 Section("关于") {

@@ -3654,11 +3654,12 @@
     const t = transport();
     switch (method) {
       case "login": {
+        const captcha = args.captcha && args.captcha.challengeId ? { challengeId: String(args.captcha.challengeId), code: String(args.captcha.code ?? "") } : void 0;
         return await loginWithPassword(
           String(args.account ?? ""),
           String(args.password ?? ""),
           args.deviceId ? String(args.deviceId) : void 0,
-          void 0,
+          captcha,
           t
         );
       }

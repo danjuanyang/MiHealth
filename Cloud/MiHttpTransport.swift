@@ -209,7 +209,8 @@ private final class MiSessionDelegate: NSObject, URLSessionDataDelegate {
             }
         }
         let text = String(decoding: state.data, as: UTF8.self)
-        let bytes: [UInt8]? = nil // responseType "bytes" is not used by the V1 7-stream sync path
+        // Captcha image fetches (passport.ts:112, otp.ts:307) require raw bytes.
+        let bytes: [UInt8]? = req.responseType.lowercased() == "bytes" ? [UInt8](state.data) : nil
         continuation.resume(returning: MiHttpResponse(
             status: http.statusCode,
             ok: (200..<300).contains(http.statusCode),
