@@ -100,13 +100,17 @@ func splitSetCookieHeaders(_ raw: String) -> [String] {
 
 private final class MiTaskState {
     let disableRedirects: Bool
+    let responseType: String
     var response: HTTPURLResponse?
     var data = Data()
     var blockedRedirect = false
     var oversized = false
     var continuation: CheckedContinuation<MiHttpResponse, Error>?
 
-    init(disableRedirects: Bool) { self.disableRedirects = disableRedirects }
+    init(disableRedirects: Bool, responseType: String) {
+        self.disableRedirects = disableRedirects
+        self.responseType = responseType
+    }
 }
 
 private final class MiSessionDelegate: NSObject, URLSessionDataDelegate {
@@ -210,7 +214,7 @@ private final class MiSessionDelegate: NSObject, URLSessionDataDelegate {
         }
         let text = String(decoding: state.data, as: UTF8.self)
         // Captcha image fetches (passport.ts:112, otp.ts:307) require raw bytes.
-        let bytes: [UInt8]? = req.responseType.lowercased() == "bytes" ? [UInt8](state.data) : nil
+        let bytes: [UInt8]? = state.responseType.lowercased() == "bytes" ? [UInt8](state.data) : nil
         continuation.resume(returning: MiHttpResponse(
             status: http.statusCode,
             ok: (200..<300).contains(http.statusCode),
@@ -277,7 +281,7 @@ final class MiHttpTransport {
         }
         let delegate = disableRedirects ? blockingDelegate : followingDelegate
         let task = session(disableRedirects: disableRedirects).dataTask(with: urlRequest)
-        let state = MiTaskState(disableRedirects: disableRedirects)
+        let state = MiTaskState(disableRedirects: disableRedirects, responseType: req.responseType)
         return try await withCheckedThrowingContinuation { continuation in
             state.continuation = continuation
             delegate.register(task: task, state: state)
