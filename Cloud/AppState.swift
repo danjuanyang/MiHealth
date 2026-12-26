@@ -143,26 +143,25 @@ final class AppState: ObservableObject {
         isBusy = true; errorMessage = nil
         defer { isBusy = false }
         do {
-            do {
-                creds = try await MiProtocolBridge.shared.call("refreshSession", args: ["credentials": credsJSON(creds)], as: MiCredentials.self)
-                persistCredentials(creds)
-            } catch {
-                // passToken may still be valid; pullMiFitnessBatch handles MiAuthExpiredError.
-            }
-            let region = try? await MiProtocolBridge.shared.call("discoverRegion", args: ["credentials": credsJSON(creds)], as: String.self)
-            if let region = region, !region.isEmpty { creds.region = region; persistCredentials(creds) }
-
-            let since = MetricsRepo.shared.getKv("last_sync_at").flatMap { Double($0) }
-            let batchJson = try await MiProtocolBridge.shared.call("pull", args: [
+            // Exactly the original mobile app orchestration (mobileSync.ts:455):
+            // pull with current creds → on 401 auto-refresh via passToken → retry →
+            // on zero records discoverRegion → retry. NO proactive refreshSession here:
+            // it rotates the serviceToken server-side and, if the new token capture
+            // fails, leaves us pulling with a dead token (observed as HTTP 401).
+            var args: [String: Any] = [
                 "credentials": credsJSON(creds),
                 "days": 60,
-                "timeZone": TimeZone.current.identifier,
-                "sinceSec": since as Any
-            ])
-            guard let data = batchJson.data(using: .utf8),
-                  let batch = try? JSONDecoder().decode(ParsedSyncBatch.self, from: data) else {
-                throw MiBridgeError.invalidResponse
+                "timeZone": TimeZone.current.identifier
+            ]
+            if let since = MetricsRepo.shared.getKv("last_sync_at").flatMap({ Double($0) }), since > 0 {
+                args["sinceSec"] = since
             }
+            let outcome = try await MiProtocolBridge.shared.call("pull", args: args, as: PullOutcome.self)
+            if outcome.credentialsUpdated {
+                creds = outcome.credentials
+                persistCredentials(creds)
+            }
+            let batch = outcome.batch
             if let failed = batch.failedStreams, !failed.isEmpty {
                 errorMessage = "部分数据流同步失败：" + failed.map { $0.name }.joined(separator: "、")
             }

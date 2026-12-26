@@ -15,7 +15,7 @@ import { sendEmailOtp, verifyEmailOtp } from '../../参考项目/miband-pulse/pa
 import { refreshSession } from '../../参考项目/miband-pulse/packages/core/src/miclient/auth/sts.js';
 import { discoverRegion } from '../../参考项目/miband-pulse/packages/core/src/miclient/auth/region.js';
 import { cancelAuthChallenge } from '../../参考项目/miband-pulse/packages/core/src/miclient/auth/challengeStore.js';
-import { pullMiFitnessBatch } from '../../参考项目/miband-pulse/packages/core/src/sync/engine.js';
+import { pullMiFitnessWithAutoRefresh } from '../../参考项目/miband-pulse/packages/core/src/sync/engine.js';
 
 type SwiftTransport = { request(req: MiHttpRequest): Promise<MiHttpResponse> };
 
@@ -64,7 +64,10 @@ async function dispatch(method: string, args: Record<string, any>): Promise<unkn
       return await discoverRegion(args.credentials as MiCredentials, t);
     }
     case 'pull': {
-      return await pullMiFitnessBatch(
+      // Use the exact orchestration the original mobile app uses (mobileSync.ts:455):
+      // pull → on MiAuthExpiredError refresh via passToken → retry; on zero records →
+      // discoverRegion → retry. Returns { batch, credentials, credentialsUpdated }.
+      return await pullMiFitnessWithAutoRefresh(
         args.credentials as MiCredentials,
         Number(args.days ?? 60),
         String(args.timeZone ?? 'Asia/Shanghai'),

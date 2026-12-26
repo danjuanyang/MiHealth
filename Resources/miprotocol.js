@@ -3641,6 +3641,38 @@
       ...failedStreams.length > 0 ? { failedStreams } : {}
     };
   }
+  async function pullMiFitnessWithAutoRefresh(creds, days, timeZone, transport2 = fetchHttpTransport, options = {}) {
+    let activeCreds = creds;
+    let credentialsUpdated = false;
+    let batch;
+    try {
+      batch = await pullMiFitnessBatch(activeCreds, days, timeZone, transport2, options);
+    } catch (err) {
+      if (err instanceof MiAuthExpiredError && activeCreds.passToken) {
+        const refreshed = await refreshSession(activeCreds, transport2);
+        const region = activeCreds.region || await discoverRegion(refreshed, transport2);
+        activeCreds = { ...refreshed, region };
+        credentialsUpdated = true;
+        await options.onCredentialsRefreshed?.(activeCreds);
+        batch = await pullMiFitnessBatch(activeCreds, days, timeZone, transport2, options);
+      } else {
+        throw err;
+      }
+    }
+    const windowStartSec = Math.floor(Date.now() / 1e3) - days * 86400;
+    const recentRestingCount = batch.restingHr.filter((r) => r.timestamp >= windowStartSec).length;
+    const recentTotal = batch.heartRate.length + batch.sleep.length + recentRestingCount + batch.spo2.length + (batch.stress?.length ?? 0) + batch.steps.length + batch.calories.length + batch.workouts.length;
+    if (recentTotal === 0 && !options.sinceSec) {
+      const detected = await discoverRegion(activeCreds, transport2);
+      if (normalizeMiRegion(detected) !== normalizeMiRegion(activeCreds.region)) {
+        activeCreds = { ...activeCreds, region: normalizeMiRegion(detected) };
+        credentialsUpdated = true;
+        await options.onCredentialsRefreshed?.(activeCreds);
+        batch = await pullMiFitnessBatch(activeCreds, days, timeZone, transport2, options);
+      }
+    }
+    return { batch, credentials: activeCreds, credentialsUpdated };
+  }
 
   // scripts/protocol-entry.ts
   function transport() {
@@ -3684,7 +3716,7 @@
         return await discoverRegion(args.credentials, t);
       }
       case "pull": {
-        return await pullMiFitnessBatch(
+        return await pullMiFitnessWithAutoRefresh(
           args.credentials,
           Number(args.days ?? 60),
           String(args.timeZone ?? "Asia/Shanghai"),

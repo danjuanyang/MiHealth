@@ -43,6 +43,38 @@ enum MiHttpError: LocalizedError {
 
 private let kMaxMiHttpResponseBytes = 16 * 1024 * 1024
 
+/// Lightweight network diagnostics ring buffer (shown in Settings → 同步诊断).
+/// Records every transport outcome with a short body snippet so auth failures like
+/// "Mi rejected session (HTTP 401)" can be diagnosed from the device itself.
+enum MiNetLog {
+    static let maxEntries = 80
+    private static let lock = NSLock()
+    private static var entries: [String] = []
+
+    static func record(_ line: String) {
+        NSLog("[MiNet] %@", line)
+        lock.lock()
+        entries.append(line)
+        if entries.count > maxEntries { entries.removeFirst(entries.count - maxEntries) }
+        lock.unlock()
+    }
+
+    static func snapshot() -> [String] {
+        lock.lock(); defer { lock.unlock() }
+        return entries
+    }
+
+    static func clear() {
+        lock.lock(); entries.removeAll(); lock.unlock()
+    }
+
+    static func snippet(_ text: String, _ limit: Int = 240) -> String {
+        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        if trimmed.count <= limit { return trimmed }
+        return String(trimmed.prefix(limit)) + "…"
+    }
+}
+
 private func isAllowedXiaomiURL(_ url: URL) -> Bool {
     guard url.scheme?.lowercased() == "https", let host = url.host?.lowercased(), !host.isEmpty else {
         return false
@@ -101,15 +133,19 @@ func splitSetCookieHeaders(_ raw: String) -> [String] {
 private final class MiTaskState {
     let disableRedirects: Bool
     let responseType: String
+    let label: String
+    let hasCookie: Bool
     var response: HTTPURLResponse?
     var data = Data()
     var blockedRedirect = false
     var oversized = false
     var continuation: CheckedContinuation<MiHttpResponse, Error>?
 
-    init(disableRedirects: Bool, responseType: String) {
+    init(disableRedirects: Bool, responseType: String, label: String, hasCookie: Bool) {
         self.disableRedirects = disableRedirects
         self.responseType = responseType
+        self.label = label
+        self.hasCookie = hasCookie
     }
 }
 
@@ -186,20 +222,33 @@ private final class MiSessionDelegate: NSObject, URLSessionDataDelegate {
     }
 
     func urlSession(_ session: URLSession, task: URLSessionTask, didCompleteWithError error: Error?) {
-        guard let state = takeState(for: task), let continuation = state.continuation else { return }
-        if state.blockedRedirect { continuation.resume(throwing: MiHttpError.blockedRedirect); return }
-        if state.oversized { continuation.resume(throwing: MiHttpError.oversized); return }
+        guard let state = takeState(for: task) else { return }
+        defer { state.continuation = nil }
+        if state.blockedRedirect {
+            MiNetLog.record("\(state.label) -> BLOCKED-REDIRECT")
+            state.continuation?.resume(throwing: MiHttpError.blockedRedirect)
+            return
+        }
+        if state.oversized {
+            MiNetLog.record("\(state.label) -> OVERSIZED")
+            state.continuation?.resume(throwing: MiHttpError.oversized)
+            return
+        }
         if let error = error {
             let ns = error as NSError
+            let err: MiHttpError
             if ns.domain == NSURLErrorDomain && ns.code == NSURLErrorTimedOut {
-                continuation.resume(throwing: MiHttpError.timeout)
+                err = .timeout
             } else {
-                continuation.resume(throwing: MiHttpError.network(error.localizedDescription))
+                err = .network(error.localizedDescription)
             }
+            MiNetLog.record("\(state.label) -> ERROR \(err.localizedDescription)")
+            state.continuation?.resume(throwing: err)
             return
         }
         guard let http = state.response ?? (task.response as? HTTPURLResponse) else {
-            continuation.resume(throwing: MiHttpError.network("non-HTTP response"))
+            MiNetLog.record("\(state.label) -> NON-HTTP")
+            state.continuation?.resume(throwing: MiHttpError.network("non-HTTP response"))
             return
         }
         var headers: [String: String] = [:]
@@ -213,9 +262,13 @@ private final class MiSessionDelegate: NSObject, URLSessionDataDelegate {
             }
         }
         let text = String(decoding: state.data, as: UTF8.self)
+        if http.statusCode >= 300 || http.statusCode < 200 {
+            let cookieMark = state.hasCookie ? "cookie=yes" : "cookie=NO"
+            MiNetLog.record("\(state.label) -> \(http.statusCode) \(cookieMark) body=\(MiNetLog.snippet(text))")
+        }
         // Captcha image fetches (passport.ts:112, otp.ts:307) require raw bytes.
         let bytes: [UInt8]? = state.responseType.lowercased() == "bytes" ? [UInt8](state.data) : nil
-        continuation.resume(returning: MiHttpResponse(
+        state.continuation?.resume(returning: MiHttpResponse(
             status: http.statusCode,
             ok: (200..<300).contains(http.statusCode),
             headers: headers,
@@ -281,7 +334,9 @@ final class MiHttpTransport {
         }
         let delegate = disableRedirects ? blockingDelegate : followingDelegate
         let task = session(disableRedirects: disableRedirects).dataTask(with: urlRequest)
-        let state = MiTaskState(disableRedirects: disableRedirects, responseType: req.responseType)
+        let label = "\(req.method.uppercased()) \(url.host ?? "")\(url.path)"
+        let hasCookie = req.headers.keys.contains { $0.lowercased() == "cookie" }
+        let state = MiTaskState(disableRedirects: disableRedirects, responseType: req.responseType, label: label, hasCookie: hasCookie)
         return try await withCheckedThrowingContinuation { continuation in
             state.continuation = continuation
             delegate.register(task: task, state: state)

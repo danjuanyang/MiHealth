@@ -201,6 +201,13 @@ struct MiCredentials: Codable {
     var cUserId: String?
 }
 
+/// Result of `pullMiFitnessWithAutoRefresh` (mirrors PullWithAutoRefreshResult in engine.ts).
+struct PullOutcome: Decodable {
+    let batch: ParsedSyncBatch
+    let credentials: MiCredentials
+    let credentialsUpdated: Bool
+}
+
 struct PendingLoginChallenge: Codable {
     let type: String
     let message: String
