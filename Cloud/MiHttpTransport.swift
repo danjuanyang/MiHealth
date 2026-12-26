@@ -237,6 +237,9 @@ final class MiHttpTransport {
         c.httpCookieAcceptPolicy = .never
         c.httpCookieStorage = nil
         c.urlCache = nil
+        // Force direct connection for Xiaomi domains; an active VPN/proxy can look like
+        // an overseas login and trigger Xiaomi risk control (code 20024).
+        c.connectionProxyDictionary = [:]
         c.httpMaximumConnectionsPerHost = 8
         c.timeoutIntervalForResource = 60
         return c
