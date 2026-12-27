@@ -14,7 +14,7 @@ import { loginWithPassword } from '../../参考项目/miband-pulse/packages/core
 import { sendEmailOtp, verifyEmailOtp } from '../../参考项目/miband-pulse/packages/core/src/miclient/auth/otp.js';
 import { refreshSession } from '../../参考项目/miband-pulse/packages/core/src/miclient/auth/sts.js';
 import { discoverRegion } from '../../参考项目/miband-pulse/packages/core/src/miclient/auth/region.js';
-import { cancelAuthChallenge } from '../../参考项目/miband-pulse/packages/core/src/miclient/auth/challengeStore.js';
+import { cancelAuthChallenge, defaultAuthChallengeStore } from '../../参考项目/miband-pulse/packages/core/src/miclient/auth/challengeStore.js';
 import { pullMiFitnessWithAutoRefresh } from '../../参考项目/miband-pulse/packages/core/src/sync/engine.js';
 
 type SwiftTransport = { request(req: MiHttpRequest): Promise<MiHttpResponse> };
@@ -25,6 +25,22 @@ function transport(): MiHttpTransport {
     throw new Error('__miTransport was not injected by Swift');
   }
   return { request: (req) => swift.request(req) };
+}
+
+function sessionDiag(challengeId: string): string {
+  const s = defaultAuthChallengeStore.get(challengeId);
+  if (!s) return 'session=GONE(TTL 15min or evicted, re-login needed)';
+  return [
+    'warmed=' + String(Boolean(s.sessionWarmed)),
+    'ctx=' + (s.identityContext ? 'ok' : 'MISSING'),
+    'identitySession=' + (s.jar.find('identity_session') ? 'yes' : 'no'),
+    'ick=' + (s.jar.find('ick') ? 'yes' : 'no'),
+    'ticketSent=' + String(Boolean(s.ticketSent)),
+    'sendCount=' + String(s.otpSendCount ?? 0),
+    'flags=[' + (s.availableFlags ?? []).join(',') + ']',
+    'active=' + String(s.activeFlag ?? '-'),
+    'target=' + String(s.maskedTarget ?? '-'),
+  ].join(' ');
 }
 
 async function dispatch(method: string, args: Record<string, any>): Promise<unknown> {
@@ -44,14 +60,26 @@ async function dispatch(method: string, args: Record<string, any>): Promise<unkn
       );
     }
     case 'sendOtp': {
-      return await sendEmailOtp(String(args.challengeId ?? ''), t, {
-        channel: args.channel,
-        captchaCode: args.captchaCode ? String(args.captchaCode) : undefined,
-        allowChannelFallback: args.allowChannelFallback !== false,
-      });
+      const id = String(args.challengeId ?? '');
+      try {
+        return await sendEmailOtp(id, t, {
+          channel: args.channel,
+          captchaCode: args.captchaCode ? String(args.captchaCode) : undefined,
+          allowChannelFallback: args.allowChannelFallback !== false,
+        });
+      } catch (err: any) {
+        // Attach OTP-session state so the on-device error message alone is
+        // enough to diagnose "非法请求" / captcha loops without CI access.
+        throw new Error(String(err?.message ?? err) + ' [otp-session: ' + sessionDiag(id) + ']');
+      }
     }
     case 'verifyOtp': {
-      return await verifyEmailOtp(String(args.challengeId ?? ''), String(args.code ?? ''), t);
+      const id = String(args.challengeId ?? '');
+      try {
+        return await verifyEmailOtp(id, String(args.code ?? ''), t);
+      } catch (err: any) {
+        throw new Error(String(err?.message ?? err) + ' [otp-session: ' + sessionDiag(id) + ']');
+      }
     }
     case 'cancelChallenge': {
       cancelAuthChallenge(String(args.challengeId ?? ''));

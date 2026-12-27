@@ -30,7 +30,7 @@ struct LoginView: View {
 
                 if let ch = app.loginChallenge {
                     Section(ch.type == "captcha" ? "图形验证码" : "安全验证") {
-                        Text(ch.message).font(.footnote).foregroundStyle(.secondary)
+                        Text(ch.message).font(.footnote).foregroundStyle(.secondary).textSelection(.enabled)
 
                         if ch.type == "captcha" {
                             if let image = decodeImage(ch.captchaImageBase64) {
@@ -85,7 +85,7 @@ struct LoginView: View {
 
                 if let err = app.errorMessage {
                     Section {
-                        Text(err).foregroundStyle(.red).font(.footnote)
+                        Text(err).foregroundStyle(.red).font(.footnote).textSelection(.enabled)
                         Text("若反复出现 20024（用户行为被限制），请确认未走代理/VPN，并在「设置」中重置登录指纹后间隔数小时再试。")
                             .font(.caption2).foregroundStyle(.secondary)
                         Text("若发送验证码报「非法请求」，多为小米风控/频控：请先等待 30–60 分钟，期间勿反复点击重发；也可切换接收方式（短信 ↔ 邮箱）后再试。")

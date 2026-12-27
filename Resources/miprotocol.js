@@ -3682,6 +3682,21 @@
     }
     return { request: (req) => swift.request(req) };
   }
+  function sessionDiag(challengeId) {
+    const s = defaultAuthChallengeStore.get(challengeId);
+    if (!s) return "session=GONE(TTL 15min or evicted, re-login needed)";
+    return [
+      "warmed=" + String(Boolean(s.sessionWarmed)),
+      "ctx=" + (s.identityContext ? "ok" : "MISSING"),
+      "identitySession=" + (s.jar.find("identity_session") ? "yes" : "no"),
+      "ick=" + (s.jar.find("ick") ? "yes" : "no"),
+      "ticketSent=" + String(Boolean(s.ticketSent)),
+      "sendCount=" + String(s.otpSendCount ?? 0),
+      "flags=[" + (s.availableFlags ?? []).join(",") + "]",
+      "active=" + String(s.activeFlag ?? "-"),
+      "target=" + String(s.maskedTarget ?? "-")
+    ].join(" ");
+  }
   async function dispatch(method, args) {
     const t = transport();
     switch (method) {
@@ -3696,14 +3711,24 @@
         );
       }
       case "sendOtp": {
-        return await sendEmailOtp(String(args.challengeId ?? ""), t, {
-          channel: args.channel,
-          captchaCode: args.captchaCode ? String(args.captchaCode) : void 0,
-          allowChannelFallback: args.allowChannelFallback !== false
-        });
+        const id = String(args.challengeId ?? "");
+        try {
+          return await sendEmailOtp(id, t, {
+            channel: args.channel,
+            captchaCode: args.captchaCode ? String(args.captchaCode) : void 0,
+            allowChannelFallback: args.allowChannelFallback !== false
+          });
+        } catch (err) {
+          throw new Error(String(err?.message ?? err) + " [otp-session: " + sessionDiag(id) + "]");
+        }
       }
       case "verifyOtp": {
-        return await verifyEmailOtp(String(args.challengeId ?? ""), String(args.code ?? ""), t);
+        const id = String(args.challengeId ?? "");
+        try {
+          return await verifyEmailOtp(id, String(args.code ?? ""), t);
+        } catch (err) {
+          throw new Error(String(err?.message ?? err) + " [otp-session: " + sessionDiag(id) + "]");
+        }
       }
       case "cancelChallenge": {
         cancelAuthChallenge(String(args.challengeId ?? ""));
