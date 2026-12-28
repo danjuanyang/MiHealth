@@ -1,0 +1,5295 @@
+{
+  "cases": [
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {},
+      "expected": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {},
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "age": 9
+      },
+      "expected": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "age": 9
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "age": 10
+      },
+      "expected": {
+        "age": 10,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "age": 10
+      },
+      "expected": {
+        "age": 10,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "age": 110
+      },
+      "expected": {
+        "age": 110,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "age": 110
+      },
+      "expected": {
+        "age": 110,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "age": 111
+      },
+      "expected": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "age": 111
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "age": -5
+      },
+      "expected": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "age": -5
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "age": 0
+      },
+      "expected": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "age": 0
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "sex": "male"
+      },
+      "expected": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "sex": "male"
+      },
+      "expected": {
+        "age": 42,
+        "sex": "male",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "sex": "female"
+      },
+      "expected": {
+        "age": 30,
+        "sex": "female",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "sex": "male"
+      },
+      "expected": {
+        "age": 42,
+        "sex": "male",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "sex": "other"
+      },
+      "expected": {
+        "age": 30,
+        "sex": "other",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "sex": "other"
+      },
+      "expected": {
+        "age": 42,
+        "sex": "other",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "sex": "robot"
+      },
+      "expected": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "sex": "robot"
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "sex": ""
+      },
+      "expected": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "sex": ""
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "sex": "Male"
+      },
+      "expected": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "sex": "Male"
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "customMaxHr": 120
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 120,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "customMaxHr": 230
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 230,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "customMaxHr": 119
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "customMaxHr": 231
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "customMaxHr": 180
+      },
+      "expected": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": 180,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "customMaxHr": null
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": null,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "customMaxHr": null
+      },
+      "expected": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "heightCm": 100
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 100,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "heightCm": 250
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 250,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "heightCm": 99
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "heightCm": 251
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "heightCm": 175
+      },
+      "expected": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": 175,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "heightCm": null
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": null,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "heightCm": null
+      },
+      "expected": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "weightKg": 29.9
+      },
+      "expected": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "weightKg": 29.9
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "weightKg": 30
+      },
+      "expected": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": 30,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "weightKg": 30
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 30,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "weightKg": 250
+      },
+      "expected": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": 250,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "weightKg": 250
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 250,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "weightKg": 250.1
+      },
+      "expected": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "weightKg": 250.1
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "weightKg": 72.36
+      },
+      "expected": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": 72.4,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "weightKg": 72.36
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 72.4,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "weightKg": 72.35
+      },
+      "expected": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": 72.4,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "weightKg": 72.35
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 72.4,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "weightKg": 72.34
+      },
+      "expected": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": 72.3,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "weightKg": 72.34
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 72.3,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "weightKg": 72.4
+      },
+      "expected": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": 72.4,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "weightKg": 72.4
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 72.4,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "weightKg": 0
+      },
+      "expected": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "weightKg": 0
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "weightKg": -1
+      },
+      "expected": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "weightKg": -1
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "weightKg": null
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": null,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "weightKg": null
+      },
+      "expected": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "baseSleepNeedMin": 239
+      },
+      "expected": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "baseSleepNeedMin": 239
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "baseSleepNeedMin": 240
+      },
+      "expected": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 240,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "baseSleepNeedMin": 240
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 240,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "baseSleepNeedMin": 720
+      },
+      "expected": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 720,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "baseSleepNeedMin": 720
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 720,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "baseSleepNeedMin": 721
+      },
+      "expected": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "baseSleepNeedMin": 721
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "baseSleepNeedMin": 0
+      },
+      "expected": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "baseSleepNeedMin": 0
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "stepGoal": 999
+      },
+      "expected": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "stepGoal": 999
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "stepGoal": 1000
+      },
+      "expected": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 1000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "stepGoal": 1000
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 1000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "stepGoal": 50000
+      },
+      "expected": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 50000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "stepGoal": 50000
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 50000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "stepGoal": 50001
+      },
+      "expected": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "stepGoal": 50001
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "stepGoal": 0
+      },
+      "expected": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "stepGoal": 0
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "syncIntervalMinutes": -1
+      },
+      "expected": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "syncIntervalMinutes": -1
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "syncIntervalMinutes": 0
+      },
+      "expected": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 0,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "syncIntervalMinutes": 0
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 0,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "syncIntervalMinutes": 1
+      },
+      "expected": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 1,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "syncIntervalMinutes": 1
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 1,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "syncIntervalMinutes": 1440
+      },
+      "expected": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 1440,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "syncIntervalMinutes": 1440
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 1440,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "syncIntervalMinutes": 1441
+      },
+      "expected": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "syncIntervalMinutes": 1441
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "language": "zh-TW"
+      },
+      "expected": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-TW",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "language": "zh-TW"
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "zh-TW",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "language": "zh-CN"
+      },
+      "expected": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "language": "zh-CN"
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "zh-CN",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "language": "en"
+      },
+      "expected": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "en",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "language": "en"
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "language": "ja"
+      },
+      "expected": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "language": "ja"
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "language": "fr"
+      },
+      "expected": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "language": "fr"
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "language": "ZH-CN"
+      },
+      "expected": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "language": "ZH-CN"
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "stressSource": "autonomic"
+      },
+      "expected": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "stressSource": "autonomic"
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "stressSource": "device"
+      },
+      "expected": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "device",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "stressSource": "device"
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "stressSource": "invalid"
+      },
+      "expected": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "stressSource": "invalid"
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "stressSource": ""
+      },
+      "expected": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "stressSource": ""
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "weatherHeatAdjust": true,
+        "weatherLat": 25.0478,
+        "weatherLon": 121.5319,
+        "weatherTzOffsetMin": 480
+      },
+      "expected": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.5,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "weatherHeatAdjust": true,
+        "weatherLat": 25.033964,
+        "weatherLon": 121.564468,
+        "weatherTzOffsetMin": 480
+      },
+      "expected": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "weatherHeatAdjust": true,
+        "weatherLat": -33.8688,
+        "weatherLon": 151.2093,
+        "weatherTzOffsetMin": 600
+      },
+      "expected": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": true,
+        "weatherLat": -33.9,
+        "weatherLon": 151.2,
+        "weatherTzOffsetMin": 600
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "weatherHeatAdjust": true,
+        "weatherLat": -90,
+        "weatherLon": -180,
+        "weatherTzOffsetMin": -720
+      },
+      "expected": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": true,
+        "weatherLat": -90,
+        "weatherLon": -180,
+        "weatherTzOffsetMin": -720
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "weatherHeatAdjust": true,
+        "weatherLat": 90,
+        "weatherLon": 180,
+        "weatherTzOffsetMin": 840
+      },
+      "expected": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": true,
+        "weatherLat": 90,
+        "weatherLon": 180,
+        "weatherTzOffsetMin": 840
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "weatherHeatAdjust": false
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "weatherHeatAdjust": false,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "expected": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "weatherHeatAdjust": true
+      },
+      "expected": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "weatherLat": 91
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "weatherLon": 180.1
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "weatherLat": -90.1
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "weatherLon": -180.1
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "weatherLat": null
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "weatherLon": null
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "weatherLat": null,
+        "weatherLon": null
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "weatherLat": 26.1234
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 26.1,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "weatherLon": 120.1234
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 120.1,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "weatherLon": null
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "weatherTzOffsetMin": null
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": null
+      },
+      "expected": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "weatherTzOffsetMin": -720
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": -720
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "weatherTzOffsetMin": 840
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 840
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "weatherTzOffsetMin": -721
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "weatherTzOffsetMin": 841
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": -721
+      },
+      "expected": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      },
+      "partial": {
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 841
+      },
+      "expected": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": false,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "weatherHeatAdjust": true
+      },
+      "expected": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "weatherHeatAdjust": true
+      },
+      "expected": {
+        "age": 30,
+        "sex": "male",
+        "customMaxHr": null,
+        "heightCm": null,
+        "weightKg": null,
+        "baseSleepNeedMin": 450,
+        "stepGoal": 8000,
+        "syncIntervalMinutes": 60,
+        "language": "zh-CN",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "age": 33,
+        "customMaxHr": 190,
+        "weightKg": 70.26,
+        "language": "zh-TW",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": 30
+      },
+      "expected": {
+        "age": 33,
+        "sex": "female",
+        "customMaxHr": 190,
+        "heightCm": 165,
+        "weightKg": 70.3,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "zh-TW",
+        "stressSource": "autonomic",
+        "weatherHeatAdjust": false,
+        "weatherLat": null,
+        "weatherLon": null,
+        "weatherTzOffsetMin": null
+      }
+    },
+    {
+      "current": {
+        "age": 42,
+        "sex": "female",
+        "customMaxHr": 185,
+        "heightCm": 165,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 480,
+        "stepGoal": 10000,
+        "syncIntervalMinutes": 30,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 25,
+        "weatherLon": 121.6,
+        "weatherTzOffsetMin": 480
+      },
+      "partial": {
+        "sex": "other",
+        "heightCm": 170,
+        "baseSleepNeedMin": 420,
+        "stepGoal": 15000,
+        "syncIntervalMinutes": 15,
+        "weatherLat": 26,
+        "weatherLon": 119,
+        "weatherTzOffsetMin": 480
+      },
+      "expected": {
+        "age": 42,
+        "sex": "other",
+        "customMaxHr": 185,
+        "heightCm": 170,
+        "weightKg": 58.5,
+        "baseSleepNeedMin": 420,
+        "stepGoal": 15000,
+        "syncIntervalMinutes": 15,
+        "language": "en",
+        "stressSource": "device",
+        "weatherHeatAdjust": true,
+        "weatherLat": 26,
+        "weatherLon": 119,
+        "weatherTzOffsetMin": 480
+      }
+    }
+  ]
+}
