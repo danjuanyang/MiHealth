@@ -942,7 +942,7 @@ struct RegionProbeClient: MiLatestFetching {
 
 /// 类型擦除包装，便于 `discoverRegionWithFetcher` 的闭包返回。
 struct MiAnyLatestFetcher: MiLatestFetching {
-    private let fetch: (String, Int) async throws -> [RawFitnessEntry]
+    private let fetch: ([String], Int) async throws -> [RawFitnessEntry]
     init<F: MiLatestFetching>(_ base: F) {
         self.fetch = { keys, limit in try await base.fetchLatest(keys, limit: limit) }
     }
