@@ -863,12 +863,12 @@ const fixedNowSec = Math.floor(Date.UTC(2026, 5, 15, 2, 30, 0) / 1000); // 2026-
     { name: 'too_short_distance', w: workoutRow({ distanceM: 1400 }), ctx },
     { name: 'hrr_too_low', w: workoutRow({ avgHr: 120 }), ctx },
     { name: 'hrr_too_high', w: workoutRow({ avgHr: 186 }), ctx },
-    { name: 'hilly_run_excluded_by_elevation', w: workoutRow({ elevationGainM: 120, elevationLossM: 110 }), ctx },
-    { name: 'walk_basic', w: workoutRow({ sportKey: 'outdoor_walking', category: 'walking', durationSec: 1800, distanceM: 2400, avgHr: 115, avgCadence: 120, zonesSec: { warmup: 300, fatBurn: 600, aerobic: 600, anaerobic: 0, extreme: 0 } }), ctx },
-    { name: 'walk_under_18', w: workoutRow({ sportKey: 'outdoor_walking', category: 'walking', durationSec: 1800, distanceM: 2400, avgHr: 115, avgCadence: 120, zonesSec: { warmup: 300, fatBurn: 600, aerobic: 600, anaerobic: 0, extreme: 0 } }), ctx: { ...ctx, actualAge: 16 } },
-    { name: 'walk_no_weight', w: workoutRow({ sportKey: 'outdoor_walking', category: 'walking', durationSec: 1800, distanceM: 2400, avgHr: 115, avgCadence: 120, zonesSec: { warmup: 300, fatBurn: 600, aerobic: 600, anaerobic: 0, extreme: 0 } }), ctx: { ...ctx, weightKg: null } },
-    { name: 'walk_other_sex', w: workoutRow({ sportKey: 'outdoor_walking', category: 'walking', durationSec: 1800, distanceM: 2400, avgHr: 115, avgCadence: 120, zonesSec: { warmup: 300, fatBurn: 600, aerobic: 600, anaerobic: 0, extreme: 0 } }), ctx: { ...ctx, sex: 'other' } },
-    { name: 'walk_hilly_excluded', w: workoutRow({ sportKey: 'outdoor_walking', category: 'walking', durationSec: 1800, distanceM: 2400, avgHr: 115, zonesSec: { warmup: 300, fatBurn: 600, aerobic: 600, anaerobic: 0, extreme: 0 }, elevationGainM: 80, elevationLossM: 75 }), ctx },
+    { name: 'hilly_run_excluded_by_elevation', w: workoutRow({ elevationGainM: 200, elevationLossM: 190 }), ctx },
+    { name: 'walk_basic', w: workoutRow({ sportKey: 'outdoor_walking', category: 'walking', durationSec: 1800, distanceM: 2700, avgHr: 115, avgCadence: 120, zonesSec: { warmup: 300, fatBurn: 600, aerobic: 600, anaerobic: 0, extreme: 0 } }), ctx },
+    { name: 'walk_under_18', w: workoutRow({ sportKey: 'outdoor_walking', category: 'walking', durationSec: 1800, distanceM: 2700, avgHr: 115, avgCadence: 120, zonesSec: { warmup: 300, fatBurn: 600, aerobic: 600, anaerobic: 0, extreme: 0 } }), ctx: { ...ctx, actualAge: 16 } },
+    { name: 'walk_no_weight', w: workoutRow({ sportKey: 'outdoor_walking', category: 'walking', durationSec: 1800, distanceM: 2700, avgHr: 115, avgCadence: 120, zonesSec: { warmup: 300, fatBurn: 600, aerobic: 600, anaerobic: 0, extreme: 0 } }), ctx: { ...ctx, weightKg: null } },
+    { name: 'walk_other_sex', w: workoutRow({ sportKey: 'outdoor_walking', category: 'walking', durationSec: 1800, distanceM: 2700, avgHr: 115, avgCadence: 120, zonesSec: { warmup: 300, fatBurn: 600, aerobic: 600, anaerobic: 0, extreme: 0 } }), ctx: { ...ctx, sex: 'other' } },
+    { name: 'walk_hilly_excluded', w: workoutRow({ sportKey: 'outdoor_walking', category: 'walking', durationSec: 1800, distanceM: 2700, avgHr: 115, zonesSec: { warmup: 300, fatBurn: 600, aerobic: 600, anaerobic: 0, extreme: 0 }, elevationGainM: 80, elevationLossM: 75 }), ctx },
     { name: 'missing_avg_hr', w: workoutRow({ avgHr: null }), ctx },
     { name: 'resting_hr_invalid', w: run, ctx: { ...ctx, restingHrUsed: 25 } },
   ];
@@ -889,7 +889,7 @@ const fixedNowSec = Math.floor(Date.UTC(2026, 5, 15, 2, 30, 0) / 1000); // 2026-
 {
   const mkRun = (date: string, startTime: number, dist = 5000, dur = 1800, avgHr = 150, over: Dict = {}) =>
     workoutRow({ date, startTime, endTime: startTime + dur, durationSec: dur, distanceM: dist, avgHr, avgPaceSecPerKm: Math.round(dur / (dist / 1000)), ...over });
-  const mkWalk = (date: string, startTime: number, dist = 2000, dur = 1500, avgHr = 112, over: Dict = {}) =>
+  const mkWalk = (date: string, startTime: number, dist = 2700, dur = 1500, avgHr = 112, over: Dict = {}) =>
     workoutRow({
       date, startTime, endTime: startTime + dur, durationSec: dur, distanceM: dist, avgHr, avgCadence: 120,
       sportKey: 'outdoor_walking', category: 'walking',
@@ -898,13 +898,13 @@ const fixedNowSec = Math.floor(Date.UTC(2026, 5, 15, 2, 30, 0) / 1000); // 2026-
     });
   const t0 = Math.floor(Date.UTC(2026, 4, 1, 0, 0, 0) / 1000);
   const runs6 = Array.from({ length: 6 }, (_, i) => mkRun(shift('2026-05-10', i * 3), t0 + i * 86400 * 3, 5000 + i * 100, 1800 - i * 20, 150 - i));
-  const walk6 = Array.from({ length: 6 }, (_, i) => mkWalk(shift('2026-05-10', i * 3), t0 + i * 86400 * 3, 2000, 1500 - i * 10, 112 - i));
+  const walk6 = Array.from({ length: 6 }, (_, i) => mkWalk(shift('2026-05-10', i * 3), t0 + i * 86400 * 3, 2700, 1500 - i * 10, 112 - i));
   const mkInput = (over: Dict = {}) => ({
     age: 35, sex: 'male', customMaxHr: null, weightKg: 70, restingHrBaseline: 55,
     workouts: runs6, applyHeatAdjustment: false, ...over,
   });
   const hillyWorkouts = Array.from({ length: 12 }, (_, i) =>
-    mkRun(shift('2026-05-01', i), t0 + i * 86400, 5000, 1800, 150, { elevationGainM: 150, elevationLossM: 140 }),
+    mkRun(shift('2026-05-01', i), t0 + i * 86400, 5000, 1800, 150, { elevationGainM: 200, elevationLossM: 190 }),
   );
   const heatRuns = Array.from({ length: 4 }, (_, i) =>
     mkRun(shift('2026-05-20', i), t0 + i * 86400, 5000, 1800, 150, { weatherTempC: 32, weatherDewPointC: 25, weatherHumidityPct: 70 }),
@@ -954,8 +954,8 @@ const fixedNowSec = Math.floor(Date.UTC(2026, 5, 15, 2, 30, 0) / 1000); // 2026-
     mkRun('2026-05-13', 3, { rhr: 55, distanceM: 5200, durationSec: 1800 }),
     mkRun('2026-05-16', 6, { rhr: 54, weatherTempC: 30, weatherDewPointC: 22, weatherHumidityPct: 65 }),
     mkRun('2026-05-20', 10, { rhr: 55, distanceM: 6000, durationSec: 1800, avgHr: 152 }),
-    mkWalk('2026-05-22', 12, 2000, 1500, 112),
-    mkRun('2026-05-25', 15, { rhr: 55, elevationGainM: 150, elevationLossM: 140 }),
+    mkWalk('2026-05-22', 12, 2700, 1500, 112),
+    mkRun('2026-05-25', 15, { rhr: 55, elevationGainM: 200, elevationLossM: 190 }),
     mkRun('2026-05-28', 18, { rhr: null, distanceM: 5000, durationSec: 1800 }),
     mkRun('2026-06-10', 40, { rhr: 55, distanceM: 5100, durationSec: 1800 }),
   ];
@@ -968,6 +968,7 @@ const fixedNowSec = Math.floor(Date.UTC(2026, 5, 15, 2, 30, 0) / 1000); // 2026-
       zonesSec: { warmup: 300, fatBurn: 600, aerobic: 500, anaerobic: 0, extreme: 0 },
     });
   }
+  const walkOnly = [mkWalk('2026-05-22', 12, 2700, 1500, 112), mkWalk('2026-05-29', 19, 2800, 1500, 110)];
   const mkInput = (over: Dict = {}) => ({
     age: 35, sex: 'male', customMaxHr: null, weightKg: 70,
     workouts,
@@ -982,6 +983,7 @@ const fixedNowSec = Math.floor(Date.UTC(2026, 5, 15, 2, 30, 0) / 1000); // 2026-
     { name: 'default_running_series', input: inputBase },
     { name: 'range_subset', input: { ...inputBase, rangeStart: '2026-06-01', endDate: '2026-06-15' } },
     { name: 'preferred_walking', input: { ...inputBase, preferredMethod: 'walking_calibrated' } },
+    { name: 'walking_only_falls_back_to_walks', input: { ...inputBase, workouts: walkOnly } },
     { name: 'preferred_running_explicit', input: { ...inputBase, preferredMethod: 'running_calibrated' } },
     { name: 'preferred_insufficient_falls_back_to_runs', input: { ...inputBase, preferredMethod: 'insufficient' } },
     { name: 'end_date_excludes_future', input: { ...inputBase, endDate: '2026-05-25' } },
@@ -1313,7 +1315,7 @@ const fixedNowSec = Math.floor(Date.UTC(2026, 5, 15, 2, 30, 0) / 1000); // 2026-
   // attachWorkoutVo2Estimates / collectDailyTzOffsets
   const summaryWorkouts = [
     { ...workoutRow({ startTime: t0, endTime: t0 + 1800, date: day, weatherTempC: 30, weatherDewPointC: 22, weatherHumidityPct: 65, weatherCityId: key }), spo2Avg: null, spo2Min: null, spo2Max: null, vo2MaxEstimate: null },
-    { ...workoutRow({ startTime: t0 + 7200, endTime: t0 + 9000, date: day, sportKey: 'outdoor_walking', category: 'walking', distanceM: 2000, avgHr: 112, avgCadence: 120, zonesSec: { warmup: 300, fatBurn: 600, aerobic: 500, anaerobic: 0, extreme: 0 } }), spo2Avg: null, spo2Min: null, spo2Max: null, vo2MaxEstimate: null },
+    { ...workoutRow({ startTime: t0 + 7200, endTime: t0 + 9000, date: day, sportKey: 'outdoor_walking', category: 'walking', distanceM: 2700, avgHr: 112, avgCadence: 120, zonesSec: { warmup: 300, fatBurn: 600, aerobic: 500, anaerobic: 0, extreme: 0 } }), spo2Avg: null, spo2Min: null, spo2Max: null, vo2MaxEstimate: null },
   ];
   helperCases.attachWorkoutVo2Estimates = [
     {
@@ -1718,7 +1720,7 @@ const fixedNowSec = Math.floor(Date.UTC(2026, 5, 15, 2, 30, 0) / 1000); // 2026-
                   startTime: start,
                   endTime: start + 1500,
                   durationSec: 1500,
-                  distanceM: 2000,
+                  distanceM: 2700,
                   avgHr: 112 + (i % 3),
                   avgCadence: 120,
                   sportKey: 'outdoor_walking',

@@ -539,7 +539,7 @@ func calculateDailyStress(
             zonesMin: emptyZonesMin,
             balanceScore: nil,
             balanceStatus: nil,
-            source: .none
+            source: StressSource.none
         )
     }
 
