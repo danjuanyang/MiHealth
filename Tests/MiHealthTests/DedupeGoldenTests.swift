@@ -424,9 +424,12 @@ final class DedupeGoldenTests: XCTestCase {
             let b = decodeSleep(c["b"])
             let exp = try XCTUnwrap((c["expected"] as? NSNumber)?.boolValue, "case \(idx) expected")
             XCTAssertEqual(Dedupe.sleepRecordsOverlap(a, b), exp, "sleepRecordsOverlap session case \(idx)")
-            // StoredSleepRow 重载应给出相同结果
+            // 重叠判定只使用 startTime/endTime；fixture 的 a/b 为 SleepSession 形状（无 date），
+            // 构造 StoredSleepRow 时补任意占位 date 即可。
+            let sa = StoredSleepRow(session: a, date: "1970-01-01")
+            let sb = StoredSleepRow(session: b, date: "1970-01-01")
             XCTAssertEqual(
-                Dedupe.sleepRecordsOverlap(decodeStoredSleep(c["a"]), decodeStoredSleep(c["b"])),
+                Dedupe.sleepRecordsOverlap(sa, sb),
                 exp,
                 "sleepRecordsOverlap stored case \(idx)"
             )
@@ -939,7 +942,12 @@ final class DedupeGoldenTests: XCTestCase {
         XCTAssertEqual(w.workout.aerobicEffect, 3.4)
         XCTAssertEqual(w.workout.zonesSec.aerobic, 1000, "胜出者已有 zones，不被零区间覆盖")
         XCTAssertEqual(w.workout.avgStrideCm, 108)
-        XCTAssertEqual(w.workout.weatherCityId, "taipei")
+        // 参考 `donateWorkoutSignals` 不捐赠天气缓存字段（weather_* 由 updateWorkoutWeather 单独写入），
+        // 落选者的天气字段不应被合并进胜出者（与 golden `same_sport_overlap_keep_richest` 一致）。
+        XCTAssertNil(w.workout.weatherTempC)
+        XCTAssertNil(w.workout.weatherHumidityPct)
+        XCTAssertNil(w.workout.weatherDewPointC)
+        XCTAssertNil(w.workout.weatherCityId)
         // 合并后 richness = 100 + avgHr10 + maxHr5 + distance8 + calories5 + pace5 + elevation4
         //                    + aerobicEffect4 + stride3 + zones10 = 154
         XCTAssertEqual(Dedupe.workoutRichnessScore(w.workout, phone: false), 154)
