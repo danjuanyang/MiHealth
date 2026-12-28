@@ -827,6 +827,11 @@ final class OtpFlowTests: XCTestCase {
             return self.jsonResponse(["code": -1, "desc": "Unexpected \(req.method) \(req.url)"])
         }
 
+        // 先经真实发送路径置 ticketSent/sentFlag=8，避免 verify 守卫提前失败。
+        let sent = try await OtpFlow.sendEmailOtp(
+            email: "s2@example.com", transport: transport, store: store
+        )
+        XCTAssertTrue(sent.sent)
         let creds = try await OtpFlow.verifyEmailOtp(
             email: "s2@example.com", code: "334455", transport: transport, store: store
         )
@@ -901,6 +906,11 @@ final class OtpFlowTests: XCTestCase {
             return self.jsonResponse(["code": -1, "desc": "Unexpected \(req.method) \(req.url)"])
         }
 
+        // 先经真实发送路径置 ticketSent/sentFlag=8，避免 verify 守卫提前失败。
+        let sent = try await OtpFlow.sendEmailOtp(
+            email: "a3@example.com", transport: transport, store: store
+        )
+        XCTAssertTrue(sent.sent)
         let creds = try await OtpFlow.verifyEmailOtp(
             email: "a3@example.com", code: "778899", transport: transport, store: store
         )
@@ -956,6 +966,11 @@ final class OtpFlowTests: XCTestCase {
             return self.jsonResponse(["code": -1, "desc": "Unexpected \(req.method) \(req.url)"])
         }
 
+        // 先经真实发送路径置 ticketSent/sentFlag=8，避免 verify 守卫提前失败。
+        let sent = try await OtpFlow.sendEmailOtp(
+            email: "setup@example.com", transport: transport, store: store
+        )
+        XCTAssertTrue(sent.sent)
         do {
             _ = try await OtpFlow.verifyEmailOtp(
                 email: "setup@example.com", code: "123456", transport: transport, store: store
