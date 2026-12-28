@@ -93,6 +93,15 @@ func splitSetCookieHeaders(_ raw: String?) -> [String] {
     return out
 }
 
+/// 单跳重定向决策结果。
+struct MiRedirectDecision: Equatable {
+    var follow: Bool
+    var nextURL: String
+    var method: String
+    var headers: [String: String]
+    var body: String?
+}
+
 /// URLSession 默认传输层。
 ///
 /// 使用 ephemeral 配置且禁用系统 Cookie 处理/Cache，Cookie 由上层 `SimpleCookieJar` 管理。
@@ -116,6 +125,50 @@ final class URLSessionHttpTransport: MiHttpTransport {
         self.session = URLSession(configuration: config)
     }
 
+    /// 纯函数：根据当前响应与状态决定是否跟随下一跳，以及下一跳的 URL/方法/请求头/body。
+    /// - 目标必须是允许的 Xiaomi/Mi HTTPS host，否则停止跟随并保留 3xx 响应。
+    /// - 跨 host 时移除 `Cookie` 与 `Authorization`。
+    /// - 303 以及 301/302 POST 转 GET 并丢弃 body 与 `Content-Type`。
+    static func decideRedirect(
+        status: Int,
+        location: String?,
+        currentURL: URL,
+        method: String,
+        headers: [String: String],
+        body: String?,
+        hop: Int,
+        maxHops: Int
+    ) -> MiRedirectDecision {
+        let stop = MiRedirectDecision(follow: false, nextURL: currentURL.absoluteString,
+                                      method: method, headers: headers, body: body)
+        guard let location = location, !location.isEmpty,
+              (300..<400).contains(status), hop < maxHops,
+              let nextURL = URL(string: location, relativeTo: currentURL)?.absoluteURL else {
+            return stop
+        }
+        let nextStr = nextURL.absoluteString
+        guard isAllowedXiaomiHost(nextStr) else { return stop }
+
+        var nextHeaders = headers
+        var nextMethod = method
+        var nextBody = body
+        let sameHost = (nextURL.host ?? "").lowercased() == (currentURL.host ?? "").lowercased()
+        if !sameHost {
+            nextHeaders = nextHeaders.filter { key, _ in
+                let k = key.lowercased()
+                return k != "cookie" && k != "authorization"
+            }
+        }
+        if status == 303
+            || ((status == 301 || status == 302) && method.uppercased() == "POST") {
+            nextMethod = "GET"
+            nextBody = nil
+            nextHeaders = nextHeaders.filter { $0.key.lowercased() != "content-type" }
+        }
+        return MiRedirectDecision(follow: true, nextURL: nextStr, method: nextMethod,
+                                  headers: nextHeaders, body: nextBody)
+    }
+
     func request(_ req: MiHttpRequest) async throws -> MiHttpResponse {
         guard let url = URL(string: req.url) else {
             throw NSError(domain: NSURLErrorDomain, code: NSURLErrorBadURL,
@@ -136,29 +189,16 @@ final class URLSessionHttpTransport: MiHttpTransport {
             )
 
             let location = http.value(forHTTPHeaderField: "Location")
-            let isRedirect = (300..<400).contains(http.statusCode) && location != nil
-            if req.redirect == .follow, isRedirect, let location = location, hop < maxHops,
-               let nextURL = URL(string: location, relativeTo: currentURL)?.absoluteURL {
-                // 校验跳转目标仍属于 Xiaomi/Mi 白名单；不合法则停止并返回当前 3xx 响应。
-                guard isAllowedXiaomiHost(nextURL.absoluteString) else {
-                    return Self.buildResponse(status: http.statusCode, http: http, data: data, req: req)
-                }
-                let sameHost = (nextURL.host ?? "").lowercased() == (currentURL.host ?? "").lowercased()
-                if !sameHost {
-                    currentHeaders = currentHeaders.filter { key, _ in
-                        let k = key.lowercased()
-                        return k != "cookie" && k != "authorization"
-                    }
-                }
-                // 303（以及标准的 301/302 POST→GET）后切换为 GET 并丢弃 body。
-                if http.statusCode == 303
-                    || ((http.statusCode == 301 || http.statusCode == 302)
-                        && currentMethod.uppercased() == "POST") {
-                    currentMethod = "GET"
-                    currentBody = nil
-                    currentHeaders = currentHeaders.filter { $0.key.lowercased() != "content-type" }
-                }
+            let decision = URLSessionHttpTransport.decideRedirect(
+                status: http.statusCode, location: location, currentURL: currentURL,
+                method: currentMethod, headers: currentHeaders, body: currentBody,
+                hop: hop, maxHops: maxHops
+            )
+            if decision.follow, let nextURL = URL(string: decision.nextURL) {
                 currentURL = nextURL
+                currentMethod = decision.method
+                currentHeaders = decision.headers
+                currentBody = decision.body
                 hop += 1
                 continue
             }
