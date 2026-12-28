@@ -32,6 +32,10 @@ enum MiCrypto {
         Data(Insecure.MD5.hash(data: data))
     }
 
+    static func md5(_ string: String) -> Data {
+        md5(Data(string.utf8))
+    }
+
     static func md5HexUpper(_ string: String) -> String {
         bytesToHex(md5(string)).uppercased()
     }
