@@ -1,0 +1,65 @@
+name: MiHealth
+
+options:
+  bundleIdPrefix: com.mihealth
+  deploymentTarget:
+    iOS: "26.0"
+  xcodeVersion: "26.0"
+
+packages:
+  GRDB:
+    url: https://github.com/groue/GRDB.swift
+    from: 7.0.0
+
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    IPHONEOS_DEPLOYMENT_TARGET: "26.0"
+    GENERATE_INFOPLIST_FILE: NO
+    INFOPLIST_FILE: MiHealth/Resources/Info.plist
+    CODE_SIGN_ENTITLEMENTS: MiHealth/Resources/MiHealth.entitlements
+    MARKETING_VERSION: 0.1.0
+    CURRENT_PROJECT_VERSION: 1
+    DEVELOPMENT_TEAM: ""
+    CODE_SIGN_STYLE: Automatic
+
+targets:
+  MiHealth:
+    type: application
+    platform: iOS
+    sources:
+      - MiHealth
+    dependencies:
+      - package: GRDB
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.mihealth.app
+      # XcodeGen 的 iOS 平台预设默认 TARGETED_DEVICE_FAMILY 为 "1,2"，此处覆盖以强制仅 iPhone
+      TARGETED_DEVICE_FAMILY: "1"
+
+  MiHealthTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - Tests/MiHealthTests
+    dependencies:
+      - target: MiHealth
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: com.mihealth.app.tests
+      TEST_HOST: "$(BUILT_PRODUCTS_DIR)/MiHealth.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/MiHealth"
+      BUNDLE_LOADER: "$(TEST_HOST)"
+      TARGETED_DEVICE_FAMILY: "1"
+      # 测试 bundle 使用自动生成的 Info.plist，不继承工程级的 INFOPLIST_FILE / entitlements
+      GENERATE_INFOPLIST_FILE: YES
+      INFOPLIST_FILE: ""
+      CODE_SIGN_ENTITLEMENTS: ""
+
+schemes:
+  MiHealth:
+    build:
+      targets:
+        MiHealth: all
+        MiHealthTests: [test]
+    test:
+      targets:
+        - MiHealthTests

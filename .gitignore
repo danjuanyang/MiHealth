@@ -1,0 +1,7 @@
+MiHealth.xcodeproj/
+build/
+DerivedData/
+scripts/golden/node_modules/
+*.ipa
+.DS_Store
+xcuserdata/
