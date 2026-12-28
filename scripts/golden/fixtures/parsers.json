@@ -4,187 +4,111 @@
     {
       "zoneOffset": 28800,
       "tzIn15Min": null,
-      "tzOffsetMin": null,
       "expected": 480
     },
     {
       "zoneOffset": -28800,
       "tzIn15Min": null,
-      "tzOffsetMin": null,
       "expected": -480
     },
     {
       "zoneOffset": 19800,
       "tzIn15Min": null,
-      "tzOffsetMin": null,
       "expected": 330
     },
     {
       "zoneOffset": 20700,
       "tzIn15Min": null,
-      "tzOffsetMin": null,
       "expected": 345
     },
     {
       "zoneOffset": 0,
       "tzIn15Min": 32,
-      "tzOffsetMin": null,
       "expected": 480
     },
     {
       "zoneOffset": 28800,
       "tzIn15Min": 0,
-      "tzOffsetMin": null,
       "expected": 480
     },
     {
       "zoneOffset": 0,
       "tzIn15Min": 0,
-      "tzOffsetMin": null,
       "expected": 0
     },
     {
       "zoneOffset": 28800,
       "tzIn15Min": 32,
-      "tzOffsetMin": null,
       "expected": 480
     },
     {
       "zoneOffset": 999999,
       "tzIn15Min": 200,
-      "tzOffsetMin": null,
       "expected": null
     },
     {
       "zoneOffset": null,
       "tzIn15Min": 32,
-      "tzOffsetMin": null,
       "expected": 480
     },
     {
       "zoneOffset": null,
       "tzIn15Min": -32,
-      "tzOffsetMin": null,
       "expected": -480
     },
     {
       "zoneOffset": null,
       "tzIn15Min": 36,
-      "tzOffsetMin": null,
       "expected": 540
     },
     {
       "zoneOffset": null,
       "tzIn15Min": -48,
-      "tzOffsetMin": null,
       "expected": -720
     },
     {
       "zoneOffset": null,
       "tzIn15Min": 56,
-      "tzOffsetMin": null,
       "expected": 840
     },
     {
       "zoneOffset": null,
       "tzIn15Min": 57,
-      "tzOffsetMin": null,
       "expected": null
     },
     {
       "zoneOffset": 900,
       "tzIn15Min": null,
-      "tzOffsetMin": null,
       "expected": 15
     },
     {
       "zoneOffset": 450,
       "tzIn15Min": null,
-      "tzOffsetMin": null,
       "expected": null
     },
     {
       "zoneOffset": -43200,
       "tzIn15Min": null,
-      "tzOffsetMin": null,
       "expected": -720
     },
     {
       "zoneOffset": 50400,
       "tzIn15Min": null,
-      "tzOffsetMin": null,
       "expected": 840
     },
     {
       "zoneOffset": 51300,
       "tzIn15Min": null,
-      "tzOffsetMin": null,
-      "expected": null
-    },
-    {
-      "zoneOffset": null,
-      "tzIn15Min": null,
-      "tzOffsetMin": null,
-      "expected": null
-    },
-    {
-      "zoneOffset": null,
-      "tzIn15Min": null,
-      "tzOffsetMin": 480,
-      "expected": 480
-    },
-    {
-      "zoneOffset": null,
-      "tzIn15Min": null,
-      "tzOffsetMin": 900,
       "expected": null
     },
     {
       "zoneOffset": null,
       "tzIn15Min": 0,
-      "tzOffsetMin": 480,
-      "expected": 480
-    },
-    {
-      "zoneOffset": 0,
-      "tzIn15Min": 0,
-      "tzOffsetMin": 480,
-      "expected": 480
-    },
-    {
-      "zoneOffset": 28800,
-      "tzIn15Min": 0,
-      "tzOffsetMin": null,
-      "expected": 480
+      "expected": 0
     },
     {
       "zoneOffset": 28800,
       "tzIn15Min": -32,
-      "tzOffsetMin": null,
-      "expected": 480
-    },
-    {
-      "zoneOffset": 28800,
-      "tzIn15Min": null,
-      "tzOffsetMin": 0,
-      "expected": 480
-    },
-    {
-      "zoneOffset": 28800,
-      "tzIn15Min": null,
-      "tzOffsetMin": -480,
-      "expected": 480
-    },
-    {
-      "zoneOffset": null,
-      "tzIn15Min": 32,
-      "tzOffsetMin": 0,
-      "expected": 480
-    },
-    {
-      "zoneOffset": 0,
-      "tzIn15Min": 32,
-      "tzOffsetMin": 0,
       "expected": 480
     }
   ],

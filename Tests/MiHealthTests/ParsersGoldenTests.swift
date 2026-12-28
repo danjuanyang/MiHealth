@@ -213,7 +213,7 @@ final class ParsersGoldenTests: XCTestCase {
         }
     }
 
-    // MARK: - normalizeTzOffsetMin 黄金向量
+    // MARK: - normalizeTzOffsetMin 黄金向量（仅参考语义：zoneOffset 秒 + tzIn15Min 刻度）
 
     func test_normalizeTzOffsetMin_golden() throws {
         let j = try Golden.load("parsers")
@@ -222,17 +222,18 @@ final class ParsersGoldenTests: XCTestCase {
         for (idx, c) in list.enumerated() {
             let zoneOffset = optInt(c, "zoneOffset")
             let tzIn15Min = optInt(c, "tzIn15Min")
-            let tzOffsetMin = optInt(c, "tzOffsetMin")
+            // 黄金向量只覆盖参考的两源语义；第三参数（简报签名扩展）见下方显式断言。
+            XCTAssertNil(c["tzOffsetMin"], "normalizeTz[\(idx)] 不应包含非参考扩展参数")
             let expected = optInt(c, "expected")
             let got = MiParsers.normalizeTzOffsetMin(
                 zoneOffset: zoneOffset,
                 tzIn15Min: tzIn15Min,
-                tzOffsetMin: tzOffsetMin
+                tzOffsetMin: nil
             )
             XCTAssertEqual(
                 got,
                 expected,
-                "normalizeTz[\(idx)] zoneOffset=\(String(describing: zoneOffset)) tzIn15Min=\(String(describing: tzIn15Min)) tzOffsetMin=\(String(describing: tzOffsetMin))"
+                "normalizeTz[\(idx)] zoneOffset=\(String(describing: zoneOffset)) tzIn15Min=\(String(describing: tzIn15Min))"
             )
         }
     }
@@ -250,6 +251,29 @@ final class ParsersGoldenTests: XCTestCase {
         XCTAssertEqual(MiParsers.normalizeTzOffsetMin(zoneOffset: 28800, tzIn15Min: 0, tzOffsetMin: nil), 480)
         XCTAssertEqual(MiParsers.normalizeTzOffsetMin(zoneOffset: 0, tzIn15Min: 0, tzOffsetMin: nil), 0)
         XCTAssertNil(MiParsers.normalizeTzOffsetMin(zoneOffset: 999999, tzIn15Min: 200, tzOffsetMin: nil))
+    }
+
+    /// 简报签名的第三参数 `tzOffsetMin`（已归一化的分钟偏移）是 Swift 侧扩展，参考 `normalizeTzOffsetMin`
+    /// 只有 `zoneOffsetSec` 与 `tzIn15Min` 两源。此处以显式语义断言（而非黄金向量）固定扩展行为：
+    /// 前两源缺失时以合法分钟值（-720…840）兜底；与参考结果合并时优先合法非零值（固件默认 0 规则）。
+    /// 注意 `extractEntryTzOffsetMin` 调用时恒传第三参 nil，故解析器行为与参考完全一致。
+    func test_normalizeTzOffsetMin_thirdParam_signature_extension() {
+        // 仅第三参（前两源缺失）
+        XCTAssertEqual(MiParsers.normalizeTzOffsetMin(zoneOffset: nil, tzIn15Min: nil, tzOffsetMin: 480), 480)
+        XCTAssertEqual(MiParsers.normalizeTzOffsetMin(zoneOffset: nil, tzIn15Min: nil, tzOffsetMin: -480), -480)
+        XCTAssertEqual(MiParsers.normalizeTzOffsetMin(zoneOffset: nil, tzIn15Min: nil, tzOffsetMin: 0), 0)
+        XCTAssertEqual(MiParsers.normalizeTzOffsetMin(zoneOffset: nil, tzIn15Min: nil, tzOffsetMin: -720), -720)
+        XCTAssertEqual(MiParsers.normalizeTzOffsetMin(zoneOffset: nil, tzIn15Min: nil, tzOffsetMin: 840), 840)
+        XCTAssertNil(MiParsers.normalizeTzOffsetMin(zoneOffset: nil, tzIn15Min: nil, tzOffsetMin: 900), "越界分钟忽略")
+        XCTAssertNil(MiParsers.normalizeTzOffsetMin(zoneOffset: nil, tzIn15Min: nil, tzOffsetMin: -721), "越界分钟忽略")
+        // 第三参与参考两源合并：优先合法非零（与固件默认 0 规则一致）
+        XCTAssertEqual(MiParsers.normalizeTzOffsetMin(zoneOffset: 0, tzIn15Min: 0, tzOffsetMin: 480), 480)
+        XCTAssertEqual(MiParsers.normalizeTzOffsetMin(zoneOffset: nil, tzIn15Min: 0, tzOffsetMin: 480), 480)
+        XCTAssertEqual(MiParsers.normalizeTzOffsetMin(zoneOffset: 28800, tzIn15Min: nil, tzOffsetMin: 0), 480)
+        XCTAssertEqual(MiParsers.normalizeTzOffsetMin(zoneOffset: 28800, tzIn15Min: nil, tzOffsetMin: -480), 480)
+        XCTAssertEqual(MiParsers.normalizeTzOffsetMin(zoneOffset: nil, tzIn15Min: 32, tzOffsetMin: 0), 480)
+        XCTAssertEqual(MiParsers.normalizeTzOffsetMin(zoneOffset: 0, tzIn15Min: 32, tzOffsetMin: 0), 480)
+        XCTAssertEqual(MiParsers.normalizeTzOffsetMin(zoneOffset: 28800, tzIn15Min: nil, tzOffsetMin: 900), 480, "非法分钟不参与合并")
     }
 
     func test_parsers_skip_malformed_and_empty() {

@@ -116,59 +116,40 @@ const add = (
   cases.push({ fn, name, entries, timeZone, expected });
 };
 
-// ---------- 0) normalizeTzOffsetMin ----------
+// ---------- 0) normalizeTzOffsetMin（限定为参考两源语义：zoneOffsetSec + tzIn15Min） ----------
+// 简报签名的第三参数 tzOffsetMin 是 Swift 侧扩展，参考实现没有对应语义；其三源合并行为在
+// ParsersGoldenTests 中以显式断言覆盖，不进入黄金向量，避免“用实现推预期”的循环 golden。
 const normalizeCases: Array<{
   zoneOffset: number | null;
   tzIn15Min: number | null;
-  tzOffsetMin: number | null;
   expected: number | null;
 }> = [];
-const addNorm = (zoneOffset: number | null, tzIn15Min: number | null, tzOffsetMin: number | null) => {
-  // 参考仅接受 zoneOffsetSec（秒）与 tzIn15Min（15 分钟刻度）；tzOffsetMin 为简报扩展的第三参数，
-  // 按 Swift normalizeTzOffsetMin 的三源合并语义模拟（参考层级 base = fromSec ?? from15Min，再与分钟候选合并）。
-  const base: number | null = normalizeTzOffsetMin({ zoneOffsetSec: zoneOffset, tzIn15Min });
-  const fromMin = tzOffsetMin != null && tzOffsetMin >= -720 && tzOffsetMin <= 840 ? tzOffsetMin : null;
-  let expected: number | null;
-  if (base != null && fromMin != null) {
-    if (base === 0 && fromMin !== 0) expected = fromMin;
-    else if (fromMin === 0 && base !== 0) expected = base;
-    else expected = base;
-  } else {
-    expected = base ?? fromMin;
-  }
-  normalizeCases.push({ zoneOffset, tzIn15Min, tzOffsetMin, expected });
+const addNorm = (zoneOffset: number | null, tzIn15Min: number | null) => {
+  const expected: number | null = normalizeTzOffsetMin({ zoneOffsetSec: zoneOffset, tzIn15Min });
+  normalizeCases.push({ zoneOffset, tzIn15Min, expected });
 };
-addNorm(28800, null, null);
-addNorm(-28800, null, null);
-addNorm(19800, null, null);
-addNorm(20700, null, null);
-addNorm(0, 32, null);
-addNorm(28800, 0, null);
-addNorm(0, 0, null);
-addNorm(28800, 32, null);
-addNorm(999999, 200, null);
-addNorm(null, 32, null);
-addNorm(null, -32, null);
-addNorm(null, 36, null);
-addNorm(null, -48, null);
-addNorm(null, 56, null);
-addNorm(null, 57, null);
-addNorm(900, null, null); // 15 min
-addNorm(450, null, null); // 非法：不是 900 秒的整数倍
-addNorm(-43200, null, null);
-addNorm(50400, null, null);
-addNorm(50400 + 900, null, null); // 越界
-addNorm(null, null, null);
-addNorm(null, null, 480);
-addNorm(null, null, 900); // 越界分钟
-addNorm(null, 0, 480); // tzIn15Min=0，第三参数兜底
-addNorm(0, 0, 480); // 参考返回 0；Swift 同理优先 base=0
-addNorm(28800, 0, null);
-addNorm(28800, -32, null);
-addNorm(28800, null, 0);
-addNorm(28800, null, -480);
-addNorm(null, 32, 0);
-addNorm(0, 32, 0);
+addNorm(28800, null);
+addNorm(-28800, null);
+addNorm(19800, null);
+addNorm(20700, null);
+addNorm(0, 32);
+addNorm(28800, 0);
+addNorm(0, 0);
+addNorm(28800, 32);
+addNorm(999999, 200);
+addNorm(null, 32);
+addNorm(null, -32);
+addNorm(null, 36);
+addNorm(null, -48);
+addNorm(null, 56);
+addNorm(null, 57);
+addNorm(900, null); // 15 min
+addNorm(450, null); // 非法：不是 900 秒的整数倍
+addNorm(-43200, null);
+addNorm(50400, null);
+addNorm(50400 + 900, null); // 越界
+addNorm(null, 0);
+addNorm(28800, -32);
 
 // ---------- 1) parseHeartRateSamples ----------
 {
