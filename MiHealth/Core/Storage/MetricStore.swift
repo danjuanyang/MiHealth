@@ -381,6 +381,38 @@ final class MetricStore: PulseDataReader {
         return SqlCodec.mapWorkoutRow(mapWorkoutSQLRow(row))
     }
 
+    /// 将 Open-Meteo 补全的天气字段写回已存在的运动记录，返回实际更新行数。
+    /// 对应参考 `sqliteStore.ts` / `metricsRepo.ts` 的 `updateWorkoutWeather`：
+    /// 按 `(start_ts, sport_key)` 覆盖 `weather_temp_c / weather_humidity_pct / weather_dew_point_c / weather_city_id`。
+    /// 参考 SQLite 实现返回 `updates.length`（不区分是否命中）；本实现用 `changesCount` 精确统计命中行数，
+    /// 与参考 `InMemoryHealthStore.updateWorkoutWeather` 的计数语义一致。
+    func updateWorkoutWeather(_ updates: [WorkoutWeatherUpdate]) throws -> Int {
+        if updates.isEmpty { return 0 }
+        return try database.write { db -> Int in
+            var changed = 0
+            for u in updates {
+                let args: [DatabaseValueConvertible?] = [
+                    u.weatherTempC,
+                    u.weatherHumidityPct,
+                    u.weatherDewPointC,
+                    u.weatherCityId,
+                    u.startTime,
+                    u.sportKey,
+                ]
+                try db.execute(
+                    sql: """
+                    UPDATE workouts
+                    SET weather_temp_c = ?, weather_humidity_pct = ?, weather_dew_point_c = ?, weather_city_id = ?
+                    WHERE start_ts = ? AND sport_key = ?
+                    """,
+                    arguments: StatementArguments(args)
+                )
+                changed += db.changesCount
+            }
+            return changed
+        }
+    }
+
     // MARK: - Retention / clear
 
     /// 删除过期指标：密集样本（HR/SpO2/Stress）保留 `max(120, retentionDays)` 天，
