@@ -60,6 +60,13 @@ struct PendingAuthSession {
     var ticketSent: Bool = false
     var otpSendCount: Int = 0
     var otpCaptchaIck: String? = nil
+    // 以下为 OTP 流程（参考 otp.ts）额外需要的字段，均有默认值。
+    var finalNotificationUrl: String? = nil
+    var identityContext: String? = nil
+    var verifyPageUrl: String? = nil
+    var sessionWarmed: Bool = false
+    var sentFlag: Int? = nil
+    var channelTargets: [Int: String] = [:]
 }
 
 /// 待完成登录会话存储（内存，TTL 15 分钟、最多 256 条、每 owner 最多 4 条）。
@@ -119,6 +126,22 @@ final class AuthChallengeStore {
     func prune() {
         lock.lock(); defer { lock.unlock() }
         pruneLocked(now: Date().timeIntervalSince1970)
+    }
+
+    /// 按邮箱/手机标识查找最近的、带 `notificationUrl` 的待完成会话（供 `OtpFlow` 按 email 调用）。
+    func findLatestChallengeId(forEmail email: String, ownerId: String? = nil) -> String? {
+        lock.lock(); defer { lock.unlock() }
+        pruneLocked(now: Date().timeIntervalSince1970)
+        let target = email.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        for id in order.reversed() {
+            guard let session = sessions[id] else { continue }
+            guard session.ownerId == ownerId else { continue }
+            guard let notif = session.notificationUrl, !notif.isEmpty else { continue }
+            if session.email.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() == target {
+                return id
+            }
+        }
+        return nil
     }
 
     private func pruneLocked(now: Foundation.TimeInterval) {
