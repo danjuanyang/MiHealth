@@ -273,7 +273,7 @@ final class URLSessionHttpTransport: MiHttpTransport {
 }
 
 /// 以 `completionHandler(nil)` 阻止 URLSession 自动跟随重定向，使上层可以逐跳处理并保留 3xx 响应。
-private final class RedirectBlocker: NSObject, URLSessionTaskDelegate {
+final class RedirectBlocker: NSObject, URLSessionTaskDelegate {
     func urlSession(
         _ session: URLSession,
         task: URLSessionTask,

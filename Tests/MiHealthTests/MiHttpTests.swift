@@ -2,15 +2,18 @@ import Foundation
 import XCTest
 @testable import MiHealth
 
-/// 测试用 URLProtocol：按请求 URL 返回预设响应、抛错，或通过 `wasRedirectedTo` 触发 URLSession 重定向 delegate。
+/// 测试用 URLProtocol：按请求 URL 返回预设响应或抛错。
+///
+/// 对 3xx stub 按普通响应交付（`didReceive` + `didLoad` + `urlProtocolDidFinishLoading`），
+/// 不调用 `wasRedirectedTo`：传输层自身在 `request(_:)` 的 hop 循环里读取 302 + `Location`
+/// 并用 `decideRedirect` 决策，这样端到端覆盖 `manual`（maxHops=0 保留 3xx）与 `follow`
+/// （同 host/跨 host/POST→GET 等）的真实跳转逻辑。
 final class MiHttpMockURLProtocol: URLProtocol {
     struct Stub {
         var status: Int = 200
         var headers: [String: String] = [:]
         var body: Data = Data()
         var error: Error? = nil
-        /// 非 nil 时调用 `wasRedirectedTo` 触发 `URLSessionTaskDelegate.willPerformHTTPRedirection`。
-        var redirectRequest: URLRequest? = nil
     }
 
     static var handler: ((URLRequest) -> Stub)?
@@ -35,12 +38,6 @@ final class MiHttpMockURLProtocol: URLProtocol {
         let response = HTTPURLResponse(
             url: request.url!, statusCode: stub.status, httpVersion: "HTTP/1.1", headerFields: stub.headers
         )!
-        if let redirectRequest = stub.redirectRequest {
-            // 触发 URLSession 的 willPerformHTTPRedirection 回调：
-            // delegate 返回 nil（取消重定向）时，任务以该 3xx 响应结束；返回 request 时系统自动跟随。
-            client?.urlProtocol(self, wasRedirectedTo: redirectRequest, redirectResponse: response)
-            return
-        }
         client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
         client?.urlProtocol(self, didLoad: stub.body)
         client?.urlProtocolDidFinishLoading(self)
@@ -126,7 +123,7 @@ final class MiHttpTests: XCTestCase {
         XCTAssertEqual(res.text, "")
     }
 
-    // MARK: - 重定向：manual 必须经 delegate 阻止系统自动跟随
+    // MARK: - 重定向：manual 保留 3xx；follow 走传输层逐跳决策
 
     func test_urlSessionTransport_manualRedirectKeeps3xxAndLocation() async throws {
         let transport = makeTransport()
@@ -135,13 +132,10 @@ final class MiHttpTests: XCTestCase {
         MiHttpMockURLProtocol.handler = { req in
             requested.append(req.url?.absoluteString ?? "")
             if req.url?.host == "account.xiaomi.com" {
-                var newReq = URLRequest(url: redirectTarget)
-                newReq.httpMethod = "GET"
                 return MiHttpMockURLProtocol.Stub(
                     status: 302,
                     headers: ["Location": redirectTarget.absoluteString],
-                    body: Data(),
-                    redirectRequest: newReq
+                    body: Data()
                 )
             }
             return MiHttpMockURLProtocol.Stub(status: 200, headers: [:], body: Data("followed".utf8))
@@ -151,7 +145,6 @@ final class MiHttpTests: XCTestCase {
             method: "GET",
             redirect: .manual
         ))
-        // 若 RedirectBlocker 未生效，URLSession 会自动跟随到 sts host 并返回 200。
         XCTAssertEqual(res.status, 302)
         XCTAssertFalse(res.ok)
         XCTAssertEqual(res.headers["location"], "https://sts-hlth.io.mi.com/healthapp/sts")
@@ -167,15 +160,10 @@ final class MiHttpTests: XCTestCase {
             let url = req.url?.absoluteString ?? ""
             requested.append(url)
             if url == "https://account.xiaomi.com/identity/authStart" {
-                var newReq = URLRequest(url: nextURL)
-                newReq.httpMethod = "GET"
-                newReq.setValue(req.value(forHTTPHeaderField: "Cookie"), forHTTPHeaderField: "Cookie")
-                newReq.setValue(req.value(forHTTPHeaderField: "Authorization"), forHTTPHeaderField: "Authorization")
                 return MiHttpMockURLProtocol.Stub(
                     status: 302,
                     headers: ["Location": nextURL.absoluteString],
-                    body: Data(),
-                    redirectRequest: newReq
+                    body: Data()
                 )
             }
             headersAtSecondHop.append("Cookie=\(req.value(forHTTPHeaderField: "Cookie") ?? "")")
@@ -206,13 +194,10 @@ final class MiHttpTests: XCTestCase {
             let url = req.url?.absoluteString ?? ""
             requested.append(url)
             if url.hasPrefix("https://account.xiaomi.com/") {
-                var newReq = URLRequest(url: nextURL)
-                newReq.httpMethod = "GET"
                 return MiHttpMockURLProtocol.Stub(
                     status: 302,
                     headers: ["Location": nextURL.absoluteString],
-                    body: Data(),
-                    redirectRequest: newReq
+                    body: Data()
                 )
             }
             headersAtSecondHop.append("Cookie=\(req.value(forHTTPHeaderField: "Cookie") ?? "")")
@@ -245,13 +230,10 @@ final class MiHttpTests: XCTestCase {
         let nextURL = URL(string: "https://sts-hlth.io.mi.com/healthapp/sts?ticket=2")!
         MiHttpMockURLProtocol.handler = { req in
             if req.url?.host == "account.xiaomi.com" {
-                var newReq = URLRequest(url: nextURL)
-                newReq.httpMethod = "GET"
                 return MiHttpMockURLProtocol.Stub(
                     status: 302,
                     headers: ["Location": nextURL.absoluteString],
-                    body: Data(),
-                    redirectRequest: newReq
+                    body: Data()
                 )
             }
             secondHop.append("method=\(req.httpMethod ?? "")")
@@ -277,13 +259,10 @@ final class MiHttpTests: XCTestCase {
         let evilURL = URL(string: "https://evil.example.com/steal-cookies")!
         MiHttpMockURLProtocol.handler = { req in
             requested.append(req.url?.absoluteString ?? "")
-            var newReq = URLRequest(url: evilURL)
-            newReq.httpMethod = "GET"
             return MiHttpMockURLProtocol.Stub(
                 status: 302,
                 headers: ["Location": evilURL.absoluteString],
-                body: Data(),
-                redirectRequest: newReq
+                body: Data()
             )
         }
         let res = try await transport.request(MiHttpRequest(
@@ -295,6 +274,34 @@ final class MiHttpTests: XCTestCase {
         XCTAssertEqual(res.status, 302)
         XCTAssertEqual(res.headers["location"], "https://evil.example.com/steal-cookies")
         XCTAssertEqual(requested.snapshot(), ["https://sts-hlth.io.mi.com/healthapp/sts?ticket=3"])
+    }
+
+    // MARK: - RedirectBlocker 聚焦测试：确认委托以 nil 阻止系统自动跟随
+
+    func test_redirectBlocker_blocksAutomaticRedirect() {
+        let blocker = RedirectBlocker()
+        let response = HTTPURLResponse(
+            url: URL(string: "https://account.xiaomi.com/pass/serviceLoginAuth2")!,
+            statusCode: 302, httpVersion: "HTTP/1.1",
+            headerFields: ["Location": "https://sts-hlth.io.mi.com/healthapp/sts"]
+        )!
+        let newRequest = URLRequest(url: URL(string: "https://sts-hlth.io.mi.com/healthapp/sts")!)
+        let called = XCTestExpectation(description: "willPerformHTTPRedirection completion called")
+        var returnedRequest: URLRequest? = newRequest
+        var callbackInvoked = false
+        blocker.urlSession(
+            URLSession.shared,
+            task: URLSession.shared.dataTask(with: URL(string: "https://account.xiaomi.com/")!),
+            willPerformHTTPRedirection: response,
+            newRequest: newRequest
+        ) { request in
+            callbackInvoked = true
+            returnedRequest = request
+            called.fulfill()
+        }
+        wait(for: [called], timeout: 1.0)
+        XCTAssertTrue(callbackInvoked)
+        XCTAssertNil(returnedRequest)
     }
 
     // MARK: - 重定向决策纯函数
