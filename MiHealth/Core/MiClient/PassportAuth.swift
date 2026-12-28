@@ -144,12 +144,15 @@ final class AuthChallengeStore {
         return nil
     }
 
-    /// 是否存在任意 owner 下该登录标识的待完成会话（区分「无会话」与「会话属于其他 owner」）。
-    func hasChallenge(forEmail email: String) -> Bool {
+    /// 是否存在同登录标识、`ownerId !=` 传入值、且带 `notificationUrl` 的待完成 OTP 会话。
+    /// 同 owner 或 `notificationUrl` 为空的会话（如 87001 图形验证码 challenge）不算，避免误判 owner 不匹配。
+    func hasForeignOtpChallenge(forEmail email: String, ownerId: String?) -> Bool {
         lock.lock(); defer { lock.unlock() }
         pruneLocked(now: Date().timeIntervalSince1970)
         let target = email.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
         for session in sessions.values {
+            guard session.ownerId != ownerId else { continue }
+            guard let notif = session.notificationUrl, !notif.isEmpty else { continue }
             if session.email.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() == target {
                 return true
             }

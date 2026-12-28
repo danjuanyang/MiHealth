@@ -201,8 +201,10 @@ enum OtpFlow {
             }
             return .ownerMismatch
         }
-        // 同标识存在其他 owner 的会话 → 拒绝（不得新建 owner=nil 的会话绕过隔离）。
-        if !identifier.isEmpty, store.hasChallenge(forEmail: identifier) {
+        // 同标识存在其他 owner 的 OTP 会话 → 拒绝（不得新建 owner=nil 的会话绕过隔离）。
+        // 同 owner（或无 notificationUrl 的 captcha 会话）不算，交由调用方按 missing 处理。
+        if !identifier.isEmpty,
+           store.hasForeignOtpChallenge(forEmail: identifier, ownerId: ownerId) {
             return .ownerMismatch
         }
         return .missing

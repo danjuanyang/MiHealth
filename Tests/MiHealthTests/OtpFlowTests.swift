@@ -1039,6 +1039,58 @@ final class OtpFlowTests: XCTestCase {
         XCTAssertEqual(latest.deviceId, "wb_new")
     }
 
+    // MARK: - 用例 20: 同 owner 的 captcha 会话（无 notificationUrl）不阻断 createIfMissing
+
+    func test_sendEmailOtp_createIfMissing_ignoresSameOwnerCaptchaSession() async throws {
+        let store = AuthChallengeStore()
+        // 模拟 loginWithPassword 87001 图形验证码分支保存的会话（notificationUrl == nil，ownerId == nil）。
+        let captchaSession = PendingAuthSession(
+            jar: SimpleCookieJar(), email: "cap@example.com", passwordHash: "HASH",
+            deviceId: "wb_cap", meta: (sign: "s", qs: "?sid=miothealth&_json=true", callback: DEFAULT_STS_CALLBACK),
+            notificationUrl: nil
+        )
+        store.put(captchaSession, id: "captcha-chal-1")
+        XCTAssertEqual(store.count, 1)
+
+        let transport = PassportScriptedTransport { req in
+            if req.url.contains("/pass/serviceLogin?sid=miothealth&_json=true") {
+                return self.jsonResponse([
+                    "_sign": "sign_cap_wl",
+                    "qs": "?sid=miothealth&_json=true",
+                    "callback": "https://sts-hlth.io.mi.com/healthapp/sts",
+                ])
+            }
+            if req.url.contains("/identity/authStart") {
+                return MiHttpResponse(status: 200, ok: true, headers: [:], setCookies: [], text: "ok")
+            }
+            if req.url.contains("/identity/list") {
+                return self.jsonResponse(
+                    ["flag": 8, "options": [8]],
+                    setCookies: ["identity_session=sess_cap_wl; Domain=.xiaomi.com"]
+                )
+            }
+            if req.method == "GET" && req.url.contains("/identity/auth/verifyEmail?_flag=8") {
+                return self.jsonResponse(["code": 0, "maskedEmail": "ca***@example.com"])
+            }
+            if req.url.contains("/identity/auth/sendEmailTicket") {
+                return self.jsonResponse(["code": 0])
+            }
+            return self.jsonResponse(["code": -1, "desc": "Unexpected \(req.url)"])
+        }
+
+        let result = try await OtpFlow.sendEmailOtp(
+            email: "cap@example.com", transport: transport, store: store,
+            options: SendOtpOptions(createIfMissing: true)
+        )
+        XCTAssertTrue(result.sent)
+        XCTAssertEqual(result.channel, .email)
+        XCTAssertEqual(result.maskedTarget, "ca***@example.com")
+        // 新会话已创建且与 captcha 会话共存；captcha 会话未被破坏。
+        XCTAssertEqual(store.count, 2)
+        XCTAssertEqual(store.findLatestChallengeId(forEmail: "cap@example.com", ownerId: nil) != nil, true)
+        XCTAssertNotNil(store.get("captcha-chal-1"))
+    }
+
     // MARK: - 用例 17: 非 Xiaomi 重定向被拦截
 
     func test_fetchFollowingRedirects_blocksNonXiaomiRedirect() async throws {
