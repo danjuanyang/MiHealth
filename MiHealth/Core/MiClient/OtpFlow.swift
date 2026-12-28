@@ -11,6 +11,9 @@ struct SendOtpOptions: Equatable {
     var channel: OtpChannel? = nil
     var captchaCode: String? = nil
     var allowChannelFallback: Bool = false
+    /// 仅无密码「验证码登录」路径可设为 true：会话缺失时新建无密码 OTP 会话。
+    /// 默认 false，与参考一致：会话缺失/过期直接抛 `MiAuthError.expired`。
+    var createIfMissing: Bool = false
 }
 
 struct SendOtpResult: Equatable {
@@ -72,7 +75,9 @@ enum OtpFlow {
 
     // MARK: - 对外接口
 
-    /// 发送（或重发）验证码。按 `email` 查找待完成会话；若不存在则按邮箱/手机新建无密码 OTP 会话。
+    /// 发送（或重发）验证码。按 `email` 查找待完成会话；会话缺失/属于其他 owner 时默认抛
+    /// `MiAuthError.expired`（与参考一致）。仅当 `options.createIfMissing == true`（任务 17
+    /// 「验证码登录」路径）才新建无密码 OTP 会话。
     static func sendEmailOtp(
         email: String,
         transport: MiHttpTransport,
@@ -85,15 +90,27 @@ enum OtpFlow {
 
         let sessionId: String
         var session: PendingAuthSession
-        if let found = resolveSessionId(identifier: identifier, ownerId: ownerId, store: store),
-           let existing = store.get(found) {
-            sessionId = found
+        switch resolveSession(identifier: identifier, ownerId: ownerId, store: store) {
+        case .found(let foundId):
+            guard let existing = store.get(foundId) else {
+                throw MiAuthError.expired("Verification session expired. Please sign in again.")
+            }
+            sessionId = foundId
             session = existing
-        } else {
-            guard !identifier.isEmpty else {
+        case .ownerMismatch:
+            // 存在同标识但 owner 不同的会话：拒绝访问，绝不静默分叉新会话。
+            throw MiAuthError.expired("Verification session expired. Please sign in again.")
+        case .missing:
+            guard options.createIfMissing, !identifier.isEmpty else {
                 throw MiAuthError.expired("Verification session expired. Please sign in again.")
             }
             sessionId = MiCrypto.generateDeviceId()
+            let deviceId = MiCrypto.generateDeviceId()
+            let jar = SimpleCookieJar()
+            // 先获取 Passport meta（_sign/qs/callback）与 deviceId Cookie，再构造一致的 identity 入口。
+            let meta = try await PassportAuth.fetchMetaLoginData(
+                transport: transport, jar: jar, deviceId: deviceId
+            )
             let flag = looksLikePhoneIdentifier(identifier) ? 4 : 8
             var comps = URLComponents(string: "\(ACCOUNT_DOMAIN)/identity/authStart")
             comps?.queryItems = [
@@ -104,10 +121,8 @@ enum OtpFlow {
             let notif = comps?.url?.absoluteString
                 ?? "\(ACCOUNT_DOMAIN)/identity/authStart?sid=\(DEFAULT_SID)&flag=\(flag)&locale=en_US"
             var fresh = PendingAuthSession(
-                jar: SimpleCookieJar(), email: identifier, passwordHash: "",
-                deviceId: MiCrypto.generateDeviceId(),
-                meta: (sign: "", qs: "?sid=\(DEFAULT_SID)&_json=true", callback: DEFAULT_STS_CALLBACK),
-                notificationUrl: notif
+                jar: jar, email: identifier, passwordHash: "",
+                deviceId: deviceId, meta: meta, notificationUrl: notif
             )
             fresh.ownerId = ownerId
             fresh.createdAt = Date().timeIntervalSince1970
@@ -137,8 +152,14 @@ enum OtpFlow {
     ) async throws -> MiCredentials {
         store.prune()
         let identifier = email.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard let sessionId = resolveSessionId(identifier: identifier, ownerId: ownerId, store: store),
-              var session = store.get(sessionId),
+        let sessionId: String
+        switch resolveSession(identifier: identifier, ownerId: ownerId, store: store) {
+        case .found(let foundId):
+            sessionId = foundId
+        case .ownerMismatch, .missing:
+            throw MiAuthError.expired("Verification session expired. Please sign in again.")
+        }
+        guard var session = store.get(sessionId),
               let notif = session.notificationUrl, !notif.isEmpty else {
             throw MiAuthError.expired("Verification session expired. Please sign in again.")
         }
@@ -161,19 +182,30 @@ enum OtpFlow {
 
     // MARK: - 会话查找
 
-    private static func resolveSessionId(
+    private enum SessionLookup {
+        case found(String)
+        case ownerMismatch
+        case missing
+    }
+
+    private static func resolveSession(
         identifier: String, ownerId: String?, store: AuthChallengeStore
-    ) -> String? {
+    ) -> SessionLookup {
         if let id = store.findLatestChallengeId(forEmail: identifier, ownerId: ownerId) {
-            return id
+            return .found(id)
         }
         // 兼容调用方直接传入 challengeId 的情况。
-        if let direct = store.get(identifier),
-           direct.ownerId == ownerId,
-           let notif = direct.notificationUrl, !notif.isEmpty {
-            return identifier
+        if let direct = store.get(identifier), let notif = direct.notificationUrl, !notif.isEmpty {
+            if direct.ownerId == ownerId {
+                return .found(identifier)
+            }
+            return .ownerMismatch
         }
-        return nil
+        // 同标识存在其他 owner 的会话 → 拒绝（不得新建 owner=nil 的会话绕过隔离）。
+        if !identifier.isEmpty, store.hasChallenge(forEmail: identifier) {
+            return .ownerMismatch
+        }
+        return .missing
     }
 
     // MARK: - 发送核心

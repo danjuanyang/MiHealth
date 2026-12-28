@@ -144,6 +144,19 @@ final class AuthChallengeStore {
         return nil
     }
 
+    /// 是否存在任意 owner 下该登录标识的待完成会话（区分「无会话」与「会话属于其他 owner」）。
+    func hasChallenge(forEmail email: String) -> Bool {
+        lock.lock(); defer { lock.unlock() }
+        pruneLocked(now: Date().timeIntervalSince1970)
+        let target = email.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        for session in sessions.values {
+            if session.email.trimmingCharacters(in: .whitespacesAndNewlines).lowercased() == target {
+                return true
+            }
+        }
+        return false
+    }
+
     private func pruneLocked(now: Foundation.TimeInterval) {
         let cutoff = now - ttlSec
         for (id, session) in Array(sessions) where session.createdAt < cutoff {
