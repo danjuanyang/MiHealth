@@ -171,7 +171,7 @@ final class URLSessionHttpTransport: MiHttpTransport {
     ) async throws -> (Data, HTTPURLResponse) {
         var urlRequest = URLRequest(url: url)
         urlRequest.httpMethod = method
-        urlRequest.timeoutInterval = TimeInterval(req.timeoutMs) / 1000.0
+        urlRequest.timeoutInterval = Foundation.TimeInterval(req.timeoutMs) / 1000.0
         urlRequest.httpShouldHandleCookies = false
         for (k, v) in headers {
             urlRequest.setValue(v, forHTTPHeaderField: k)

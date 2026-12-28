@@ -51,7 +51,7 @@ struct PendingAuthSession {
     var ownerId: String? = nil
     var userId: String? = nil
     var captchaIck: String? = nil
-    var createdAt: TimeInterval = Date().timeIntervalSince1970
+    var createdAt: Foundation.TimeInterval = Date().timeIntervalSince1970
     // OTP 渠道 flag：4 = phone，8 = email。
     var availableFlags: [Int]? = nil
     var activeFlag: Int? = nil
@@ -67,11 +67,11 @@ final class AuthChallengeStore {
     private let lock = NSLock()
     private var sessions: [String: PendingAuthSession] = [:]
     private var order: [String] = []
-    private let ttlSec: TimeInterval
+    private let ttlSec: Foundation.TimeInterval
     private let maxEntries: Int
     private let maxPerOwner: Int
 
-    init(ttlSec: TimeInterval = 15 * 60, maxEntries: Int = 256, maxPerOwner: Int = 4) {
+    init(ttlSec: Foundation.TimeInterval = 15 * 60, maxEntries: Int = 256, maxPerOwner: Int = 4) {
         self.ttlSec = ttlSec
         self.maxEntries = maxEntries
         self.maxPerOwner = maxPerOwner
@@ -121,7 +121,7 @@ final class AuthChallengeStore {
         pruneLocked(now: Date().timeIntervalSince1970)
     }
 
-    private func pruneLocked(now: TimeInterval) {
+    private func pruneLocked(now: Foundation.TimeInterval) {
         let cutoff = now - ttlSec
         for (id, session) in Array(sessions) where session.createdAt < cutoff {
             sessions.removeValue(forKey: id)
@@ -181,7 +181,7 @@ final class RegionProbeCoordinator: @unchecked Sendable {
     func record(
         _ result: (region: String, reachable: Bool, maxTime: Int),
         freshCutoff: Int,
-        graceSec: TimeInterval
+        graceSec: Foundation.TimeInterval
     ) {
         lock.lock()
         if settled {
@@ -231,7 +231,7 @@ enum PassportAuth {
     static let dataUserAgent = DEFAULT_PASSPORT_UA
     static let dataAuthKey = "rwelJuWBFJxmbMKD"
     static let regionFreshWindowSec = 7 * 24 * 60 * 60
-    static let regionFreshGraceSec: TimeInterval = 1.0
+    static let regionFreshGraceSec: Foundation.TimeInterval = 1.0
 
     // MARK: 登录
 
@@ -667,7 +667,7 @@ enum PassportAuth {
         transport: MiHttpTransport,
         nowSec: Int? = nil,
         timeoutMs: Int = 5_000,
-        graceSec: TimeInterval = PassportAuth.regionFreshGraceSec,
+        graceSec: Foundation.TimeInterval = PassportAuth.regionFreshGraceSec,
         fetcher: (MiCredentials, String) -> MiLatestFetching
     ) async throws -> String {
         let loginRegion = normalizeMiRegion(credentials.region)
