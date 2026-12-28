@@ -1,0 +1,2402 @@
+{
+  "timeZone": "Asia/Taipei",
+  "normalizeTz": [
+    {
+      "zoneOffset": 28800,
+      "tzIn15Min": null,
+      "tzOffsetMin": null,
+      "expected": 480
+    },
+    {
+      "zoneOffset": -28800,
+      "tzIn15Min": null,
+      "tzOffsetMin": null,
+      "expected": -480
+    },
+    {
+      "zoneOffset": 19800,
+      "tzIn15Min": null,
+      "tzOffsetMin": null,
+      "expected": 330
+    },
+    {
+      "zoneOffset": 20700,
+      "tzIn15Min": null,
+      "tzOffsetMin": null,
+      "expected": 345
+    },
+    {
+      "zoneOffset": 0,
+      "tzIn15Min": 32,
+      "tzOffsetMin": null,
+      "expected": 480
+    },
+    {
+      "zoneOffset": 28800,
+      "tzIn15Min": 0,
+      "tzOffsetMin": null,
+      "expected": 480
+    },
+    {
+      "zoneOffset": 0,
+      "tzIn15Min": 0,
+      "tzOffsetMin": null,
+      "expected": 0
+    },
+    {
+      "zoneOffset": 28800,
+      "tzIn15Min": 32,
+      "tzOffsetMin": null,
+      "expected": 480
+    },
+    {
+      "zoneOffset": 999999,
+      "tzIn15Min": 200,
+      "tzOffsetMin": null,
+      "expected": null
+    },
+    {
+      "zoneOffset": null,
+      "tzIn15Min": 32,
+      "tzOffsetMin": null,
+      "expected": 480
+    },
+    {
+      "zoneOffset": null,
+      "tzIn15Min": -32,
+      "tzOffsetMin": null,
+      "expected": -480
+    },
+    {
+      "zoneOffset": null,
+      "tzIn15Min": 36,
+      "tzOffsetMin": null,
+      "expected": 540
+    },
+    {
+      "zoneOffset": null,
+      "tzIn15Min": -48,
+      "tzOffsetMin": null,
+      "expected": -720
+    },
+    {
+      "zoneOffset": null,
+      "tzIn15Min": 56,
+      "tzOffsetMin": null,
+      "expected": 840
+    },
+    {
+      "zoneOffset": null,
+      "tzIn15Min": 57,
+      "tzOffsetMin": null,
+      "expected": null
+    },
+    {
+      "zoneOffset": 900,
+      "tzIn15Min": null,
+      "tzOffsetMin": null,
+      "expected": 15
+    },
+    {
+      "zoneOffset": 450,
+      "tzIn15Min": null,
+      "tzOffsetMin": null,
+      "expected": null
+    },
+    {
+      "zoneOffset": -43200,
+      "tzIn15Min": null,
+      "tzOffsetMin": null,
+      "expected": -720
+    },
+    {
+      "zoneOffset": 50400,
+      "tzIn15Min": null,
+      "tzOffsetMin": null,
+      "expected": 840
+    },
+    {
+      "zoneOffset": 51300,
+      "tzIn15Min": null,
+      "tzOffsetMin": null,
+      "expected": null
+    },
+    {
+      "zoneOffset": null,
+      "tzIn15Min": null,
+      "tzOffsetMin": null,
+      "expected": null
+    },
+    {
+      "zoneOffset": null,
+      "tzIn15Min": null,
+      "tzOffsetMin": 480,
+      "expected": 480
+    },
+    {
+      "zoneOffset": null,
+      "tzIn15Min": null,
+      "tzOffsetMin": 900,
+      "expected": null
+    },
+    {
+      "zoneOffset": null,
+      "tzIn15Min": 0,
+      "tzOffsetMin": 480,
+      "expected": 480
+    },
+    {
+      "zoneOffset": 0,
+      "tzIn15Min": 0,
+      "tzOffsetMin": 480,
+      "expected": 480
+    },
+    {
+      "zoneOffset": 28800,
+      "tzIn15Min": 0,
+      "tzOffsetMin": null,
+      "expected": 480
+    },
+    {
+      "zoneOffset": 28800,
+      "tzIn15Min": -32,
+      "tzOffsetMin": null,
+      "expected": 480
+    },
+    {
+      "zoneOffset": 28800,
+      "tzIn15Min": null,
+      "tzOffsetMin": 0,
+      "expected": 480
+    },
+    {
+      "zoneOffset": 28800,
+      "tzIn15Min": null,
+      "tzOffsetMin": -480,
+      "expected": 480
+    },
+    {
+      "zoneOffset": null,
+      "tzIn15Min": 32,
+      "tzOffsetMin": 0,
+      "expected": 480
+    },
+    {
+      "zoneOffset": 0,
+      "tzIn15Min": 32,
+      "tzOffsetMin": 0,
+      "expected": 480
+    }
+  ],
+  "cases": [
+    {
+      "fn": "parseHeartRateSamples",
+      "name": "normal_aliases_and_dedupe_ts",
+      "entries": [
+        {
+          "time": 1765300000,
+          "value": "{\"time\":1765300000,\"bpm\":71.6}",
+          "key": "heart_rate",
+          "sid": "miwear.watch.q66gln"
+        },
+        {
+          "time": 1765300060,
+          "value": "{\"time\":1765300060,\"hr\":145}",
+          "key": "heart_rate"
+        },
+        {
+          "time": 1765300060,
+          "value": "{\"time\":1765300060,\"bpm\":\"148\"}",
+          "key": "heart_rate"
+        },
+        {
+          "time": 1765300120,
+          "value": "{\"bpm\":88}",
+          "sid": "miwear.watch.q66gln"
+        },
+        {
+          "time": 1765300180,
+          "value": "{\"time\":\"1765300180\",\"bpm\":\" 72.4 \"}",
+          "key": "single_heart_rate"
+        }
+      ],
+      "timeZone": "Asia/Taipei",
+      "expected": [
+        {
+          "timestamp": 1765300000,
+          "bpm": 72,
+          "source": "heart_rate"
+        },
+        {
+          "timestamp": 1765300060,
+          "bpm": 148,
+          "source": "heart_rate"
+        },
+        {
+          "timestamp": 1765300120,
+          "bpm": 88,
+          "source": "heart_rate"
+        },
+        {
+          "timestamp": 1765300180,
+          "bpm": 72,
+          "source": "single_heart_rate"
+        }
+      ]
+    },
+    {
+      "fn": "parseHeartRateSamples",
+      "name": "ranges_and_malformed",
+      "entries": [
+        {
+          "time": 1765300000,
+          "value": "{\"time\":1765300000,\"bpm\":25}",
+          "key": "heart_rate"
+        },
+        {
+          "time": 1765300060,
+          "value": "{\"time\":1765300060,\"bpm\":240}",
+          "key": "heart_rate"
+        },
+        {
+          "time": 1765300120,
+          "value": "{\"time\":1765300120,\"bpm\":24}",
+          "key": "heart_rate"
+        },
+        {
+          "time": 1765300180,
+          "value": "{\"time\":1765300180,\"bpm\":241}",
+          "key": "heart_rate"
+        },
+        {
+          "time": 1765300240,
+          "value": "{\"time\":1765300240,\"bpm\":0}",
+          "key": "heart_rate"
+        },
+        {
+          "time": 1765300300,
+          "value": "{\"time\":1765300300}",
+          "key": "heart_rate"
+        },
+        {
+          "time": 1765300360,
+          "value": "{bad json"
+        },
+        {
+          "time": 0,
+          "value": "{\"bpm\":70}",
+          "key": "heart_rate"
+        },
+        {
+          "time": -5,
+          "value": "{\"bpm\":70}",
+          "key": "heart_rate"
+        },
+        {
+          "time": 1765300420,
+          "value": "{\"time\":-1,\"bpm\":70}",
+          "key": "heart_rate"
+        },
+        {
+          "time": 1765300480,
+          "value": "{\"time\":1765300480,\"bpm\":null}",
+          "key": "heart_rate"
+        },
+        {
+          "time": 1765300540,
+          "value": "[1,2,3]"
+        }
+      ],
+      "timeZone": "Asia/Taipei",
+      "expected": [
+        {
+          "timestamp": 1765300000,
+          "bpm": 25,
+          "source": "heart_rate"
+        },
+        {
+          "timestamp": 1765300060,
+          "bpm": 240,
+          "source": "heart_rate"
+        }
+      ]
+    },
+    {
+      "fn": "parseHeartRateSamples",
+      "name": "timezone_normalization",
+      "entries": [
+        {
+          "time": 1765300000,
+          "value": "{\"time\":1765300000,\"bpm\":70}",
+          "key": "heart_rate",
+          "zoneOffset": 28800
+        },
+        {
+          "time": 1765300060,
+          "value": "{\"time\":1765300060,\"bpm\":72}",
+          "key": "heart_rate",
+          "zoneOffset": -28800
+        },
+        {
+          "time": 1765300120,
+          "value": "{\"time\":1765300120,\"bpm\":74,\"timezone\":36}",
+          "key": "heart_rate"
+        },
+        {
+          "time": 1765300180,
+          "value": "{\"time\":1765300180,\"bpm\":76,\"tz\":-32}",
+          "key": "heart_rate"
+        },
+        {
+          "time": 1765300240,
+          "value": "{\"time\":1765300240,\"bpm\":78,\"zone_offset\":19800}",
+          "key": "heart_rate"
+        },
+        {
+          "time": 1765300300,
+          "value": "{\"time\":1765300300,\"bpm\":80}",
+          "key": "heart_rate",
+          "zoneOffset": 0
+        },
+        {
+          "time": 1765300360,
+          "value": "{\"time\":1765300360,\"bpm\":82,\"timezone\":0,\"zone_offset\":28800}",
+          "key": "heart_rate",
+          "zoneOffset": 0
+        },
+        {
+          "time": 1765300420,
+          "value": "{\"time\":1765300420,\"bpm\":84,\"zone_offset\":450}",
+          "key": "heart_rate"
+        }
+      ],
+      "timeZone": "Asia/Taipei",
+      "expected": [
+        {
+          "timestamp": 1765300000,
+          "bpm": 70,
+          "source": "heart_rate",
+          "tzOffsetMin": 480
+        },
+        {
+          "timestamp": 1765300060,
+          "bpm": 72,
+          "source": "heart_rate",
+          "tzOffsetMin": -480
+        },
+        {
+          "timestamp": 1765300120,
+          "bpm": 74,
+          "source": "heart_rate",
+          "tzOffsetMin": 540
+        },
+        {
+          "timestamp": 1765300180,
+          "bpm": 76,
+          "source": "heart_rate",
+          "tzOffsetMin": -480
+        },
+        {
+          "timestamp": 1765300240,
+          "bpm": 78,
+          "source": "heart_rate",
+          "tzOffsetMin": 330
+        },
+        {
+          "timestamp": 1765300300,
+          "bpm": 80,
+          "source": "heart_rate",
+          "tzOffsetMin": 0
+        },
+        {
+          "timestamp": 1765300360,
+          "bpm": 82,
+          "source": "heart_rate",
+          "tzOffsetMin": 480
+        },
+        {
+          "timestamp": 1765300420,
+          "bpm": 84,
+          "source": "heart_rate"
+        }
+      ]
+    },
+    {
+      "fn": "parseHeartRateSamples",
+      "name": "sorted_output",
+      "entries": [
+        {
+          "time": 1765300600,
+          "value": "{\"time\":1765300600,\"bpm\":90}",
+          "key": "heart_rate"
+        },
+        {
+          "time": 1765300000,
+          "value": "{\"time\":1765300000,\"bpm\":60}",
+          "key": "heart_rate"
+        },
+        {
+          "time": 1765300300,
+          "value": "{\"time\":1765300300,\"bpm\":75}",
+          "key": "heart_rate"
+        }
+      ],
+      "timeZone": "Asia/Taipei",
+      "expected": [
+        {
+          "timestamp": 1765300000,
+          "bpm": 60,
+          "source": "heart_rate"
+        },
+        {
+          "timestamp": 1765300300,
+          "bpm": 75,
+          "source": "heart_rate"
+        },
+        {
+          "timestamp": 1765300600,
+          "bpm": 90,
+          "source": "heart_rate"
+        }
+      ]
+    },
+    {
+      "fn": "parseHeartRateSamples",
+      "name": "empty",
+      "entries": [],
+      "timeZone": "Asia/Taipei",
+      "expected": []
+    },
+    {
+      "fn": "parseRestingHeartRateSamples",
+      "name": "normal_date_time_and_time",
+      "entries": [
+        {
+          "time": 1765300000,
+          "value": "{\"date_time\":1765300000,\"bpm\":52}",
+          "key": "resting_heart_rate",
+          "sid": "miwear.watch.q66gln"
+        },
+        {
+          "time": 1765386400,
+          "value": "{\"time\":1765386400,\"hr\":54.5}",
+          "key": "resting_latest"
+        }
+      ],
+      "timeZone": "Asia/Taipei",
+      "expected": [
+        {
+          "timestamp": 1765300000,
+          "date": "2025-12-10",
+          "bpm": 52
+        },
+        {
+          "timestamp": 1765386400,
+          "date": "2025-12-11",
+          "bpm": 55
+        }
+      ]
+    },
+    {
+      "fn": "parseRestingHeartRateSamples",
+      "name": "wearable_preferred_over_phone",
+      "entries": [
+        {
+          "time": 1765300000,
+          "value": "{\"time\":1765300000,\"bpm\":58}",
+          "key": "resting_heart_rate",
+          "sid": "mihlth.xiaomi.fitness.phone"
+        },
+        {
+          "time": 1765300300,
+          "value": "{\"time\":1765300300,\"bpm\":55}",
+          "key": "resting_heart_rate",
+          "sid": "miwear.watch.q66gln"
+        },
+        {
+          "time": 1765300600,
+          "value": "{\"time\":1765300600,\"bpm\":57}",
+          "key": "resting_heart_rate",
+          "sid": "xiaomiwear_app"
+        },
+        {
+          "time": 1765300900,
+          "value": "{\"time\":1765300900,\"bpm\":56}",
+          "key": "resting_heart_rate",
+          "sid": "miwear.watch.q66gln"
+        }
+      ],
+      "timeZone": "Asia/Taipei",
+      "expected": [
+        {
+          "timestamp": 1765300900,
+          "date": "2025-12-10",
+          "bpm": 56
+        }
+      ]
+    },
+    {
+      "fn": "parseRestingHeartRateSamples",
+      "name": "ranges_and_malformed",
+      "entries": [
+        {
+          "time": 1765300000,
+          "value": "{\"time\":1765300000,\"bpm\":30}",
+          "key": "resting_heart_rate"
+        },
+        {
+          "time": 1765386400,
+          "value": "{\"time\":1765386400,\"bpm\":130}",
+          "key": "resting_heart_rate"
+        },
+        {
+          "time": 1765472800,
+          "value": "{\"time\":1765472800,\"bpm\":29}",
+          "key": "resting_heart_rate"
+        },
+        {
+          "time": 1765559200,
+          "value": "{\"time\":1765559200,\"bpm\":131}",
+          "key": "resting_heart_rate"
+        },
+        {
+          "time": 1765645600,
+          "value": "{\"time\":1765645600}",
+          "key": "resting_heart_rate"
+        },
+        {
+          "time": 0,
+          "value": "{\"bpm\":55}",
+          "key": "resting_heart_rate"
+        },
+        {
+          "time": 1765732000,
+          "value": "not-json"
+        }
+      ],
+      "timeZone": "Asia/Taipei",
+      "expected": [
+        {
+          "timestamp": 1765300000,
+          "date": "2025-12-10",
+          "bpm": 30
+        },
+        {
+          "timestamp": 1765386400,
+          "date": "2025-12-11",
+          "bpm": 130
+        }
+      ]
+    },
+    {
+      "fn": "parseRestingHeartRateSamples",
+      "name": "timezone_local_date",
+      "entries": [
+        {
+          "time": 1796794200,
+          "value": "{\"bpm\":53,\"time\":1796794200}",
+          "key": "resting_heart_rate",
+          "zoneOffset": -28800
+        },
+        {
+          "time": 1796794200,
+          "value": "{\"bpm\":60,\"time\":1796794200,\"timezone\":32}",
+          "key": "resting_heart_rate"
+        }
+      ],
+      "timeZone": "Asia/Taipei",
+      "expected": [
+        {
+          "timestamp": 1796794200,
+          "date": "2026-12-08",
+          "bpm": 53,
+          "tzOffsetMin": -480
+        },
+        {
+          "timestamp": 1796794200,
+          "date": "2026-12-09",
+          "bpm": 60,
+          "tzOffsetMin": 480
+        }
+      ]
+    },
+    {
+      "fn": "parseRestingHeartRateSamples",
+      "name": "null_timezone_fallback",
+      "entries": [
+        {
+          "time": 1765300000,
+          "value": "{\"time\":1765300000,\"bpm\":51}",
+          "key": "resting_heart_rate"
+        }
+      ],
+      "timeZone": null,
+      "expected": [
+        {
+          "timestamp": 1765300000,
+          "date": "2025-12-10",
+          "bpm": 51
+        }
+      ]
+    },
+    {
+      "fn": "parseRestingHeartRateSamples",
+      "name": "empty",
+      "entries": [],
+      "timeZone": "Asia/Taipei",
+      "expected": []
+    },
+    {
+      "fn": "parseSleepSessions",
+      "name": "full_miband11_payload",
+      "entries": [
+        {
+          "time": 1765236600,
+          "value": "{\"bedtime\":1765209600,\"wake_up_time\":1765236600,\"bed_timestamp\":1765209000,\"out_bed_timestamp\":1765236900,\"duration\":417,\"sleep_duration\":480,\"sleep_efficiency\":98,\"sleep_deep_duration\":82,\"sleep_light_duration\":220,\"sleep_rem_duration\":115,\"sleep_awake_duration\":0,\"avg_hr\":58,\"avg_hrv\":36,\"min_hrv\":42,\"max_hrv\":95,\"hrv_analysis_timestamp\":1765236600,\"avg_breath_rate\":14.36,\"breath_quality\":88,\"timezone\":32,\"zone_offset\":28800,\"items\":[{\"start_time\":1765209600,\"end_time\":1765213200,\"state\":2},{\"start_time\":1765213260,\"end_time\":1765216800,\"state\":3},{\"start_time\":1765216800,\"end_time\":1765220400,\"state\":4},{\"start_time\":1765220400,\"end_time\":1765220420,\"state\":5},{\"start_time\":1765220420,\"end_time\":1765224000,\"state\":2}]}",
+          "key": "sleep",
+          "sid": "miwear.watch.q66gln"
+        }
+      ],
+      "timeZone": "Asia/Taipei",
+      "expected": [
+        {
+          "startTime": 1765209600,
+          "endTime": 1765236600,
+          "inBedStart": 1765209000,
+          "inBedEnd": 1765236900,
+          "inBedStartTs": 1765209000,
+          "inBedEndTs": 1765236900,
+          "durationMin": 417,
+          "deepMin": 82,
+          "lightMin": 220,
+          "remMin": 115,
+          "awakeMin": 0,
+          "efficiency": 98,
+          "stages": [
+            {
+              "startTime": 1765209600,
+              "endTime": 1765213200,
+              "stage": 2
+            },
+            {
+              "startTime": 1765213200,
+              "endTime": 1765213260,
+              "stage": 5
+            },
+            {
+              "startTime": 1765213260,
+              "endTime": 1765216800,
+              "stage": 3
+            },
+            {
+              "startTime": 1765216800,
+              "endTime": 1765220400,
+              "stage": 4
+            },
+            {
+              "startTime": 1765220400,
+              "endTime": 1765220420,
+              "stage": 5
+            },
+            {
+              "startTime": 1765220420,
+              "endTime": 1765224000,
+              "stage": 2
+            }
+          ],
+          "avgHrvMs": 36,
+          "minHrvMs": 42,
+          "maxHrvMs": 95,
+          "hrvAnalysisTimeSec": 1765236600,
+          "avgHr": 58,
+          "breathRate": 14.4,
+          "breathQuality": 88,
+          "tzIn15Min": 32,
+          "tzOffsetMin": 480
+        }
+      ]
+    },
+    {
+      "fn": "parseSleepSessions",
+      "name": "missing_fields_derived",
+      "entries": [
+        {
+          "time": 1765209600,
+          "value": "{\"bedtime\":1765209600,\"wake_up_time\":1765234800,\"duration\":400,\"items\":[{\"start_time\":1765209600,\"end_time\":1765215000,\"stage\":3},{\"start_time\":1765215000,\"end_time\":1765228800,\"stage\":2},{\"start_time\":1765228800,\"end_time\":1765234800,\"stage\":4}]}",
+          "key": "watch_night_sleep",
+          "sid": "miwear.watch.q66gln"
+        }
+      ],
+      "timeZone": "Asia/Taipei",
+      "expected": [
+        {
+          "startTime": 1765209600,
+          "endTime": 1765234800,
+          "inBedStart": 1765209600,
+          "inBedEnd": 1765234800,
+          "inBedStartTs": null,
+          "inBedEndTs": null,
+          "durationMin": 400,
+          "deepMin": 90,
+          "lightMin": 230,
+          "remMin": 100,
+          "awakeMin": 0,
+          "efficiency": 95,
+          "stages": [
+            {
+              "startTime": 1765209600,
+              "endTime": 1765215000,
+              "stage": 3
+            },
+            {
+              "startTime": 1765215000,
+              "endTime": 1765228800,
+              "stage": 2
+            },
+            {
+              "startTime": 1765228800,
+              "endTime": 1765234800,
+              "stage": 4
+            }
+          ],
+          "avgHrvMs": null,
+          "minHrvMs": null,
+          "maxHrvMs": null,
+          "hrvAnalysisTimeSec": null,
+          "avgHr": null,
+          "breathRate": null,
+          "breathQuality": null,
+          "tzIn15Min": null
+        }
+      ]
+    },
+    {
+      "fn": "parseSleepSessions",
+      "name": "sentinels_invalid_and_fallbacks",
+      "entries": [
+        {
+          "time": 1765209600,
+          "value": "{\"bedtime\":1765209600,\"wake_up_time\":1765233600,\"duration\":0,\"sleep_deep_duration\":-1,\"sleep_light_duration\":-1,\"sleep_rem_duration\":-1,\"sleep_awake_duration\":-1,\"sleep_efficiency\":150,\"avg_hrv\":400,\"min_hrv\":4,\"max_hrv\":300,\"avg_hr\":221,\"avg_breath_rate\":5.9,\"breath_quality\":0,\"items\":[{\"start_time\":1765209600,\"end_time\":1765213200,\"state\":3},{\"start_time\":1765213200,\"end_time\":1765221600,\"state\":2},null,\"oops\",{\"start_time\":1765209600,\"end_time\":1765209600,\"state\":3},{\"start_time\":-10,\"end_time\":1765209600,\"state\":3}]}",
+          "key": "watch_daytime_sleep",
+          "sid": "miwear.watch.q66gln"
+        },
+        {
+          "time": 1765209600,
+          "value": "{\"bedtime\":1765209600,\"wake_up_time\":1765213200,\"duration\":60}",
+          "key": "heart_rate"
+        },
+        {
+          "time": 1765209600,
+          "value": "{not json",
+          "key": "sleep"
+        },
+        {
+          "time": 1765209600,
+          "value": "{\"bedtime\":0,\"wake_up_time\":1765213200,\"duration\":60}",
+          "key": "sleep"
+        },
+        {
+          "time": 1765209600,
+          "value": "{\"bedtime\":1765210200,\"wake_up_time\":1765210200,\"duration\":60}",
+          "key": "sleep"
+        },
+        {
+          "time": 1765209600,
+          "value": "{\"bedtime\":1765209600,\"wake_up_time\":1765234800,\"duration\":400,\"bed_timestamp\":0,\"out_bed_timestamp\":1765281600,\"sleep_deep_duration\":0,\"sleep_light_duration\":0,\"sleep_rem_duration\":0,\"sleep_awake_duration\":0,\"sleep_efficiency\":0}",
+          "key": "sleep",
+          "sid": "miwear.watch.q66gln"
+        }
+      ],
+      "timeZone": "Asia/Taipei",
+      "expected": [
+        {
+          "startTime": 1765209600,
+          "endTime": 1765233600,
+          "inBedStart": 1765209600,
+          "inBedEnd": 1765233600,
+          "inBedStartTs": null,
+          "inBedEndTs": null,
+          "durationMin": 200,
+          "deepMin": 60,
+          "lightMin": 140,
+          "remMin": 0,
+          "awakeMin": 0,
+          "efficiency": 50,
+          "stages": [
+            {
+              "startTime": 1765209600,
+              "endTime": 1765213200,
+              "stage": 3
+            },
+            {
+              "startTime": 1765213200,
+              "endTime": 1765221600,
+              "stage": 2
+            }
+          ],
+          "avgHrvMs": null,
+          "minHrvMs": null,
+          "maxHrvMs": 300,
+          "hrvAnalysisTimeSec": null,
+          "avgHr": null,
+          "breathRate": null,
+          "breathQuality": null,
+          "tzIn15Min": null
+        }
+      ]
+    },
+    {
+      "fn": "parseSleepSessions",
+      "name": "phone_mirror_donates_stages",
+      "entries": [
+        {
+          "time": 1765100000,
+          "value": "{\"bedtime\":1765100000,\"wake_up_time\":1765124000,\"duration\":400}",
+          "key": "sleep",
+          "sid": "mihlth.xiaomi.fitness.phone"
+        },
+        {
+          "time": 1765186400,
+          "value": "{\"bedtime\":1765186400,\"wake_up_time\":1765211600,\"duration\":420,\"avg_hrv\":64}",
+          "key": "watch_night_sleep",
+          "sid": "miwear.watch.q66gln"
+        },
+        {
+          "time": 1765186400,
+          "value": "{\"bedtime\":1765186400,\"wake_up_time\":1765211600,\"duration\":420,\"sleep_deep_duration\":90,\"sleep_light_duration\":230,\"sleep_rem_duration\":100,\"sleep_awake_duration\":15}",
+          "key": "sleep",
+          "sid": "mihlth.xiaomi.fitness.phone"
+        }
+      ],
+      "timeZone": "Asia/Taipei",
+      "expected": [
+        {
+          "startTime": 1765100000,
+          "endTime": 1765124000,
+          "inBedStart": 1765100000,
+          "inBedEnd": 1765124000,
+          "inBedStartTs": null,
+          "inBedEndTs": null,
+          "durationMin": 400,
+          "deepMin": 0,
+          "lightMin": 0,
+          "remMin": 0,
+          "awakeMin": 0,
+          "efficiency": 100,
+          "stages": [],
+          "avgHrvMs": null,
+          "minHrvMs": null,
+          "maxHrvMs": null,
+          "hrvAnalysisTimeSec": null,
+          "avgHr": null,
+          "breathRate": null,
+          "breathQuality": null,
+          "tzIn15Min": null
+        },
+        {
+          "startTime": 1765186400,
+          "endTime": 1765211600,
+          "inBedStart": 1765186400,
+          "inBedEnd": 1765211600,
+          "inBedStartTs": null,
+          "inBedEndTs": null,
+          "durationMin": 420,
+          "deepMin": 90,
+          "lightMin": 230,
+          "remMin": 100,
+          "awakeMin": 15,
+          "efficiency": 100,
+          "stages": [],
+          "avgHrvMs": 64,
+          "minHrvMs": null,
+          "maxHrvMs": null,
+          "hrvAnalysisTimeSec": null,
+          "avgHr": null,
+          "breathRate": null,
+          "breathQuality": null,
+          "tzIn15Min": null
+        }
+      ]
+    },
+    {
+      "fn": "parseSleepSessions",
+      "name": "split_night_spanning_phone_summary",
+      "entries": [
+        {
+          "time": 1765300000,
+          "value": "{\"bedtime\":1765300000,\"wake_up_time\":1765307200,\"duration\":120,\"sleep_deep_duration\":30,\"sleep_light_duration\":70,\"sleep_rem_duration\":20}",
+          "key": "watch_night_sleep",
+          "sid": "miwear.band.10"
+        },
+        {
+          "time": 1765309000,
+          "value": "{\"bedtime\":1765309000,\"wake_up_time\":1765325200,\"duration\":270,\"sleep_deep_duration\":60,\"sleep_light_duration\":150,\"sleep_rem_duration\":60}",
+          "key": "watch_night_sleep",
+          "sid": "miwear.band.10"
+        },
+        {
+          "time": 1765300000,
+          "value": "{\"bedtime\":1765300000,\"wake_up_time\":1765325200,\"duration\":420,\"avg_hrv\":62}",
+          "key": "sleep",
+          "sid": "mihlth.xiaomi.fitness.phone"
+        }
+      ],
+      "timeZone": "Asia/Taipei",
+      "expected": [
+        {
+          "startTime": 1765300000,
+          "endTime": 1765307200,
+          "inBedStart": 1765300000,
+          "inBedEnd": 1765307200,
+          "inBedStartTs": null,
+          "inBedEndTs": null,
+          "durationMin": 120,
+          "deepMin": 30,
+          "lightMin": 70,
+          "remMin": 20,
+          "awakeMin": 0,
+          "efficiency": 100,
+          "stages": [],
+          "avgHrvMs": 62,
+          "minHrvMs": null,
+          "maxHrvMs": null,
+          "hrvAnalysisTimeSec": null,
+          "avgHr": null,
+          "breathRate": null,
+          "breathQuality": null,
+          "tzIn15Min": null
+        },
+        {
+          "startTime": 1765309000,
+          "endTime": 1765325200,
+          "inBedStart": 1765309000,
+          "inBedEnd": 1765325200,
+          "inBedStartTs": null,
+          "inBedEndTs": null,
+          "durationMin": 270,
+          "deepMin": 60,
+          "lightMin": 150,
+          "remMin": 60,
+          "awakeMin": 0,
+          "efficiency": 100,
+          "stages": [],
+          "avgHrvMs": 62,
+          "minHrvMs": null,
+          "maxHrvMs": null,
+          "hrvAnalysisTimeSec": null,
+          "avgHr": null,
+          "breathRate": null,
+          "breathQuality": null,
+          "tzIn15Min": null
+        }
+      ]
+    },
+    {
+      "fn": "parseSleepSessions",
+      "name": "overlapping_wearable_streams_merge",
+      "entries": [
+        {
+          "time": 1765236600,
+          "value": "{\"bedtime\":1765209600,\"wake_up_time\":1765236600,\"bed_timestamp\":0,\"out_bed_timestamp\":1765236600,\"duration\":417,\"sleep_deep_duration\":80,\"sleep_light_duration\":230,\"sleep_rem_duration\":107,\"avg_hr\":0,\"avg_hrv\":55,\"min_hrv\":0,\"max_hrv\":0}",
+          "key": "sleep",
+          "sid": "xiaomi.watch.miband11"
+        },
+        {
+          "time": 1765236630,
+          "value": "{\"bedtime\":1765209620,\"wake_up_time\":1765236630,\"duration\":422,\"sleep_deep_duration\":82,\"sleep_light_duration\":233,\"sleep_rem_duration\":107,\"avg_hr\":54}",
+          "key": "watch_night_sleep",
+          "sid": "xiaomi.watch.miband11"
+        }
+      ],
+      "timeZone": "Asia/Taipei",
+      "expected": [
+        {
+          "startTime": 1765209600,
+          "endTime": 1765236600,
+          "inBedStart": 1765209600,
+          "inBedEnd": 1765236600,
+          "inBedStartTs": null,
+          "inBedEndTs": 1765236600,
+          "durationMin": 417,
+          "deepMin": 80,
+          "lightMin": 230,
+          "remMin": 107,
+          "awakeMin": 0,
+          "efficiency": 93,
+          "stages": [],
+          "avgHrvMs": 55,
+          "minHrvMs": null,
+          "maxHrvMs": null,
+          "hrvAnalysisTimeSec": null,
+          "avgHr": 54,
+          "breathRate": null,
+          "breathQuality": null,
+          "tzIn15Min": null
+        }
+      ]
+    },
+    {
+      "fn": "parseSleepSessions",
+      "name": "timezone_fields",
+      "entries": [
+        {
+          "time": 1796794200,
+          "value": "{\"bedtime\":1796765400,\"wake_up_time\":1796794200,\"duration\":460,\"sleep_deep_duration\":100,\"sleep_light_duration\":260,\"sleep_rem_duration\":100,\"sleep_awake_duration\":20,\"timezone\":-32}",
+          "key": "sleep",
+          "zoneOffset": -28800
+        },
+        {
+          "time": 1796880600,
+          "value": "{\"bedtime\":1796855400,\"wake_up_time\":1796880600,\"duration\":410,\"timezone\":32.5}",
+          "key": "sleep"
+        }
+      ],
+      "timeZone": "Asia/Taipei",
+      "expected": [
+        {
+          "startTime": 1796765400,
+          "endTime": 1796794200,
+          "inBedStart": 1796765400,
+          "inBedEnd": 1796794200,
+          "inBedStartTs": null,
+          "inBedEndTs": null,
+          "durationMin": 460,
+          "deepMin": 100,
+          "lightMin": 260,
+          "remMin": 100,
+          "awakeMin": 20,
+          "efficiency": 96,
+          "stages": [],
+          "avgHrvMs": null,
+          "minHrvMs": null,
+          "maxHrvMs": null,
+          "hrvAnalysisTimeSec": null,
+          "avgHr": null,
+          "breathRate": null,
+          "breathQuality": null,
+          "tzIn15Min": -32,
+          "tzOffsetMin": -480
+        },
+        {
+          "startTime": 1796855400,
+          "endTime": 1796880600,
+          "inBedStart": 1796855400,
+          "inBedEnd": 1796880600,
+          "inBedStartTs": null,
+          "inBedEndTs": null,
+          "durationMin": 410,
+          "deepMin": 0,
+          "lightMin": 0,
+          "remMin": 0,
+          "awakeMin": 0,
+          "efficiency": 98,
+          "stages": [],
+          "avgHrvMs": null,
+          "minHrvMs": null,
+          "maxHrvMs": null,
+          "hrvAnalysisTimeSec": null,
+          "avgHr": null,
+          "breathRate": null,
+          "breathQuality": null,
+          "tzIn15Min": 32.5
+        }
+      ]
+    },
+    {
+      "fn": "parseSleepSessions",
+      "name": "empty",
+      "entries": [],
+      "timeZone": "Asia/Taipei",
+      "expected": []
+    },
+    {
+      "fn": "parseSpO2Samples",
+      "name": "normal_and_dedupe_ts",
+      "entries": [
+        {
+          "time": 1765300000,
+          "value": "{\"time\":1765300000,\"spo2\":98}",
+          "key": "spo2"
+        },
+        {
+          "time": 1765300060,
+          "value": "{\"time\":1765300060,\"value\":\"97.6\"}",
+          "key": "spo2"
+        },
+        {
+          "time": 1765300120,
+          "value": "{\"spo2\":95}",
+          "key": "spo2"
+        },
+        {
+          "time": 1765300000,
+          "value": "{\"time\":1765300000,\"spo2\":96}",
+          "key": "spo2"
+        }
+      ],
+      "timeZone": "Asia/Taipei",
+      "expected": [
+        {
+          "timestamp": 1765300000,
+          "value": 96
+        },
+        {
+          "timestamp": 1765300060,
+          "value": 98
+        },
+        {
+          "timestamp": 1765300120,
+          "value": 95
+        }
+      ]
+    },
+    {
+      "fn": "parseSpO2Samples",
+      "name": "ranges_and_malformed",
+      "entries": [
+        {
+          "time": 1765300000,
+          "value": "{\"time\":1765300000,\"spo2\":70}",
+          "key": "spo2"
+        },
+        {
+          "time": 1765300060,
+          "value": "{\"time\":1765300060,\"spo2\":100}",
+          "key": "spo2"
+        },
+        {
+          "time": 1765300120,
+          "value": "{\"time\":1765300120,\"spo2\":69}",
+          "key": "spo2"
+        },
+        {
+          "time": 1765300180,
+          "value": "{\"time\":1765300180,\"spo2\":101}",
+          "key": "spo2"
+        },
+        {
+          "time": 1765300240,
+          "value": "{\"time\":1765300240,\"spo2\":0}",
+          "key": "spo2"
+        },
+        {
+          "time": 1765300300,
+          "value": "{\"time\":1765300300}",
+          "key": "spo2"
+        },
+        {
+          "time": 1765300360,
+          "value": "{bad",
+          "key": "spo2"
+        },
+        {
+          "time": 0,
+          "value": "{\"spo2\":97}",
+          "key": "spo2"
+        }
+      ],
+      "timeZone": "Asia/Taipei",
+      "expected": [
+        {
+          "timestamp": 1765300000,
+          "value": 70
+        },
+        {
+          "timestamp": 1765300060,
+          "value": 100
+        }
+      ]
+    },
+    {
+      "fn": "parseSpO2Samples",
+      "name": "timezone",
+      "entries": [
+        {
+          "time": 1765300000,
+          "value": "{\"time\":1765300000,\"spo2\":97,\"timezone\":36}",
+          "key": "spo2"
+        },
+        {
+          "time": 1765300060,
+          "value": "{\"time\":1765300060,\"spo2\":96}",
+          "key": "spo2",
+          "zoneOffset": 28800
+        },
+        {
+          "time": 1765300120,
+          "value": "{\"time\":1765300120,\"spo2\":95,\"zone_offset\":19800}",
+          "key": "spo2"
+        }
+      ],
+      "timeZone": "Asia/Taipei",
+      "expected": [
+        {
+          "timestamp": 1765300000,
+          "value": 97,
+          "tzOffsetMin": 540
+        },
+        {
+          "timestamp": 1765300060,
+          "value": 96,
+          "tzOffsetMin": 480
+        },
+        {
+          "timestamp": 1765300120,
+          "value": 95,
+          "tzOffsetMin": 330
+        }
+      ]
+    },
+    {
+      "fn": "parseSpO2Samples",
+      "name": "empty",
+      "entries": [],
+      "timeZone": "Asia/Taipei",
+      "expected": []
+    },
+    {
+      "fn": "parseStressSamples",
+      "name": "normal_aliases",
+      "entries": [
+        {
+          "time": 1765300000,
+          "value": "{\"time\":1765300000,\"stress\":35}",
+          "key": "stress"
+        },
+        {
+          "time": 1765300060,
+          "value": "{\"time\":1765300060,\"value\":\"42.4\"}",
+          "key": "single_stress"
+        },
+        {
+          "time": 1765300120,
+          "value": "{\"time\":1765300120,\"score\":80}",
+          "key": "stress"
+        },
+        {
+          "time": 1765300180,
+          "value": "{\"stress\":50}",
+          "sid": "miwear.watch.q66gln"
+        }
+      ],
+      "timeZone": "Asia/Taipei",
+      "expected": [
+        {
+          "timestamp": 1765300000,
+          "value": 35,
+          "source": "stress"
+        },
+        {
+          "timestamp": 1765300060,
+          "value": 42,
+          "source": "single_stress"
+        },
+        {
+          "timestamp": 1765300120,
+          "value": 80,
+          "source": "stress"
+        },
+        {
+          "timestamp": 1765300180,
+          "value": 50,
+          "source": "stress"
+        }
+      ]
+    },
+    {
+      "fn": "parseStressSamples",
+      "name": "wearable_preferred_and_same_stream_override",
+      "entries": [
+        {
+          "time": 1765300000,
+          "value": "{\"time\":1765300000,\"stress\":60}",
+          "key": "stress",
+          "sid": "mihlth.xiaomi.fitness.phone"
+        },
+        {
+          "time": 1765300000,
+          "value": "{\"time\":1765300000,\"stress\":55}",
+          "key": "stress",
+          "sid": "miwear.watch.q66gln"
+        },
+        {
+          "time": 1765300060,
+          "value": "{\"time\":1765300060,\"stress\":70}",
+          "key": "stress",
+          "sid": "miwear.watch.q66gln"
+        },
+        {
+          "time": 1765300060,
+          "value": "{\"time\":1765300060,\"stress\":75}",
+          "key": "stress",
+          "sid": "hlth.gen_phone"
+        },
+        {
+          "time": 1765300120,
+          "value": "{\"time\":1765300120,\"stress\":20}",
+          "key": "stress",
+          "sid": "xiaomiwear_app"
+        },
+        {
+          "time": 1765300120,
+          "value": "{\"time\":1765300120,\"stress\":30}",
+          "key": "stress",
+          "sid": "xiaomiwear_app_manually"
+        }
+      ],
+      "timeZone": "Asia/Taipei",
+      "expected": [
+        {
+          "timestamp": 1765300000,
+          "value": 55,
+          "source": "stress"
+        },
+        {
+          "timestamp": 1765300060,
+          "value": 70,
+          "source": "stress"
+        },
+        {
+          "timestamp": 1765300120,
+          "value": 30,
+          "source": "stress"
+        }
+      ]
+    },
+    {
+      "fn": "parseStressSamples",
+      "name": "ranges_and_malformed",
+      "entries": [
+        {
+          "time": 1765300000,
+          "value": "{\"time\":1765300000,\"stress\":1}",
+          "key": "stress"
+        },
+        {
+          "time": 1765300060,
+          "value": "{\"time\":1765300060,\"stress\":100}",
+          "key": "stress"
+        },
+        {
+          "time": 1765300120,
+          "value": "{\"time\":1765300120,\"stress\":0}",
+          "key": "stress"
+        },
+        {
+          "time": 1765300180,
+          "value": "{\"time\":1765300180,\"stress\":255}",
+          "key": "stress"
+        },
+        {
+          "time": 1765300240,
+          "value": "{\"time\":1765300240,\"stress\":101}",
+          "key": "stress"
+        },
+        {
+          "time": 1765300300,
+          "value": "{\"time\":1765300300}",
+          "key": "stress"
+        },
+        {
+          "time": 1765300360,
+          "value": "oops",
+          "key": "stress"
+        },
+        {
+          "time": -1,
+          "value": "{\"stress\":40}",
+          "key": "stress"
+        }
+      ],
+      "timeZone": "Asia/Taipei",
+      "expected": [
+        {
+          "timestamp": 1765300000,
+          "value": 1,
+          "source": "stress"
+        },
+        {
+          "timestamp": 1765300060,
+          "value": 100,
+          "source": "stress"
+        }
+      ]
+    },
+    {
+      "fn": "parseStressSamples",
+      "name": "empty",
+      "entries": [],
+      "timeZone": "Asia/Taipei",
+      "expected": []
+    },
+    {
+      "fn": "parseStepsRecords",
+      "name": "hourly_aggregation",
+      "entries": [
+        {
+          "time": 3660,
+          "value": "{\"time\":3660,\"steps\":100}",
+          "key": "steps",
+          "sid": "900123456"
+        },
+        {
+          "time": 3660,
+          "value": "{\"time\":3660,\"steps\":120}",
+          "key": "steps",
+          "sid": "900123456"
+        },
+        {
+          "time": 5400,
+          "value": "{\"time\":5400,\"step\":\"200\"}",
+          "key": "steps",
+          "sid": "900123456"
+        },
+        {
+          "time": 7200,
+          "value": "{\"time\":7200,\"steps\":300}",
+          "key": "steps",
+          "sid": "900123456"
+        },
+        {
+          "time": 3660,
+          "value": "{\"steps\":50}",
+          "key": "steps",
+          "sid": "900123456"
+        }
+      ],
+      "timeZone": "Asia/Taipei",
+      "expected": [
+        {
+          "timestamp": 3600,
+          "steps": 320
+        },
+        {
+          "timestamp": 7200,
+          "steps": 300
+        }
+      ]
+    },
+    {
+      "fn": "parseStepsRecords",
+      "name": "stream_priority_by_sid",
+      "entries": [
+        {
+          "time": 3660,
+          "value": "{\"steps\":0,\"time\":3660}",
+          "sid": "miwear.band.10"
+        },
+        {
+          "time": 3720,
+          "value": "{\"steps\":1200,\"time\":3720}",
+          "sid": "mihlth.xiaomi.fitness.phone"
+        },
+        {
+          "time": 7300,
+          "value": "{\"steps\":800,\"time\":7300}",
+          "sid": "miwear.band.a"
+        },
+        {
+          "time": 7360,
+          "value": "{\"steps\":500,\"time\":7360}",
+          "sid": "miwear.band.b"
+        },
+        {
+          "time": 10800,
+          "value": "{\"steps\":400,\"time\":10800}",
+          "sid": "xiaomiwear_app"
+        },
+        {
+          "time": 10800,
+          "value": "{\"steps\":450,\"time\":10800}",
+          "sid": "hlth.gen_phone"
+        },
+        {
+          "time": 10800,
+          "value": "{\"steps\":350,\"time\":10800}",
+          "sid": "900123456"
+        }
+      ],
+      "timeZone": "Asia/Taipei",
+      "expected": [
+        {
+          "timestamp": 3600,
+          "steps": 1200
+        },
+        {
+          "timestamp": 7200,
+          "steps": 800
+        },
+        {
+          "timestamp": 10800,
+          "steps": 350
+        }
+      ]
+    },
+    {
+      "fn": "parseStepsRecords",
+      "name": "timezone_half_hour_phone_alignment",
+      "entries": [
+        {
+          "time": 1775816100,
+          "value": "{\"steps\":300,\"time\":1775816100,\"timezone\":0}",
+          "sid": "hlth.phone.1"
+        },
+        {
+          "time": 1775816100,
+          "value": "{\"steps\":350,\"time\":1775816100,\"timezone\":22}",
+          "sid": "miwear.watch.q66gln"
+        }
+      ],
+      "timeZone": "Asia/Kolkata",
+      "expected": [
+        {
+          "timestamp": 1775813400,
+          "steps": 350,
+          "tzOffsetMin": 330
+        }
+      ]
+    },
+    {
+      "fn": "parseStepsRecords",
+      "name": "timezone_genuine_utc0_preserved",
+      "entries": [
+        {
+          "time": 1775808900,
+          "value": "{\"steps\":400,\"time\":1775808900,\"timezone\":0}",
+          "sid": "miwear.watch.q66gln"
+        },
+        {
+          "time": 1775808900,
+          "value": "{\"steps\":380,\"time\":1775808900,\"timezone\":0}",
+          "sid": "hlth.phone.1"
+        },
+        {
+          "time": 1775844900,
+          "value": "{\"steps\":500,\"time\":1775844900,\"timezone\":36}",
+          "sid": "miwear.watch.q66gln"
+        }
+      ],
+      "timeZone": "Europe/London",
+      "expected": [
+        {
+          "timestamp": 1775808000,
+          "steps": 400,
+          "tzOffsetMin": 0
+        },
+        {
+          "timestamp": 1775844000,
+          "steps": 500,
+          "tzOffsetMin": 540
+        }
+      ]
+    },
+    {
+      "fn": "parseStepsRecords",
+      "name": "timezone_envelope_offset",
+      "entries": [
+        {
+          "time": 1796794200,
+          "value": "{\"steps\":500,\"time\":1796794200}",
+          "key": "steps",
+          "zoneOffset": -28800
+        }
+      ],
+      "timeZone": "Asia/Taipei",
+      "expected": [
+        {
+          "timestamp": 1796792400,
+          "steps": 500,
+          "tzOffsetMin": -480
+        }
+      ]
+    },
+    {
+      "fn": "parseStepsRecords",
+      "name": "invalid_rows",
+      "entries": [
+        {
+          "time": 3660,
+          "value": "{\"steps\":-5,\"time\":3660}"
+        },
+        {
+          "time": 3720,
+          "value": "{\"time\":3720}"
+        },
+        {
+          "time": 3780,
+          "value": "bad json"
+        },
+        {
+          "time": 0,
+          "value": "{\"steps\":100}",
+          "key": "steps"
+        },
+        {
+          "time": 3840,
+          "value": "{\"steps\":0,\"time\":3840}",
+          "key": "steps"
+        },
+        {
+          "time": 3900,
+          "value": "{\"steps\":33.6,\"time\":3900}",
+          "key": "steps"
+        }
+      ],
+      "timeZone": "Asia/Taipei",
+      "expected": [
+        {
+          "timestamp": 3600,
+          "steps": 34
+        }
+      ]
+    },
+    {
+      "fn": "parseStepsRecords",
+      "name": "null_timezone",
+      "entries": [
+        {
+          "time": 1765300130,
+          "value": "{\"steps\":100,\"time\":1765300130}",
+          "key": "steps"
+        },
+        {
+          "time": 1765303700,
+          "value": "{\"steps\":200,\"time\":1765303700}",
+          "key": "steps"
+        }
+      ],
+      "timeZone": null,
+      "expected": [
+        {
+          "timestamp": 1765299600,
+          "steps": 100
+        },
+        {
+          "timestamp": 1765303200,
+          "steps": 200
+        }
+      ]
+    },
+    {
+      "fn": "parseStepsRecords",
+      "name": "empty",
+      "entries": [],
+      "timeZone": "Asia/Taipei",
+      "expected": []
+    },
+    {
+      "fn": "parseCaloriesRecords",
+      "name": "normal_aliases",
+      "entries": [
+        {
+          "time": 3660,
+          "value": "{\"time\":3660,\"calories\":12}",
+          "key": "calories",
+          "sid": "900123456"
+        },
+        {
+          "time": 3660,
+          "value": "{\"time\":3660,\"calories\":12}",
+          "key": "calories",
+          "sid": "900123456"
+        },
+        {
+          "time": 5400,
+          "value": "{\"time\":5400,\"calorie\":18.4}",
+          "key": "calories",
+          "sid": "900123456"
+        },
+        {
+          "time": 7200,
+          "value": "{\"time\":7200,\"cal\":\"20\"}",
+          "key": "calories",
+          "sid": "900123456"
+        }
+      ],
+      "timeZone": "Asia/Taipei",
+      "expected": [
+        {
+          "timestamp": 3600,
+          "calories": 30
+        },
+        {
+          "timestamp": 7200,
+          "calories": 20
+        }
+      ]
+    },
+    {
+      "fn": "parseCaloriesRecords",
+      "name": "wearable_preferred_over_phone",
+      "entries": [
+        {
+          "time": 3660,
+          "value": "{\"time\":3660,\"calories\":10}",
+          "sid": "900123456"
+        },
+        {
+          "time": 3660,
+          "value": "{\"time\":3660,\"calories\":14}",
+          "sid": "xiaomiwear_app"
+        },
+        {
+          "time": 7300,
+          "value": "{\"time\":7300,\"calories\":14}",
+          "sid": "xiaomiwear_app"
+        }
+      ],
+      "timeZone": "Asia/Taipei",
+      "expected": [
+        {
+          "timestamp": 3600,
+          "calories": 10
+        },
+        {
+          "timestamp": 7200,
+          "calories": 14
+        }
+      ]
+    },
+    {
+      "fn": "parseCaloriesRecords",
+      "name": "invalid_rows",
+      "entries": [
+        {
+          "time": 3660,
+          "value": "{\"time\":3660,\"calories\":-1}"
+        },
+        {
+          "time": 3720,
+          "value": "{\"time\":3720}"
+        },
+        {
+          "time": 3780,
+          "value": "{bad"
+        },
+        {
+          "time": 0,
+          "value": "{\"calories\":5}"
+        },
+        {
+          "time": 3840,
+          "value": "{\"time\":3840,\"calories\":0}",
+          "key": "calories"
+        }
+      ],
+      "timeZone": "Asia/Taipei",
+      "expected": [
+        {
+          "timestamp": 3600,
+          "calories": 0
+        }
+      ]
+    },
+    {
+      "fn": "parseCaloriesRecords",
+      "name": "timezone_envelope_offset",
+      "entries": [
+        {
+          "time": 1765300130,
+          "value": "{\"calories\":8,\"time\":1765300130}",
+          "key": "calories",
+          "zoneOffset": 28800
+        },
+        {
+          "time": 1765303660,
+          "value": "{\"calories\":9,\"time\":1765303660}",
+          "key": "calories",
+          "zoneOffset": 28800
+        }
+      ],
+      "timeZone": "Asia/Taipei",
+      "expected": [
+        {
+          "timestamp": 1765299600,
+          "calories": 8,
+          "tzOffsetMin": 480
+        },
+        {
+          "timestamp": 1765303200,
+          "calories": 9,
+          "tzOffsetMin": 480
+        }
+      ]
+    },
+    {
+      "fn": "parseCaloriesRecords",
+      "name": "empty",
+      "entries": [],
+      "timeZone": "Asia/Taipei",
+      "expected": []
+    },
+    {
+      "fn": "parseSportRecords",
+      "name": "full_fields",
+      "entries": [
+        {
+          "key": "outdoor_running",
+          "time": 1796864400,
+          "value": "{\"start_time\":1796864400,\"end_time\":1796866200,\"duration\":1800,\"distance\":5200.4,\"calories\":380.6,\"avg_hrm\":146,\"max_hrm\":167,\"min_hrm\":119,\"avg_pace\":596,\"max_speed\":9.86,\"steps\":3665,\"avg_cadence\":131,\"sport_type\":1,\"rise_height\":170.54,\"fall_height\":168.22,\"train_effect\":3.64,\"anaerobic_effect\":1.25,\"recover_time\":24,\"avg_stride\":1.08,\"avg_ground_contact_time\":246,\"hrm_warm_up_duration\":33,\"hrm_fat_burning_duration\":332,\"hrm_aerobic_duration\":455,\"hrm_anaerobic_duration\":850,\"hrm_extreme_duration\":0,\"timezone\":36}",
+          "category": "running",
+          "sid": "miwear.watch.q66gln"
+        }
+      ],
+      "timeZone": "Asia/Taipei",
+      "expected": [
+        {
+          "startTime": 1796864400,
+          "endTime": 1796866200,
+          "sportKey": "outdoor_running",
+          "category": "running",
+          "sportType": 1,
+          "durationSec": 1800,
+          "distanceM": 5200,
+          "calories": 381,
+          "avgHr": 146,
+          "maxHr": 167,
+          "minHr": 119,
+          "avgPaceSecPerKm": 596,
+          "maxSpeedKmh": 9.9,
+          "steps": 3665,
+          "avgCadence": 131,
+          "zonesSec": {
+            "warmup": 33,
+            "fatBurn": 332,
+            "aerobic": 455,
+            "anaerobic": 850,
+            "extreme": 0
+          },
+          "elevationGainM": 170.5,
+          "elevationLossM": 168.2,
+          "aerobicEffect": 3.6,
+          "anaerobicEffect": 1.3,
+          "recoveryTimeHours": 24,
+          "avgStrideCm": 108,
+          "avgGroundContactMs": 246,
+          "tzOffsetMin": 540
+        }
+      ]
+    },
+    {
+      "fn": "parseSportRecords",
+      "name": "units_and_boundaries",
+      "entries": [
+        {
+          "key": "outdoor_walking",
+          "time": 1796871600,
+          "value": "{\"start_time\":1796871600,\"end_time\":1796872200,\"distance\":0,\"calories\":0,\"avg_hrm\":255,\"max_hrm\":255,\"min_hrm\":20,\"avg_pace\":0,\"max_speed\":0,\"steps\":0,\"avg_cadence\":0,\"rise_height\":-1,\"fall_height\":10001,\"aerobic_effect\":0,\"anaerobic_effect\":5.1,\"recover_time\":0,\"avg_stride\":108,\"avg_ground_contact_time\":600,\"sport_type\":3.6,\"hrm_warm_up_duration\":-10,\"hrm_fat_burning_duration\":121.5}",
+          "category": "walking"
+        },
+        {
+          "key": "cycling",
+          "time": 1796878800,
+          "value": "{\"start_time\":1796878800,\"end_time\":1796879100,\"duration\":0,\"aerobic_effect\":5,\"anaerobic_effect\":0.04,\"recover_time\":168,\"avg_stride\":0.29,\"avg_ground_contact_time\":99,\"avg_stride_length\":30}",
+          "category": "cycling"
+        },
+        {
+          "key": "walking",
+          "time": 1796886000,
+          "value": "{\"start_time\":1796886000,\"end_time\":1796886900,\"avg_stride_length\":2.5,\"ground_contact_time\":100,\"elevation_gain\":120.5,\"elevation_loss\":50.25,\"training_effect\":2.25,\"recovery_time\":169,\"sport_type\":2}",
+          "category": "walking"
+        }
+      ],
+      "timeZone": "Asia/Taipei",
+      "expected": [
+        {
+          "startTime": 1796886000,
+          "endTime": 1796886900,
+          "sportKey": "walking",
+          "category": "walking",
+          "sportType": 2,
+          "durationSec": 900,
+          "distanceM": null,
+          "calories": null,
+          "avgHr": null,
+          "maxHr": null,
+          "minHr": null,
+          "avgPaceSecPerKm": null,
+          "maxSpeedKmh": null,
+          "steps": null,
+          "avgCadence": null,
+          "zonesSec": {
+            "warmup": 0,
+            "fatBurn": 0,
+            "aerobic": 0,
+            "anaerobic": 0,
+            "extreme": 0
+          },
+          "elevationGainM": 120.5,
+          "elevationLossM": 50.3,
+          "aerobicEffect": 2.3,
+          "anaerobicEffect": null,
+          "recoveryTimeHours": null,
+          "avgStrideCm": 250,
+          "avgGroundContactMs": 100,
+          "tzOffsetMin": null
+        },
+        {
+          "startTime": 1796878800,
+          "endTime": 1796879100,
+          "sportKey": "cycling",
+          "category": "cycling",
+          "sportType": null,
+          "durationSec": 300,
+          "distanceM": null,
+          "calories": null,
+          "avgHr": null,
+          "maxHr": null,
+          "minHr": null,
+          "avgPaceSecPerKm": null,
+          "maxSpeedKmh": null,
+          "steps": null,
+          "avgCadence": null,
+          "zonesSec": {
+            "warmup": 0,
+            "fatBurn": 0,
+            "aerobic": 0,
+            "anaerobic": 0,
+            "extreme": 0
+          },
+          "elevationGainM": null,
+          "elevationLossM": null,
+          "aerobicEffect": 5,
+          "anaerobicEffect": null,
+          "recoveryTimeHours": 168,
+          "avgStrideCm": null,
+          "avgGroundContactMs": null,
+          "tzOffsetMin": null
+        },
+        {
+          "startTime": 1796871600,
+          "endTime": 1796872200,
+          "sportKey": "outdoor_walking",
+          "category": "walking",
+          "sportType": 4,
+          "durationSec": 600,
+          "distanceM": null,
+          "calories": null,
+          "avgHr": null,
+          "maxHr": null,
+          "minHr": null,
+          "avgPaceSecPerKm": null,
+          "maxSpeedKmh": null,
+          "steps": null,
+          "avgCadence": null,
+          "zonesSec": {
+            "warmup": 0,
+            "fatBurn": 122,
+            "aerobic": 0,
+            "anaerobic": 0,
+            "extreme": 0
+          },
+          "elevationGainM": null,
+          "elevationLossM": null,
+          "aerobicEffect": null,
+          "anaerobicEffect": null,
+          "recoveryTimeHours": null,
+          "avgStrideCm": 108,
+          "avgGroundContactMs": 600,
+          "tzOffsetMin": null
+        }
+      ]
+    },
+    {
+      "fn": "parseSportRecords",
+      "name": "same_key_richer_wins_donates",
+      "entries": [
+        {
+          "key": "outdoor_running",
+          "time": 1796864400,
+          "value": "{\"start_time\":1796864400,\"duration\":1800,\"avg_hrm\":152,\"max_hrm\":170,\"min_hrm\":115,\"avg_cadence\":155,\"hrm_warm_up_duration\":60,\"hrm_fat_burning_duration\":300,\"hrm_aerobic_duration\":1000,\"hrm_anaerobic_duration\":440,\"aerobic_effect\":3.4}",
+          "category": "outdoor_running",
+          "sid": "miwear.watch.q66gln"
+        },
+        {
+          "key": "outdoor_running",
+          "time": 1796864400,
+          "value": "{\"start_time\":1796864400,\"duration\":1800,\"distance\":5000,\"calories\":340,\"avg_pace\":360,\"max_speed\":12.5,\"rise_height\":42,\"fall_height\":38,\"avg_stride\":108,\"avg_ground_contact_time\":245}",
+          "category": "outdoor_running",
+          "sid": "mihlth.xiaomi.fitness.app"
+        }
+      ],
+      "timeZone": "Asia/Taipei",
+      "expected": [
+        {
+          "startTime": 1796864400,
+          "endTime": 1796866200,
+          "sportKey": "outdoor_running",
+          "category": "outdoor_running",
+          "sportType": null,
+          "durationSec": 1800,
+          "distanceM": 5000,
+          "calories": 340,
+          "avgHr": 152,
+          "maxHr": 170,
+          "minHr": 115,
+          "avgPaceSecPerKm": 360,
+          "maxSpeedKmh": 12.5,
+          "steps": null,
+          "avgCadence": 155,
+          "zonesSec": {
+            "warmup": 60,
+            "fatBurn": 300,
+            "aerobic": 1000,
+            "anaerobic": 440,
+            "extreme": 0
+          },
+          "elevationGainM": 42,
+          "elevationLossM": 38,
+          "aerobicEffect": 3.4,
+          "anaerobicEffect": null,
+          "recoveryTimeHours": null,
+          "avgStrideCm": 108,
+          "avgGroundContactMs": 245,
+          "tzOffsetMin": null
+        }
+      ]
+    },
+    {
+      "fn": "parseSportRecords",
+      "name": "same_key_reversed_input",
+      "entries": [
+        {
+          "key": "outdoor_running",
+          "time": 1796864400,
+          "value": "{\"start_time\":1796864400,\"duration\":1800,\"distance\":5000,\"calories\":340,\"avg_pace\":360,\"max_speed\":12.5,\"rise_height\":42,\"fall_height\":38,\"avg_stride\":108,\"avg_ground_contact_time\":245}",
+          "category": "outdoor_running",
+          "sid": "mihlth.xiaomi.fitness.app"
+        },
+        {
+          "key": "outdoor_running",
+          "time": 1796864400,
+          "value": "{\"start_time\":1796864400,\"duration\":1800,\"avg_hrm\":152,\"max_hrm\":170,\"min_hrm\":115,\"avg_cadence\":155,\"hrm_warm_up_duration\":60,\"hrm_fat_burning_duration\":300,\"hrm_aerobic_duration\":1000,\"hrm_anaerobic_duration\":440,\"aerobic_effect\":3.4}",
+          "category": "outdoor_running",
+          "sid": "miwear.watch.q66gln"
+        }
+      ],
+      "timeZone": "Asia/Taipei",
+      "expected": [
+        {
+          "startTime": 1796864400,
+          "endTime": 1796866200,
+          "sportKey": "outdoor_running",
+          "category": "outdoor_running",
+          "sportType": null,
+          "durationSec": 1800,
+          "distanceM": 5000,
+          "calories": 340,
+          "avgHr": 152,
+          "maxHr": 170,
+          "minHr": 115,
+          "avgPaceSecPerKm": 360,
+          "maxSpeedKmh": 12.5,
+          "steps": null,
+          "avgCadence": 155,
+          "zonesSec": {
+            "warmup": 60,
+            "fatBurn": 300,
+            "aerobic": 1000,
+            "anaerobic": 440,
+            "extreme": 0
+          },
+          "elevationGainM": 42,
+          "elevationLossM": 38,
+          "aerobicEffect": 3.4,
+          "anaerobicEffect": null,
+          "recoveryTimeHours": null,
+          "avgStrideCm": 108,
+          "avgGroundContactMs": 245,
+          "tzOffsetMin": null
+        }
+      ]
+    },
+    {
+      "fn": "parseSportRecords",
+      "name": "overlapping_mirror_cluster",
+      "entries": [
+        {
+          "key": "outdoor_running",
+          "time": 1796864400,
+          "value": "{\"start_time\":1796864400,\"duration\":1800,\"distance\":5000,\"avg_hrm\":150,\"calories\":380,\"hrm_aerobic_duration\":900}",
+          "category": "outdoor_running",
+          "sid": "miwear.watch.q66gln"
+        },
+        {
+          "key": "running",
+          "time": 1796864402,
+          "value": "{\"start_time\":1796864402,\"duration\":1800,\"distance\":4950,\"calories\":370,\"avg_pace\":365}",
+          "category": "running",
+          "sid": "mihlth.xiaomi.fitness.app"
+        }
+      ],
+      "timeZone": "Asia/Taipei",
+      "expected": [
+        {
+          "startTime": 1796864400,
+          "endTime": 1796866200,
+          "sportKey": "outdoor_running",
+          "category": "outdoor_running",
+          "sportType": null,
+          "durationSec": 1800,
+          "distanceM": 5000,
+          "calories": 380,
+          "avgHr": 150,
+          "maxHr": null,
+          "minHr": null,
+          "avgPaceSecPerKm": 365,
+          "maxSpeedKmh": null,
+          "steps": null,
+          "avgCadence": null,
+          "zonesSec": {
+            "warmup": 0,
+            "fatBurn": 0,
+            "aerobic": 900,
+            "anaerobic": 0,
+            "extreme": 0
+          },
+          "elevationGainM": null,
+          "elevationLossM": null,
+          "aerobicEffect": null,
+          "anaerobicEffect": null,
+          "recoveryTimeHours": null,
+          "avgStrideCm": null,
+          "avgGroundContactMs": null,
+          "tzOffsetMin": null
+        }
+      ]
+    },
+    {
+      "fn": "parseSportRecords",
+      "name": "non_overlapping_desc_and_key_fallback",
+      "entries": [
+        {
+          "key": "walking",
+          "time": 1796864400,
+          "value": "{\"start_time\":1796864400,\"end_time\":1796865600,\"duration\":1200}",
+          "category": "walking"
+        },
+        {
+          "key": "",
+          "time": 1796871600,
+          "value": "{\"start_time\":1796871600,\"end_time\":1796872200,\"duration\":600}",
+          "category": "cycling"
+        },
+        {
+          "key": "  fun_run  ",
+          "time": 1796878800,
+          "value": "{\"start_time\":1796878800,\"duration\":300,\"avg_hr\":100,\"avg_hrm\":110}",
+          "category": "",
+          "sid": " miwear.watch.q66gln "
+        }
+      ],
+      "timeZone": "Asia/Taipei",
+      "expected": [
+        {
+          "startTime": 1796878800,
+          "endTime": 1796879100,
+          "sportKey": "fun_run",
+          "category": "fun_run",
+          "sportType": null,
+          "durationSec": 300,
+          "distanceM": null,
+          "calories": null,
+          "avgHr": 110,
+          "maxHr": null,
+          "minHr": null,
+          "avgPaceSecPerKm": null,
+          "maxSpeedKmh": null,
+          "steps": null,
+          "avgCadence": null,
+          "zonesSec": {
+            "warmup": 0,
+            "fatBurn": 0,
+            "aerobic": 0,
+            "anaerobic": 0,
+            "extreme": 0
+          },
+          "elevationGainM": null,
+          "elevationLossM": null,
+          "aerobicEffect": null,
+          "anaerobicEffect": null,
+          "recoveryTimeHours": null,
+          "avgStrideCm": null,
+          "avgGroundContactMs": null,
+          "tzOffsetMin": null
+        },
+        {
+          "startTime": 1796871600,
+          "endTime": 1796872200,
+          "sportKey": "cycling",
+          "category": "cycling",
+          "sportType": null,
+          "durationSec": 600,
+          "distanceM": null,
+          "calories": null,
+          "avgHr": null,
+          "maxHr": null,
+          "minHr": null,
+          "avgPaceSecPerKm": null,
+          "maxSpeedKmh": null,
+          "steps": null,
+          "avgCadence": null,
+          "zonesSec": {
+            "warmup": 0,
+            "fatBurn": 0,
+            "aerobic": 0,
+            "anaerobic": 0,
+            "extreme": 0
+          },
+          "elevationGainM": null,
+          "elevationLossM": null,
+          "aerobicEffect": null,
+          "anaerobicEffect": null,
+          "recoveryTimeHours": null,
+          "avgStrideCm": null,
+          "avgGroundContactMs": null,
+          "tzOffsetMin": null
+        },
+        {
+          "startTime": 1796864400,
+          "endTime": 1796865600,
+          "sportKey": "walking",
+          "category": "walking",
+          "sportType": null,
+          "durationSec": 1200,
+          "distanceM": null,
+          "calories": null,
+          "avgHr": null,
+          "maxHr": null,
+          "minHr": null,
+          "avgPaceSecPerKm": null,
+          "maxSpeedKmh": null,
+          "steps": null,
+          "avgCadence": null,
+          "zonesSec": {
+            "warmup": 0,
+            "fatBurn": 0,
+            "aerobic": 0,
+            "anaerobic": 0,
+            "extreme": 0
+          },
+          "elevationGainM": null,
+          "elevationLossM": null,
+          "aerobicEffect": null,
+          "anaerobicEffect": null,
+          "recoveryTimeHours": null,
+          "avgStrideCm": null,
+          "avgGroundContactMs": null,
+          "tzOffsetMin": null
+        }
+      ]
+    },
+    {
+      "fn": "parseSportRecords",
+      "name": "timezone_and_invalid_rows",
+      "entries": [
+        {
+          "key": "outdoor_running",
+          "time": 1765240000,
+          "value": "{\"start_time\":1765240000,\"end_time\":1765241800,\"duration\":1800,\"zone_offset\":28800}",
+          "category": "outdoor_running",
+          "zoneOffset": 0
+        },
+        {
+          "key": "outdoor_running",
+          "time": 1765247200,
+          "value": "{\"start_time\":1765247200,\"end_time\":1765247800,\"timezone\":-32}",
+          "category": "outdoor_running"
+        },
+        {
+          "key": "run",
+          "time": 0,
+          "value": "{\"start_time\":0,\"duration\":600}",
+          "category": "run"
+        },
+        {
+          "key": "run",
+          "time": 1765254400,
+          "value": "{\"start_time\":1765254400,\"duration\":0,\"end_time\":1765254400}"
+        },
+        {
+          "key": "run",
+          "time": 1765261600,
+          "value": "{bad json"
+        }
+      ],
+      "timeZone": "Asia/Taipei",
+      "expected": [
+        {
+          "startTime": 1765247200,
+          "endTime": 1765247800,
+          "sportKey": "outdoor_running",
+          "category": "outdoor_running",
+          "sportType": null,
+          "durationSec": 600,
+          "distanceM": null,
+          "calories": null,
+          "avgHr": null,
+          "maxHr": null,
+          "minHr": null,
+          "avgPaceSecPerKm": null,
+          "maxSpeedKmh": null,
+          "steps": null,
+          "avgCadence": null,
+          "zonesSec": {
+            "warmup": 0,
+            "fatBurn": 0,
+            "aerobic": 0,
+            "anaerobic": 0,
+            "extreme": 0
+          },
+          "elevationGainM": null,
+          "elevationLossM": null,
+          "aerobicEffect": null,
+          "anaerobicEffect": null,
+          "recoveryTimeHours": null,
+          "avgStrideCm": null,
+          "avgGroundContactMs": null,
+          "tzOffsetMin": -480
+        },
+        {
+          "startTime": 1765240000,
+          "endTime": 1765241800,
+          "sportKey": "outdoor_running",
+          "category": "outdoor_running",
+          "sportType": null,
+          "durationSec": 1800,
+          "distanceM": null,
+          "calories": null,
+          "avgHr": null,
+          "maxHr": null,
+          "minHr": null,
+          "avgPaceSecPerKm": null,
+          "maxSpeedKmh": null,
+          "steps": null,
+          "avgCadence": null,
+          "zonesSec": {
+            "warmup": 0,
+            "fatBurn": 0,
+            "aerobic": 0,
+            "anaerobic": 0,
+            "extreme": 0
+          },
+          "elevationGainM": null,
+          "elevationLossM": null,
+          "aerobicEffect": null,
+          "anaerobicEffect": null,
+          "recoveryTimeHours": null,
+          "avgStrideCm": null,
+          "avgGroundContactMs": null,
+          "tzOffsetMin": 480
+        }
+      ]
+    },
+    {
+      "fn": "parseSportRecords",
+      "name": "empty",
+      "entries": [],
+      "timeZone": "Asia/Taipei",
+      "expected": []
+    }
+  ]
+}
