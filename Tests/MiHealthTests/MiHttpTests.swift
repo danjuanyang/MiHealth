@@ -38,8 +38,7 @@ final class MiHttpMockURLProtocol: URLProtocol {
         if let redirectRequest = stub.redirectRequest {
             // 触发 URLSession 的 willPerformHTTPRedirection 回调：
             // delegate 返回 nil（取消重定向）时，任务以该 3xx 响应结束；返回 request 时系统自动跟随。
-            client?.urlProtocol(self, wasRedirectedTo: redirectRequest, redirectResponse: response,
-                                cacheStoragePolicy: .notAllowed)
+            client?.urlProtocol(self, wasRedirectedTo: redirectRequest, redirectResponse: response)
             return
         }
         client?.urlProtocol(self, didReceive: response, cacheStoragePolicy: .notAllowed)
