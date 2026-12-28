@@ -39,7 +39,7 @@ final class MockHealthKitClient: HealthKitClient, @unchecked Sendable {
         savedSamples.append(contentsOf: samples)
     }
 
-    func deleteObjects(of type: HKObjectType, predicate: NSPredicate, limit: Int) async throws {}
+    func deleteObjects(of type: HKObjectType, predicate: NSPredicate) async throws {}
 
     func authorizedTypeIds() -> Set<String> {
         lock.lock(); defer { lock.unlock() }

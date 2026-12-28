@@ -8,11 +8,11 @@ protocol HealthKitClient {
     func requestAuthorization(toShare types: Set<HKSampleType>, read: Set<HKObjectType>) async throws
     func authorizationStatus(for type: HKObjectType) -> HKAuthorizationStatus
     func save(_ samples: [HKSample]) async throws
-    func deleteObjects(of type: HKObjectType, predicate: NSPredicate, limit: Int) async throws
+    func deleteObjects(of type: HKObjectType, predicate: NSPredicate) async throws
 }
 
 extension HealthKitClient {
-    func deleteObjects(of type: HKObjectType, predicate: NSPredicate, limit: Int) async throws {}
+    func deleteObjects(of type: HKObjectType, predicate: NSPredicate) async throws {}
 }
 
 /// 真实 HealthKit 客户端：包装 `HKHealthStore()`；不可用 / 未授权 / 无 entitlement 时由 `HealthKitService` 静默跳过。
@@ -39,8 +39,8 @@ final class HealthKitStoreClient: HealthKitClient {
         try await store.save(samples)
     }
 
-    func deleteObjects(of type: HKObjectType, predicate: NSPredicate, limit: Int) async throws {
-        try await store.deleteObjects(of: type, predicate: predicate, limit: limit)
+    func deleteObjects(of type: HKObjectType, predicate: NSPredicate) async throws {
+        try await store.deleteObjects(of: type, predicate: predicate)
     }
 }
 
