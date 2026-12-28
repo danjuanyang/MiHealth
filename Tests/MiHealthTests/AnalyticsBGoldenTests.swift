@@ -693,14 +693,14 @@ final class AnalyticsBGoldenTests: XCTestCase {
         for c in list {
             let input = bDict(c["input"])
             let got = calculateSleepAnalysis(
-                bDecodeSleepRows(input, "sessions"),
+                sessions: bDecodeSleepRows(input, "sessions"),
                 baseNeedMin: bReqInt(input, "baseNeedMin"),
                 priorSleepDeficitMin: bReqDouble(input, "priorSleepDeficitMin"),
                 priorStrainPct: bReqDouble(input, "priorStrainPct")
             )
             check(got, c, "calculateSleepAnalysis")
         }
-        let empty = calculateSleepAnalysis([])
+        let empty = calculateSleepAnalysis(sessions: [])
         XCTAssertNil(empty.score)
         XCTAssertFalse(empty.hasOvernight)
         XCTAssertEqual(empty.debtMin, 450)
@@ -787,7 +787,7 @@ final class AnalyticsBGoldenTests: XCTestCase {
         for c in list {
             let input = bDict(c["input"])
             let got = downsampleStress(
-                bDecodeStressSamples(input, "samples"),
+                samples: bDecodeStressSamples(input, "samples"),
                 maxPoints: bReqInt(input, "maxPoints"),
                 sleepIntervals: bDecodeIntervals(input, "sleepIntervals") ?? []
             )

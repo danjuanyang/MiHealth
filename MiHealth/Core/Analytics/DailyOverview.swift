@@ -100,7 +100,7 @@ func computeDailyOverview(snapshot: DailySnapshot) -> DailyOverview {
     ))
     // Local alias kept for readability in the load-entry loop below.
     let yStrainFinal = yStrain
-    let ySleep = calculateSleepAnalysis(ySessions, baseNeedMin: profile.baseSleepNeedMin)
+    let ySleep = calculateSleepAnalysis(sessions: ySessions, baseNeedMin: profile.baseSleepNeedMin)
 
     // Today metrics
     let todaySessions = sleepByDate[effectiveDate] ?? []
@@ -115,7 +115,7 @@ func computeDailyOverview(snapshot: DailySnapshot) -> DailyOverview {
     )
     let effectiveTodayRhr: Double? = todayRhr.map { Double($0) } ?? rhrBaselineMean
     let baseTodaySleep = calculateSleepAnalysis(
-        todaySessions,
+        sessions: todaySessions,
         baseNeedMin: profile.baseSleepNeedMin,
         priorSleepDeficitMin: ySleep.hasOvernight ? Double(ySleep.debtMin) : 0,
         priorStrainPct: yStrainFinal.strainPct

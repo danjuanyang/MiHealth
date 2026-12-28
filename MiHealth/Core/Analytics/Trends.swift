@@ -152,7 +152,7 @@ func computeTrends(snapshot: TrendsSnapshot) -> TrendsResponse {
         restingHr: prev0Rhr
     ))
     var prevBaseSleep = calculateSleepAnalysis(
-        sleepByDate[prev0] ?? [],
+        sessions: sleepByDate[prev0] ?? [],
         baseNeedMin: profile.baseSleepNeedMin
     )
 
@@ -187,7 +187,7 @@ func computeTrends(snapshot: TrendsSnapshot) -> TrendsResponse {
             ))
         }
         let sleep = calculateSleepAnalysis(
-            sess,
+            sessions: sess,
             baseNeedMin: profile.baseSleepNeedMin,
             priorSleepDeficitMin: prevBaseSleep.hasOvernight ? Double(prevBaseSleep.debtMin) : 0,
             priorStrainPct: prevStrain.strainPct
@@ -225,7 +225,7 @@ func computeTrends(snapshot: TrendsSnapshot) -> TrendsResponse {
                     workouts: scopedAllWorkouts.filter { $0.date >= baselineStart && $0.date <= d },
                     applyHeatAdjustment: applyHeatAdjustment
                 ))
-                if dayFitness.method == .runningCalibrated || dayFitness.method == .walkingCalibrated {
+                if dayFitness.method == CardioFitnessMethod.runningCalibrated || dayFitness.method == CardioFitnessMethod.walkingCalibrated {
                     dayCalibratedVo2 = dayFitness.vo2Max
                 }
             }
@@ -260,7 +260,7 @@ func computeTrends(snapshot: TrendsSnapshot) -> TrendsResponse {
         prevStrain = strain
         prevHr = hr
         prevStrainRhr = effectiveRhr
-        prevBaseSleep = calculateSleepAnalysis(sess, baseNeedMin: profile.baseSleepNeedMin)
+        prevBaseSleep = calculateSleepAnalysis(sessions: sess, baseNeedMin: profile.baseSleepNeedMin)
 
         let daySteps = stepsMap[d] ?? 0
         var dayProfile = profile

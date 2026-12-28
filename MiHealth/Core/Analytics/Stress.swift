@@ -658,7 +658,7 @@ func calculateDailyStress(
 
 /// 压力时间线降采样（`downsampleStress`），保留峰值与日间形态。
 func downsampleStress(
-    _ samples: [StressSample],
+    samples: [StressSample],
     maxPoints: Int = 180,
     sleepIntervals: [SleepInterval] = []
 ) -> [StressSeriesPoint] {
