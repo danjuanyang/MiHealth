@@ -705,13 +705,13 @@ func resolveDailyStress(
             return DailyStressResolution(
                 stress: calculateDailyStress(
                     derived.samples,
-                    [],
+                    sleepIntervals: [],
                     options: CalculateDailyStressOptions(
                         source: .autonomic,
                         nominalStepMin: Double(derived.binMinutes)
                     )
                 ),
-                series: downsampleStress(derived.samples, maxPoints: maxPoints, sleepIntervals: [])
+                series: downsampleStress(samples: derived.samples, maxPoints: maxPoints, sleepIntervals: [])
             )
         }
     }
@@ -720,10 +720,10 @@ func resolveDailyStress(
     return DailyStressResolution(
         stress: calculateDailyStress(
             input.deviceSamples,
-            deviceSleep,
+            sleepIntervals: deviceSleep,
             options: CalculateDailyStressOptions(source: .device)
         ),
-        series: downsampleStress(input.deviceSamples, maxPoints: maxPoints, sleepIntervals: deviceSleep)
+        series: downsampleStress(samples: input.deviceSamples, maxPoints: maxPoints, sleepIntervals: deviceSleep)
     )
 }
 

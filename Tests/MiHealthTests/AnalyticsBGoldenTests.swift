@@ -769,7 +769,7 @@ final class AnalyticsBGoldenTests: XCTestCase {
             )
             let got = calculateDailyStress(
                 bDecodeStressSamples(input, "samples"),
-                bDecodeIntervals(input, "sleepIntervals") ?? [],
+                sleepIntervals: bDecodeIntervals(input, "sleepIntervals") ?? [],
                 options: options
             )
             check(got, c, "calculateDailyStress")
