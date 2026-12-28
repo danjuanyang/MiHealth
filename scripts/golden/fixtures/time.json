@@ -1,0 +1,1034 @@
+{
+  "cases": [
+    {
+      "fn": "isValidTzOffsetMin",
+      "args": [
+        -720
+      ],
+      "expected": true
+    },
+    {
+      "fn": "isValidTzOffsetMin",
+      "args": [
+        -480
+      ],
+      "expected": true
+    },
+    {
+      "fn": "isValidTzOffsetMin",
+      "args": [
+        0
+      ],
+      "expected": true
+    },
+    {
+      "fn": "isValidTzOffsetMin",
+      "args": [
+        480
+      ],
+      "expected": true
+    },
+    {
+      "fn": "isValidTzOffsetMin",
+      "args": [
+        840
+      ],
+      "expected": true
+    },
+    {
+      "fn": "isValidTzOffsetMin",
+      "args": [
+        330
+      ],
+      "expected": true
+    },
+    {
+      "fn": "isValidTzOffsetMin",
+      "args": [
+        -721
+      ],
+      "expected": false
+    },
+    {
+      "fn": "isValidTzOffsetMin",
+      "args": [
+        841
+      ],
+      "expected": false
+    },
+    {
+      "fn": "isValidTzOffsetMin",
+      "args": [
+        null
+      ],
+      "expected": false
+    },
+    {
+      "fn": "formatDateInTz",
+      "args": [
+        1700000000,
+        "Asia/Shanghai"
+      ],
+      "expected": "2023-11-15"
+    },
+    {
+      "fn": "formatDateInTz",
+      "args": [
+        1700000000,
+        "America/New_York"
+      ],
+      "expected": "2023-11-14"
+    },
+    {
+      "fn": "formatDateInTz",
+      "args": [
+        1700000000,
+        "UTC"
+      ],
+      "expected": "2023-11-14"
+    },
+    {
+      "fn": "formatDateInTz",
+      "args": [
+        1700000000,
+        "Asia/Kolkata"
+      ],
+      "expected": "2023-11-15"
+    },
+    {
+      "fn": "formatDateInTz",
+      "args": [
+        1700000000,
+        "Asia/Kathmandu"
+      ],
+      "expected": "2023-11-15"
+    },
+    {
+      "fn": "formatDateInTz",
+      "args": [
+        1772953199,
+        "America/New_York"
+      ],
+      "expected": "2026-03-08"
+    },
+    {
+      "fn": "formatDateInTz",
+      "args": [
+        1772953200,
+        "America/New_York"
+      ],
+      "expected": "2026-03-08"
+    },
+    {
+      "fn": "formatDateInTz",
+      "args": [
+        1793509199,
+        "America/New_York"
+      ],
+      "expected": "2026-11-01"
+    },
+    {
+      "fn": "formatDateInTz",
+      "args": [
+        1793509200,
+        "America/New_York"
+      ],
+      "expected": "2026-11-01"
+    },
+    {
+      "fn": "formatDateInTz",
+      "args": [
+        -1,
+        "Asia/Shanghai"
+      ],
+      "expected": "1970-01-01"
+    },
+    {
+      "fn": "formatDateInTz",
+      "args": [
+        -1,
+        "UTC"
+      ],
+      "expected": "1969-12-31"
+    },
+    {
+      "fn": "formatDateInTz",
+      "args": [
+        1767283200,
+        "Asia/Shanghai"
+      ],
+      "expected": "2026-01-02"
+    },
+    {
+      "fn": "formatDateWithTzOffset",
+      "args": [
+        1700000000,
+        480,
+        "Asia/Shanghai"
+      ],
+      "expected": "2023-11-15"
+    },
+    {
+      "fn": "formatDateWithTzOffset",
+      "args": [
+        1700000000,
+        -480,
+        "Asia/Taipei"
+      ],
+      "expected": "2023-11-14"
+    },
+    {
+      "fn": "formatDateWithTzOffset",
+      "args": [
+        1700000000,
+        0,
+        "Asia/Shanghai"
+      ],
+      "expected": "2023-11-14"
+    },
+    {
+      "fn": "formatDateWithTzOffset",
+      "args": [
+        1700000000,
+        null,
+        "Asia/Shanghai"
+      ],
+      "expected": "2023-11-15"
+    },
+    {
+      "fn": "formatDateWithTzOffset",
+      "args": [
+        1700000000,
+        900,
+        "Asia/Shanghai"
+      ],
+      "expected": "2023-11-15"
+    },
+    {
+      "fn": "formatDateWithTzOffset",
+      "args": [
+        1700000000,
+        -721,
+        "UTC"
+      ],
+      "expected": "2023-11-14"
+    },
+    {
+      "fn": "formatDateWithTzOffset",
+      "args": [
+        1700000000,
+        330,
+        "UTC"
+      ],
+      "expected": "2023-11-15"
+    },
+    {
+      "fn": "formatDateWithTzOffset",
+      "args": [
+        1750000000,
+        -300,
+        "UTC"
+      ],
+      "expected": "2025-06-15"
+    },
+    {
+      "fn": "formatDateWithTzOffset",
+      "args": [
+        1772953199,
+        -300,
+        "UTC"
+      ],
+      "expected": "2026-03-08"
+    },
+    {
+      "fn": "formatDateWithTzOffset",
+      "args": [
+        1772953200,
+        -240,
+        "UTC"
+      ],
+      "expected": "2026-03-08"
+    },
+    {
+      "fn": "formatDateWithTzOffset",
+      "args": [
+        1793509199,
+        -240,
+        "UTC"
+      ],
+      "expected": "2026-11-01"
+    },
+    {
+      "fn": "formatDateWithTzOffset",
+      "args": [
+        1793509200,
+        -300,
+        "UTC"
+      ],
+      "expected": "2026-11-01"
+    },
+    {
+      "fn": "formatDateWithTzOffset",
+      "args": [
+        -1,
+        480,
+        "UTC"
+      ],
+      "expected": "1970-01-01"
+    },
+    {
+      "fn": "formatDateWithTzOffset",
+      "args": [
+        -1,
+        -480,
+        "UTC"
+      ],
+      "expected": "1969-12-31"
+    },
+    {
+      "fn": "formatDateWithTzOffset",
+      "args": [
+        -1,
+        null,
+        "Asia/Kolkata"
+      ],
+      "expected": "1970-01-01"
+    },
+    {
+      "fn": "floorToLocalHourSec",
+      "args": [
+        1700000000,
+        null
+      ],
+      "expected": 1699999200
+    },
+    {
+      "fn": "floorToLocalHourSec",
+      "args": [
+        1700000000,
+        "Asia/Shanghai"
+      ],
+      "expected": 1699999200
+    },
+    {
+      "fn": "floorToLocalHourSec",
+      "args": [
+        1700000000,
+        "UTC"
+      ],
+      "expected": 1699999200
+    },
+    {
+      "fn": "floorToLocalHourSec",
+      "args": [
+        1700000000,
+        "Asia/Kolkata"
+      ],
+      "expected": 1699997400
+    },
+    {
+      "fn": "floorToLocalHourSec",
+      "args": [
+        1700000000,
+        "Asia/Kathmandu"
+      ],
+      "expected": 1699996500
+    },
+    {
+      "fn": "floorToLocalHourSec",
+      "args": [
+        1700000000,
+        "America/New_York"
+      ],
+      "expected": 1699999200
+    },
+    {
+      "fn": "floorToLocalHourSec",
+      "args": [
+        1772951400,
+        "America/New_York"
+      ],
+      "expected": 1772949600
+    },
+    {
+      "fn": "floorToLocalHourSec",
+      "args": [
+        1793511000,
+        "America/New_York"
+      ],
+      "expected": 1793509200
+    },
+    {
+      "fn": "floorToLocalHourSec",
+      "args": [
+        1793512800,
+        "America/New_York"
+      ],
+      "expected": 1793512800
+    },
+    {
+      "fn": "floorToLocalHourSec",
+      "args": [
+        1767283200,
+        "Asia/Shanghai"
+      ],
+      "expected": 1767283200
+    },
+    {
+      "fn": "floorToLocalHourSec",
+      "args": [
+        -1,
+        null
+      ],
+      "expected": -3600
+    },
+    {
+      "fn": "floorToLocalHourSec",
+      "args": [
+        -1,
+        "UTC"
+      ],
+      "expected": -3600
+    },
+    {
+      "fn": "floorToLocalHourSec",
+      "args": [
+        -1,
+        "Asia/Kolkata"
+      ],
+      "expected": -1800
+    },
+    {
+      "fn": "floorToLocalHourSec",
+      "args": [
+        -1,
+        "America/New_York"
+      ],
+      "expected": -3600
+    },
+    {
+      "fn": "floorToLocalHourWithOffset",
+      "args": [
+        1700000000,
+        480,
+        null
+      ],
+      "expected": 1699999200
+    },
+    {
+      "fn": "floorToLocalHourWithOffset",
+      "args": [
+        1700000000,
+        -300,
+        "Asia/Taipei"
+      ],
+      "expected": 1699999200
+    },
+    {
+      "fn": "floorToLocalHourWithOffset",
+      "args": [
+        1700000000,
+        330,
+        "UTC"
+      ],
+      "expected": 1699997400
+    },
+    {
+      "fn": "floorToLocalHourWithOffset",
+      "args": [
+        1700000000,
+        -480,
+        "UTC"
+      ],
+      "expected": 1699999200
+    },
+    {
+      "fn": "floorToLocalHourWithOffset",
+      "args": [
+        1700000000,
+        0,
+        "Asia/Kolkata"
+      ],
+      "expected": 1699999200
+    },
+    {
+      "fn": "floorToLocalHourWithOffset",
+      "args": [
+        1700000000,
+        null,
+        "Asia/Kolkata"
+      ],
+      "expected": 1699997400
+    },
+    {
+      "fn": "floorToLocalHourWithOffset",
+      "args": [
+        1700000000,
+        900,
+        "Asia/Shanghai"
+      ],
+      "expected": 1699999200
+    },
+    {
+      "fn": "floorToLocalHourWithOffset",
+      "args": [
+        1793511000,
+        -240,
+        "UTC"
+      ],
+      "expected": 1793509200
+    },
+    {
+      "fn": "floorToLocalHourWithOffset",
+      "args": [
+        1793511000,
+        -300,
+        "UTC"
+      ],
+      "expected": 1793509200
+    },
+    {
+      "fn": "floorToLocalHourWithOffset",
+      "args": [
+        -1,
+        480,
+        null
+      ],
+      "expected": -3600
+    },
+    {
+      "fn": "floorToLocalHourWithOffset",
+      "args": [
+        -1,
+        -480,
+        null
+      ],
+      "expected": -3600
+    },
+    {
+      "fn": "floorToLocalHourWithOffset",
+      "args": [
+        -1,
+        null,
+        "Asia/Kolkata"
+      ],
+      "expected": -1800
+    },
+    {
+      "fn": "getLocalHourInTz",
+      "args": [
+        1700000000,
+        "Asia/Shanghai"
+      ],
+      "expected": 6
+    },
+    {
+      "fn": "getLocalHourInTz",
+      "args": [
+        1700000000,
+        "UTC"
+      ],
+      "expected": 22
+    },
+    {
+      "fn": "getLocalHourInTz",
+      "args": [
+        1700000000,
+        "Asia/Kolkata"
+      ],
+      "expected": 3
+    },
+    {
+      "fn": "getLocalHourInTz",
+      "args": [
+        1700000000,
+        "Asia/Kathmandu"
+      ],
+      "expected": 3
+    },
+    {
+      "fn": "getLocalHourInTz",
+      "args": [
+        1700000000,
+        "America/New_York"
+      ],
+      "expected": 17
+    },
+    {
+      "fn": "getLocalHourInTz",
+      "args": [
+        1772953199,
+        "America/New_York"
+      ],
+      "expected": 1
+    },
+    {
+      "fn": "getLocalHourInTz",
+      "args": [
+        1772953200,
+        "America/New_York"
+      ],
+      "expected": 3
+    },
+    {
+      "fn": "getLocalHourInTz",
+      "args": [
+        1793509200,
+        "America/New_York"
+      ],
+      "expected": 1
+    },
+    {
+      "fn": "getLocalHourInTz",
+      "args": [
+        1793512800,
+        "America/New_York"
+      ],
+      "expected": 1
+    },
+    {
+      "fn": "getLocalHourInTz",
+      "args": [
+        1767283200,
+        "Asia/Shanghai"
+      ],
+      "expected": 0
+    },
+    {
+      "fn": "getLocalHourInTz",
+      "args": [
+        1767225600,
+        "UTC"
+      ],
+      "expected": 0
+    },
+    {
+      "fn": "getLocalHourInTz",
+      "args": [
+        -1,
+        "UTC"
+      ],
+      "expected": 23
+    },
+    {
+      "fn": "getLocalHourInTz",
+      "args": [
+        -1,
+        "Asia/Shanghai"
+      ],
+      "expected": 7
+    },
+    {
+      "fn": "getLocalMinutesOfDay",
+      "args": [
+        1700000000,
+        "Asia/Shanghai"
+      ],
+      "expected": 373
+    },
+    {
+      "fn": "getLocalMinutesOfDay",
+      "args": [
+        1700000000,
+        "UTC"
+      ],
+      "expected": 1333
+    },
+    {
+      "fn": "getLocalMinutesOfDay",
+      "args": [
+        1700000000,
+        "Asia/Kolkata"
+      ],
+      "expected": 223
+    },
+    {
+      "fn": "getLocalMinutesOfDay",
+      "args": [
+        1700000000,
+        "Asia/Kathmandu"
+      ],
+      "expected": 238
+    },
+    {
+      "fn": "getLocalMinutesOfDay",
+      "args": [
+        1700000000,
+        "America/New_York"
+      ],
+      "expected": 1033
+    },
+    {
+      "fn": "getLocalMinutesOfDay",
+      "args": [
+        1772951400,
+        "America/New_York"
+      ],
+      "expected": 90
+    },
+    {
+      "fn": "getLocalMinutesOfDay",
+      "args": [
+        1772953200,
+        "America/New_York"
+      ],
+      "expected": 180
+    },
+    {
+      "fn": "getLocalMinutesOfDay",
+      "args": [
+        1793511000,
+        "America/New_York"
+      ],
+      "expected": 90
+    },
+    {
+      "fn": "getLocalMinutesOfDay",
+      "args": [
+        1767283200,
+        "Asia/Shanghai"
+      ],
+      "expected": 0
+    },
+    {
+      "fn": "getLocalMinutesOfDay",
+      "args": [
+        1767225600,
+        "UTC"
+      ],
+      "expected": 0
+    },
+    {
+      "fn": "getLocalMinutesOfDay",
+      "args": [
+        -1,
+        "UTC"
+      ],
+      "expected": 1439
+    },
+    {
+      "fn": "getLocalMinutesOfDay",
+      "args": [
+        -1,
+        "Asia/Shanghai"
+      ],
+      "expected": 479
+    },
+    {
+      "fn": "getLocalMinutesOfDay",
+      "args": [
+        -1,
+        "Asia/Kolkata"
+      ],
+      "expected": 329
+    },
+    {
+      "fn": "getLocalMinutesWithOffset",
+      "args": [
+        1700000000,
+        480,
+        "Asia/Shanghai"
+      ],
+      "expected": 373
+    },
+    {
+      "fn": "getLocalMinutesWithOffset",
+      "args": [
+        1700000000,
+        -480,
+        "UTC"
+      ],
+      "expected": 853
+    },
+    {
+      "fn": "getLocalMinutesWithOffset",
+      "args": [
+        1700000000,
+        0,
+        "Asia/Shanghai"
+      ],
+      "expected": 1333
+    },
+    {
+      "fn": "getLocalMinutesWithOffset",
+      "args": [
+        1700000000,
+        330,
+        "UTC"
+      ],
+      "expected": 223
+    },
+    {
+      "fn": "getLocalMinutesWithOffset",
+      "args": [
+        1700000000,
+        345,
+        "UTC"
+      ],
+      "expected": 238
+    },
+    {
+      "fn": "getLocalMinutesWithOffset",
+      "args": [
+        1700000000,
+        null,
+        "Asia/Kolkata"
+      ],
+      "expected": 223
+    },
+    {
+      "fn": "getLocalMinutesWithOffset",
+      "args": [
+        1700000000,
+        900,
+        "Asia/Shanghai"
+      ],
+      "expected": 373
+    },
+    {
+      "fn": "getLocalMinutesWithOffset",
+      "args": [
+        1700000000,
+        -721,
+        "UTC"
+      ],
+      "expected": 1333
+    },
+    {
+      "fn": "getLocalMinutesWithOffset",
+      "args": [
+        -1,
+        480,
+        "UTC"
+      ],
+      "expected": 479
+    },
+    {
+      "fn": "getLocalMinutesWithOffset",
+      "args": [
+        -1,
+        -480,
+        "UTC"
+      ],
+      "expected": 959
+    },
+    {
+      "fn": "getLocalMinutesWithOffset",
+      "args": [
+        -1,
+        0,
+        "UTC"
+      ],
+      "expected": 1439
+    },
+    {
+      "fn": "getLocalMinutesWithOffset",
+      "args": [
+        -1,
+        null,
+        "Asia/Shanghai"
+      ],
+      "expected": 479
+    },
+    {
+      "fn": "shiftIsoDate",
+      "args": [
+        "2026-12-31",
+        1
+      ],
+      "expected": "2027-01-01"
+    },
+    {
+      "fn": "shiftIsoDate",
+      "args": [
+        "2026-01-01",
+        -1
+      ],
+      "expected": "2025-12-31"
+    },
+    {
+      "fn": "shiftIsoDate",
+      "args": [
+        "2024-02-28",
+        1
+      ],
+      "expected": "2024-02-29"
+    },
+    {
+      "fn": "shiftIsoDate",
+      "args": [
+        "2024-02-29",
+        1
+      ],
+      "expected": "2024-03-01"
+    },
+    {
+      "fn": "shiftIsoDate",
+      "args": [
+        "2024-03-01",
+        -1
+      ],
+      "expected": "2024-02-29"
+    },
+    {
+      "fn": "shiftIsoDate",
+      "args": [
+        "2023-02-28",
+        1
+      ],
+      "expected": "2023-03-01"
+    },
+    {
+      "fn": "shiftIsoDate",
+      "args": [
+        "2023-03-01",
+        -1
+      ],
+      "expected": "2023-02-28"
+    },
+    {
+      "fn": "shiftIsoDate",
+      "args": [
+        "2000-02-28",
+        1
+      ],
+      "expected": "2000-02-29"
+    },
+    {
+      "fn": "shiftIsoDate",
+      "args": [
+        "1900-02-28",
+        1
+      ],
+      "expected": "1900-03-01"
+    },
+    {
+      "fn": "shiftIsoDate",
+      "args": [
+        "2026-03-08",
+        0
+      ],
+      "expected": "2026-03-08"
+    },
+    {
+      "fn": "shiftIsoDate",
+      "args": [
+        "2026-12-28",
+        -365
+      ],
+      "expected": "2025-12-28"
+    },
+    {
+      "fn": "shiftIsoDate",
+      "args": [
+        "2026-01-01",
+        365
+      ],
+      "expected": "2027-01-01"
+    },
+    {
+      "fn": "shiftIsoDate",
+      "args": [
+        "2026-11-30",
+        5
+      ],
+      "expected": "2026-12-05"
+    },
+    {
+      "fn": "shiftIsoDate",
+      "args": [
+        "2026-11-30",
+        -30
+      ],
+      "expected": "2026-10-31"
+    },
+    {
+      "fn": "shiftIsoDate",
+      "args": [
+        "2026-12-28",
+        -400
+      ],
+      "expected": "2025-11-23"
+    },
+    {
+      "fn": "shiftIsoDate",
+      "args": [
+        "2026-12-28",
+        400
+      ],
+      "expected": "2028-02-01"
+    },
+    {
+      "fn": "buildDateList",
+      "args": [
+        "2026-12-28",
+        7
+      ],
+      "expected": [
+        "2026-12-22",
+        "2026-12-23",
+        "2026-12-24",
+        "2026-12-25",
+        "2026-12-26",
+        "2026-12-27",
+        "2026-12-28"
+      ]
+    },
+    {
+      "fn": "buildDateList",
+      "args": [
+        "2026-03-01",
+        3
+      ],
+      "expected": [
+        "2026-02-27",
+        "2026-02-28",
+        "2026-03-01"
+      ]
+    },
+    {
+      "fn": "buildDateList",
+      "args": [
+        "2024-03-01",
+        3
+      ],
+      "expected": [
+        "2024-02-28",
+        "2024-02-29",
+        "2024-03-01"
+      ]
+    },
+    {
+      "fn": "buildDateList",
+      "args": [
+        "2026-12-28",
+        1
+      ],
+      "expected": [
+        "2026-12-28"
+      ]
+    },
+    {
+      "fn": "buildDateList",
+      "args": [
+        "2026-12-28",
+        0
+      ],
+      "expected": []
+    },
+    {
+      "fn": "buildDateList",
+      "args": [
+        "2026-01-02",
+        5
+      ],
+      "expected": [
+        "2025-12-29",
+        "2025-12-30",
+        "2025-12-31",
+        "2026-01-01",
+        "2026-01-02"
+      ]
+    }
+  ]
+}
