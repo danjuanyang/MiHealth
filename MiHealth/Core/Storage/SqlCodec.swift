@@ -594,24 +594,25 @@ enum SqlCodec {
         guard let existing = existing else {
             return StoredSleepRow(session: incoming, date: incomingDate)
         }
+        let e = existing.session
         let incomingHasStages = incoming.deepMin + incoming.lightMin + incoming.remMin > 0
-        let existingHasStages = existing.deepMin + existing.lightMin + existing.remMin > 0
+        let existingHasStages = e.deepMin + e.lightMin + e.remMin > 0
         let shouldUpdateCore =
             incoming.durationMin > 0
             && (incomingHasStages || !existingHasStages)
-            && (existing.durationMin <= 0
-                || Double(incoming.durationMin) >= Double(existing.durationMin) * 0.85)
+            && (e.durationMin <= 0
+                || Double(incoming.durationMin) >= Double(e.durationMin) * 0.85)
         let shouldUpdateStages = incomingHasStages && shouldUpdateCore
         let date: String
-        if shouldUpdateCore && (incoming.tzOffsetMin != nil || existing.tzOffsetMin == nil) {
+        if shouldUpdateCore && (incoming.tzOffsetMin != nil || e.tzOffsetMin == nil) {
             date = incomingDate
         } else {
             date = existing.date
         }
         let outStartTime = incoming.startTime
-        let outEndTime = shouldUpdateCore ? incoming.endTime : existing.endTime
-        let outInBedStartTs = incoming.inBedStartTs ?? existing.inBedStartTs
-        let outInBedEndTs = incoming.inBedEndTs ?? existing.inBedEndTs
+        let outEndTime = shouldUpdateCore ? incoming.endTime : e.endTime
+        let outInBedStartTs = incoming.inBedStartTs ?? e.inBedStartTs
+        let outInBedEndTs = incoming.inBedEndTs ?? e.inBedEndTs
         let session = SleepSession(
             startTime: outStartTime,
             endTime: outEndTime,
@@ -619,24 +620,24 @@ enum SqlCodec {
             inBedEnd: outInBedEndTs ?? outEndTime,
             inBedStartTs: outInBedStartTs,
             inBedEndTs: outInBedEndTs,
-            durationMin: shouldUpdateCore ? incoming.durationMin : existing.durationMin,
-            deepMin: shouldUpdateStages ? incoming.deepMin : existing.deepMin,
-            lightMin: shouldUpdateStages ? incoming.lightMin : existing.lightMin,
-            remMin: shouldUpdateStages ? incoming.remMin : existing.remMin,
-            awakeMin: shouldUpdateStages ? incoming.awakeMin : existing.awakeMin,
-            efficiency: incoming.efficiency > 0 && (shouldUpdateCore || existing.efficiency <= 0)
+            durationMin: shouldUpdateCore ? incoming.durationMin : e.durationMin,
+            deepMin: shouldUpdateStages ? incoming.deepMin : e.deepMin,
+            lightMin: shouldUpdateStages ? incoming.lightMin : e.lightMin,
+            remMin: shouldUpdateStages ? incoming.remMin : e.remMin,
+            awakeMin: shouldUpdateStages ? incoming.awakeMin : e.awakeMin,
+            efficiency: incoming.efficiency > 0 && (shouldUpdateCore || e.efficiency <= 0)
                 ? incoming.efficiency
-                : existing.efficiency,
-            stages: !incoming.stages.isEmpty && shouldUpdateCore ? incoming.stages : existing.stages,
-            avgHrvMs: incoming.avgHrvMs ?? existing.avgHrvMs,
-            minHrvMs: incoming.minHrvMs ?? existing.minHrvMs,
-            maxHrvMs: incoming.maxHrvMs ?? existing.maxHrvMs,
-            hrvAnalysisTimeSec: incoming.hrvAnalysisTimeSec ?? existing.hrvAnalysisTimeSec,
-            avgHr: incoming.avgHr ?? existing.avgHr,
-            breathRate: incoming.breathRate ?? existing.breathRate,
-            breathQuality: incoming.breathQuality ?? existing.breathQuality,
-            tzIn15Min: incoming.tzIn15Min ?? existing.tzIn15Min,
-            tzOffsetMin: incoming.tzOffsetMin ?? existing.tzOffsetMin
+                : e.efficiency,
+            stages: !incoming.stages.isEmpty && shouldUpdateCore ? incoming.stages : e.stages,
+            avgHrvMs: incoming.avgHrvMs ?? e.avgHrvMs,
+            minHrvMs: incoming.minHrvMs ?? e.minHrvMs,
+            maxHrvMs: incoming.maxHrvMs ?? e.maxHrvMs,
+            hrvAnalysisTimeSec: incoming.hrvAnalysisTimeSec ?? e.hrvAnalysisTimeSec,
+            avgHr: incoming.avgHr ?? e.avgHr,
+            breathRate: incoming.breathRate ?? e.breathRate,
+            breathQuality: incoming.breathQuality ?? e.breathQuality,
+            tzIn15Min: incoming.tzIn15Min ?? e.tzIn15Min,
+            tzOffsetMin: incoming.tzOffsetMin ?? e.tzOffsetMin
         )
         return StoredSleepRow(session: session, date: date)
     }
@@ -655,7 +656,7 @@ enum SqlCodec {
         }
         let e = existing.workout
         let date: String
-        if incoming.tzOffsetMin != nil || existing.tzOffsetMin == nil {
+        if incoming.tzOffsetMin != nil || e.tzOffsetMin == nil {
             date = incomingDate
         } else {
             date = existing.date
