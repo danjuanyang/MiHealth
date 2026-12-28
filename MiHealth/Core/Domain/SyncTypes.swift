@@ -57,7 +57,7 @@ struct StoredWorkoutRow: Equatable {
     var date: String
 }
 
-struct SyncCounts: Equatable {
+struct SyncCounts: Codable, Equatable {
     var heartRate: Int
     var restingHr: Int
     var sleep: Int
@@ -69,11 +69,11 @@ struct SyncCounts: Equatable {
     var hrvSessionsFound: Int
 }
 
-enum SyncStatusKind: String {
+enum SyncStatusKind: String, Codable {
     case idle, syncing, ok, error
 }
 
-struct SyncStatusInfo: Equatable {
+struct SyncStatusInfo: Codable, Equatable {
     var lastSyncAt: Int?
     var lastSyncStatus: SyncStatusKind = .idle
     var lastSyncError: String?
