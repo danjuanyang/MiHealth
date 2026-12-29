@@ -9,6 +9,7 @@ final class MockHealthKitClient: HealthKitClient, @unchecked Sendable {
     var availability: Bool = true
     var authorizedTypes: Set<String> = []
     var authRequestedTypes: Set<HKSampleType>?
+    private(set) var authRequestCount: Int = 0
     private(set) var savedSamples: [HKSample] = []
     var failSaveTypes: Set<String> = []
     /// 授权请求是否抛错（模拟 HKError.authorizationDenied / entitlement 缺失）。
@@ -23,6 +24,7 @@ final class MockHealthKitClient: HealthKitClient, @unchecked Sendable {
     func requestAuthorization(toShare types: Set<HKSampleType>, read: Set<HKObjectType>) async throws {
         lock.lock(); defer { lock.unlock() }
         authRequestedTypes = types
+        authRequestCount += 1
         if let error = requestAuthError { throw error }
     }
 
@@ -44,6 +46,11 @@ final class MockHealthKitClient: HealthKitClient, @unchecked Sendable {
     func authorizedTypeIds() -> Set<String> {
         lock.lock(); defer { lock.unlock() }
         return authorizedTypes
+    }
+
+    func authRequestCountSnapshot() -> Int {
+        lock.lock(); defer { lock.unlock() }
+        return authRequestCount
     }
 
     func samples() -> [HKSample] {
@@ -275,18 +282,86 @@ final class HealthKitServiceTests: XCTestCase {
         await service.export(batch: sampleBatch(), weightKg: 70.0)
         XCTAssertTrue(client.samples().isEmpty)
 
-        // 可用时仅请求一次授权；请求抛错（如 HKError.authorizationDenied）不崩溃。
+        // 可用时请求抛错（如 HKError.authorizationDenied）不崩溃，也不置位以便下次重试。
         client.availability = true
         client.requestAuthError = NSError(domain: HKErrorDomain, code: 2)
         await service.requestAuthorizationIfNeeded()
         XCTAssertNotNil(client.authRequestedTypes)
         XCTAssertEqual(client.authRequestedTypes?.count, 8)
+        XCTAssertEqual(client.authRequestCountSnapshot(), 1)
+        XCTAssertFalse(service.authorizationRequested)
+
+        // 错误消失后重新请求成功：置位，之后不再重复请求。
+        client.requestAuthError = nil
+        await service.requestAuthorizationIfNeeded()
+        XCTAssertEqual(client.authRequestCountSnapshot(), 2)
+        XCTAssertTrue(service.authorizationRequested)
+        await service.requestAuthorizationIfNeeded()
+        XCTAssertEqual(client.authRequestCountSnapshot(), 2)
+
+        // 全新实例（共享 defaults 但从未请求）：请求一次后置位，再次调用不重复请求。
         let secondClient = MockHealthKitClient()
         let sharedDefaults = makeDefaults()
         let second = makeService(client: secondClient, defaults: sharedDefaults)
         await second.requestAuthorizationIfNeeded()
         await second.requestAuthorizationIfNeeded()
         XCTAssertEqual(secondClient.authRequestedTypes?.count, 8)
+        XCTAssertEqual(secondClient.authRequestCountSnapshot(), 1)
         XCTAssertTrue(second.authorizationRequested)
+    }
+
+    // MARK: - 附加：授权状态要求全部 8 个写入类型（M3）
+
+    func test_isAuthorized_requiresAllShareTypes() {
+        let client = MockHealthKitClient()
+        client.availability = true
+        let service = makeService(client: client)
+
+        // 仅授权 1 个类型（心率）：不再视为已授权。
+        client.authorizedTypes = [HealthKitService.heartRateType.identifier]
+        XCTAssertFalse(service.isAuthorized)
+
+        // 全部 8 个类型授权：已授权。
+        client.authorizedTypes = allAuthorized
+        XCTAssertTrue(service.isAuthorized)
+        XCTAssertEqual(allAuthorized.count, HealthKitService.shareTypes.count)
+
+        // 缺少任一个类型（如体重）：未授权。
+        client.authorizedTypes.remove(HealthKitService.bodyMassType.identifier)
+        XCTAssertFalse(service.isAuthorized)
+
+        // 设备不可用：即使全部授权也为 false。
+        client.authorizedTypes = allAuthorized
+        client.availability = false
+        XCTAssertFalse(service.isAuthorized)
+    }
+
+    // MARK: - 附加：体重 syncIdentifier 稳定、不随同步时间变化（M2）
+
+    func test_weight_usesStableSyncIdentifier_acrossExports() async {
+        let client = MockHealthKitClient()
+        client.authorizedTypes = [HealthKitService.bodyMassType.identifier]
+        let service = makeService(client: client)
+
+        let t1 = Date(timeIntervalSince1970: 1_765_100_000)
+        let t2 = Date(timeIntervalSince1970: 1_765_103_600)
+        await service.export(batch: sampleBatch(), weightKg: 70.5, now: t1)
+        await service.export(batch: sampleBatch(), weightKg: 71.0, now: t2)
+
+        let weights = client.samples(of: HealthKitService.bodyMassType).compactMap { $0 as? HKQuantitySample }
+        XCTAssertEqual(weights.count, 2)
+        let id1 = weights[0].metadata?[HKMetadataKeySyncIdentifier] as? String
+        let id2 = weights[1].metadata?[HKMetadataKeySyncIdentifier] as? String
+        XCTAssertEqual(id1, "mihealth-weight-profile")
+        XCTAssertEqual(id2, "mihealth-weight-profile")
+        XCTAssertEqual(id1, id2)
+        // 版本保持 1（同 identifier + version 由 Apple 健康覆盖更新同一条体重样本）。
+        XCTAssertEqual((weights[0].metadata?[HKMetadataKeySyncVersion] as? NSNumber)?.intValue, 1)
+        XCTAssertEqual((weights[1].metadata?[HKMetadataKeySyncVersion] as? NSNumber)?.intValue, 1)
+        // start/end 仍使用传入的 now。
+        XCTAssertEqual(weights[0].startDate, t1)
+        XCTAssertEqual(weights[0].endDate, t1)
+        XCTAssertEqual(weights[1].startDate, t2)
+        XCTAssertEqual(weights[1].endDate, t2)
     }
 }

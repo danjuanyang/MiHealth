@@ -77,10 +77,10 @@ final class HealthKitService: ObservableObject {
     /// 健康数据是否可用（模拟器 / iPad 部分场景为 false；不可用时设置页可显示说明）。
     var isHealthDataAvailable: Bool { client.isHealthDataAvailable }
 
-    /// 只读授权状态：设备支持健康数据且心率类型已获写入授权时为 true（设置页展示用）。
+    /// 只读授权状态：设备支持健康数据且全部 8 个写入类型均已获写入授权时为 true（设置页展示用）。
     var isAuthorized: Bool {
         client.isHealthDataAvailable
-            && client.authorizationStatus(for: Self.heartRateType) == .sharingAuthorized
+            && Self.shareTypes.allSatisfy { client.authorizationStatus(for: $0) == .sharingAuthorized }
     }
 
     /// 上次导出统计（每类写入条数，便于调试与测试断言）。
@@ -116,15 +116,16 @@ final class HealthKitService: ObservableObject {
 
     // MARK: - 授权
 
-    /// 若开启且从未请求过授权，则请求写入授权（`read` 为空）；不可用 / 失败静默忽略。
+    /// 若开启且从未成功请求过授权，则请求写入授权（`read` 为空）；不可用 / 失败静默忽略。
+    /// 仅在请求未抛错时置位 `authorizationRequested`，失败后允许下次（重新开启 / 启动）重试。
     func requestAuthorizationIfNeeded() async {
         guard isEnabled, client.isHealthDataAvailable else { return }
         if authorizationRequested { return }
-        authorizationRequested = true
         do {
             try await client.requestAuthorization(toShare: Self.shareTypes, read: [])
+            authorizationRequested = true
         } catch {
-            // 未授权 / entitlement 缺失 / HKError：静默跳过，不崩溃。
+            // 未授权 / entitlement 缺失 / HKError：静默跳过，不崩溃，也不置位以便重试。
         }
     }
 
@@ -315,7 +316,9 @@ final class HealthKitService: ObservableObject {
                 start: now,
                 end: now,
                 metadata: [
-                    HKMetadataKeySyncIdentifier: "mihealth-weight-\(Int(now.timeIntervalSince1970))",
+                    // 稳定 syncIdentifier：同一 identifier + version 的保存由 Apple 健康覆盖更新同一体重样本，
+                    // 避免每次同步按时间戳累积重复体重记录。
+                    HKMetadataKeySyncIdentifier: "mihealth-weight-profile",
                     HKMetadataKeySyncVersion: 1,
                 ]
             )
