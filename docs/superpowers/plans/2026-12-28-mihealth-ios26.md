@@ -1184,9 +1184,11 @@ struct HealthReport: Codable, Equatable {
     var targetDate: String; var generatedAt: Int; var isWeekly: Bool
     var recoveryScore: Int?; var recoveryZone: String
     var hrvMs: Double?; var restingHr: Int?; var sleepScore: Int?; var sleepDurationMin: Int
+    var sleepNeedMin: Int?                                   // 个人睡眠需求（日 / 周均；无睡眠数据为 nil）
     var spo2Avg: Double?; var steps: Int; var activeCalories: Double; var strainPct: Double; var stressAvg: Double?
     var healthStatus: String; var healthSignals: [HealthSignalSummary]
     var trainingLoadStatus: String; var acwr: Double?; var vo2Max: Double?; var fitnessAge: Int?
+    var hrvStatus: String?; var hrvDeltaPct: Double?         // HRV 7 日状态（原始状态串）与相对基线偏差百分比
     var comparisonRows: [ComparisonReportRow]; var highlights: [String]
 }
 struct HealthSignalSummary: Codable, Equatable { var key: String; var severity: String; var value: Double?; var zScore: Double? }
@@ -1195,11 +1197,11 @@ enum ReportService {
     static func buildDailyReport(overview: DailyOverview, comparison: PeriodComparisonResult, hrvStatus: HrvStatusResult?, generatedAt: Int) -> HealthReport
     static func buildWeeklyReport(days: [DailyOverview], trends: TrendsResponse, generatedAt: Int) -> HealthReport
     static func highlights(for report: HealthReport) -> [String]   // 中文要点：如「恢复度 82（绿区）」...
-    @MainActor static func renderPDF(report: HealthReport, highlights: [String]) -> Data?   // UIGraphicsPDFRenderer 绘制标题、指标表、要点
+    static func renderPDF(report: HealthReport, highlights: [String]) async -> Data?   // 后台队列调用 UIGraphicsPDFRenderer 绘制标题、指标表、要点
 }
 ```
 
-`highlights` 规则：恢复区间、异常雷达状态、睡眠是否达标、HRV 偏差、负荷/ACWR 状态、VO₂max/体能年龄（若有）。PDF 用 `UIGraphicsPDFRenderer`（A4 595x842pt）绘制多页；中文文本 `NSAttributedString` 绘制。`ReportServiceTests`：用固定 `DailyOverview`/`PeriodComparisonResult` 构造报告，断言 `highlights` 非空且含关键中文、`renderPDF` 产出 `Data` 以 `%PDF` 开头且长度 > 0。
+`highlights` 规则：恢复区间、异常雷达状态、睡眠是否达标（按个人睡眠需求 `sleepNeedMin` 动态判定，缺省回退默认需求）、HRV 偏差、HRV 7 日状态（平衡 / 偏低 / 偏高等）、负荷/ACWR 状态、VO₂max/体能年龄（若有）；周报的异常雷达取一周内最差 `healthStatus` 与各信号最差严重级（同级取较晚日期），睡眠需求取有睡眠日期的均值。PDF 用 `UIGraphicsPDFRenderer`（A4 595x842pt）在后台队列绘制多页；中文文本 `NSAttributedString` 绘制。`ReportServiceTests`：用固定 `DailyOverview`/`PeriodComparisonResult` 构造报告，断言 `highlights` 非空且含关键中文、`renderPDF` 产出 `Data` 以 `%PDF` 开头且长度 > 0。
 
 - [ ] **步骤 2：`ReportView` + `ReportViewModel`**
 
@@ -1263,3 +1265,17 @@ git commit -m "docs: 开发说明、侧载指南与收尾修复"
 | 设置页、登录/OTP 界面 | 17 |
 | 报告与 PDF | 18 |
 | 文档与全量验证 | 19 |
+
+---
+
+## 修订记录（最终审查修复）
+
+- **前台回到活跃增量同步（I1）**：`MiHealthApp` 监听 `scenePhase == .active`，调用 `AppContainer.foregroundDidBecomeActive()`（先重排后台刷新，再 `scheduledSyncIfDue()`）；到期判定与后台任务共用 `SyncPolicy.isScheduledSyncDue`（最小间隔 5 分钟，同一时刻只跑一次同步）。
+- **后台刷新调度生命周期（I2 / I10 / M11）**：`scheduleNext` 为幂等提交（间隔 0 时取消请求），在启动、登录成功、修改同步间隔、前台回到活跃、同步完成、后台任务结束或过期时调用；后台任务过期时取消进行中的同步并重排下一次；同步间隔保存失败时回退 UI 到已持久化值。
+- **分析缓存小时桶（I9）**：`AppContainer` 的 `buildDailyOverview` / `buildTrends` 在查询日期为今日时缓存键追加当前小时桶（配合可注入 `now` 时钟），避免跨小时 / 跨天命中旧结果；`AnalyticsCache` 仍按 `dataVersion` 失效。
+- **异步分析离开主线程（I6 / M9）**：`buildDailyOverviewAsync` / `buildTrendsAsync` 在后台队列执行计算；`ReportService.renderPDF` 改为 `async` 并在后台队列渲染 PDF。
+- **数据版本传播与界面刷新（I7 / I8 / I11 / M6）**：`SyncManager.$dataVersion` 转发到 `AppContainer.objectWillChange`，今日 / 趋势 / 活动 / 报告视图在 `dataVersion` 变化时重新加载；今日 / 活动 / 报告 ViewModel 增加请求代数与日期守卫，报告切换日期时清理旧显示状态。
+- **清空健康指标重置游标（I3）**：`clearHealthMetricsAndResetCursor()` 在清空 8 张健康指标表后同时保存空同步状态并清除 `last_mi_user_id`，下次同步重新拉取历史（保留个人资料与登录状态）。
+- **报告与通知（I4 / I5 / M7 / M8 / M1）**：`HealthReport` 增加 `sleepNeedMin`、`hrvStatus`、`hrvDeltaPct`；要点按个人睡眠需求与 HRV 7 日状态生成；周报聚合最差雷达状态 / 信号；通知失败与健康去重键相互独立，失败键为错误文本哈希。
+- **Apple 健康（M2 / M3）**：8 类写入权限全部授予才视为已授权，授权请求失败不置位；体重样本使用稳定 `HKMetadataKeySyncIdentifier`；集成页增加「去系统设置」入口。
+- **Info.plist（M14）**：`UIApplicationSupportsMultipleScenes` 设为 `false`（仅 iPhone 单窗口）。
