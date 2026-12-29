@@ -107,7 +107,7 @@ final class BackgroundSyncTests: XCTestCase {
         // submit 抛错（模拟器/配额）静默忽略。
         patch.syncIntervalMinutes = 60
         _ = try store.saveUserProfile(patch)
-        scheduler.submitError = NSError(domain: BGTaskSchedulerErrorDomain, code: 1)
+        scheduler.submitError = NSError(domain: BGTaskScheduler.errorDomain, code: 1)
         bg.scheduleNext(earliest: nil)
         XCTAssertEqual(scheduler.submittedRequests.count, submittedBefore)
     }
