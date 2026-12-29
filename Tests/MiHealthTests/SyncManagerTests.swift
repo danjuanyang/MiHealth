@@ -543,7 +543,9 @@ final class SyncManagerTests: XCTestCase {
         let fixedNow = Int(Date().timeIntervalSince1970)
         let tz = "Asia/Taipei"
         let today = TimeUtil.formatDateInTz(fixedNow, timeZone: tz)
-        let workoutStart = fixedNow - 2 * 86_400 // 户外跑步在 2 天前（计入 forecast 窗口）
+        // 对齐到整点：hourTs == workoutStart，最近小时样本必为 21.5/60（避免半小时后取到 +1h 样本）。
+        let baseHour = (fixedNow / 3600) * 3600
+        let workoutStart = baseHour - 48 * 3600 // 户外跑步在 2 天前（计入 forecast 窗口）
         let tzOffsetMin = 480
         let workout = WorkoutRecord(
             startTime: workoutStart, endTime: workoutStart + 1800,
@@ -579,7 +581,7 @@ final class SyncManagerTests: XCTestCase {
         manager.weatherHttpGetJson = { _, _ in
             _ = weatherCalls.next()
             // 返回覆盖该运动时间附近的逐小时样本。
-            let hourTs = Double(workoutStart - workoutStart % 3600)
+            let hourTs = Double(workoutStart) // workoutStart 已对齐整点
             return [
                 "hourly": [
                     "time": [hourTs, hourTs + 3600] as [Any],
