@@ -17,6 +17,8 @@ final class ActivityViewModel: ObservableObject {
 
     private let now: () -> Int
     let timeZone: String
+    /// 请求代次：每次 `load` 递增，过期请求不写状态也不清 `loading`。
+    private var loadGeneration = 0
 
     init(
         now: @escaping () -> Int = { Int(Date().timeIntervalSince1970) },
@@ -54,12 +56,14 @@ final class ActivityViewModel: ObservableObject {
     }
 
     /// 加载最近 90 天运动与 90 天训练负荷。
+    /// 并发保护：仅最新一次请求（代次一致）写状态并清除 `loading`，过期请求直接返回。
     func load(container: AppContainer) async {
-        loading = true
-        defer { loading = false }
-
+        loadGeneration += 1
+        let gen = loadGeneration
         let today = todayInTz
-        let start = rangeStartDate
+        let start = TimeUtil.shiftIsoDate(today, -Self.lookbackDays)
+        loading = true
+
         let rows = container.store.getWorkoutsByDateRange(start, today)
         let deduped = Dedupe.dedupeStoredWorkouts(rows)
         let summaries = deduped.map { WorkoutSummary(from: $0) }
@@ -85,19 +89,26 @@ final class ActivityViewModel: ObservableObject {
         }
 
         let trends = await container.buildTrends(days: 90, endDate: today)
+        guard gen == loadGeneration else { return }
         trainingLoad = trends.trainingLoad
         // 用趋势响应中已补全的 SpO2 / 单次 VO₂ / 热应激字段逐字段合并到原始摘要，
         // 保留原始存储行的 workout（含天气字段）：`scopeWorkoutsWeatherToProfile` 在未开启
         // 天气补偿（默认 weatherHeatAdjust=false）时会把 enriched 摘要的天气字段清空。
         if !trends.workouts.isEmpty {
-            var enriched: [Int: WorkoutSummary] = [:]
-            for w in trends.workouts { enriched[w.workout.startTime] = w }
+            var enriched: [String: WorkoutSummary] = [:]
+            for w in trends.workouts { enriched[Self.enrichedKey(for: w.workout)] = w }
             workouts = sorted.map { base in
-                guard let e = enriched[base.workout.startTime] else { return base }
+                guard let e = enriched[Self.enrichedKey(for: base.workout)] else { return base }
                 return Self.merge(base: base, enriched: e)
             }
         }
         errorMessage = nil
+        loading = false
+    }
+
+    /// 趋势摘要与存储行的复合合并键：`startTime|sportKey`，避免相同 startTime 的不同运动类型 / 跨时区错配。
+    nonisolated static func enrichedKey(for workout: WorkoutRecord) -> String {
+        "\(workout.startTime)|\(workout.sportKey)"
     }
 
     /// 逐字段合并 enriched 摘要：只覆盖 SpO2 / 单次 VO₂ / 热应激；原始天气字段与 workout 始终保留。

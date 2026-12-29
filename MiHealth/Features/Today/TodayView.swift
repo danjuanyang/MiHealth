@@ -1,4 +1,5 @@
 import SwiftUI
+import Combine
 
 /// 今日页：日期切换 + 每日总览的 Liquid Glass 卡片列表。
 struct TodayView: View {
@@ -26,6 +27,10 @@ struct TodayView: View {
                 await viewModel.syncAndLoad(container: container)
             }
             .onChange(of: viewModel.selectedDate) { _, _ in
+                Task { await viewModel.load(container: container) }
+            }
+            // 数据版本变化（同步完成 / 清库 / 设置修改）时自动重新加载，避免展示过期数据。
+            .onReceive(container.syncManager.$dataVersion.dropFirst()) { _ in
                 Task { await viewModel.load(container: container) }
             }
             .sheet(isPresented: $showReport) {

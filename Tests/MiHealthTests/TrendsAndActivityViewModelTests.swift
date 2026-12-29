@@ -423,6 +423,33 @@ final class TrendsAndActivityViewModelTests: XCTestCase {
         XCTAssertEqual(vm.workouts.first?.date, "2026-06-14")
     }
 
+    // MARK: - 3b. 复合合并键与过期保护（M6）
+
+    func test_activity_enrichedKey_includesSportKey() {
+        let running = makeWorkout(localDate: "2026-06-14", hour: 8, sportKey: "outdoor_running", category: "running")
+        let cycling = makeWorkout(localDate: "2026-06-14", hour: 8, sportKey: "outdoor_cycling", category: "cycling")
+        // 相同 startTime、不同 sportKey → 键不同，避免趋势 enriched 摘要串到另一项。
+        XCTAssertEqual(running.startTime, cycling.startTime)
+        XCTAssertEqual(
+            ActivityViewModel.enrichedKey(for: running),
+            "\(running.startTime)|outdoor_running"
+        )
+        XCTAssertEqual(
+            ActivityViewModel.enrichedKey(for: cycling),
+            "\(cycling.startTime)|outdoor_cycling"
+        )
+        XCTAssertNotEqual(
+            ActivityViewModel.enrichedKey(for: running),
+            ActivityViewModel.enrichedKey(for: cycling)
+        )
+        // 相同 sportKey、不同 startTime → 键不同。
+        let later = makeWorkout(localDate: "2026-06-14", hour: 9, sportKey: "outdoor_running", category: "running")
+        XCTAssertNotEqual(
+            ActivityViewModel.enrichedKey(for: running),
+            ActivityViewModel.enrichedKey(for: later)
+        )
+    }
+
     // MARK: - 4. WorkoutFormat
 
     func test_workoutFormat_helpers() {

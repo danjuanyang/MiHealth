@@ -1,5 +1,6 @@
 import SwiftUI
 import Foundation
+import Combine
 
 /// 趋势页：范围分段选择 + 指标卡片网格（小折线 + 最新值 + 变化）+ 心肺适能 + 压力×HRV 关联
 /// + 训练负荷 + 多期对比。
@@ -26,6 +27,10 @@ struct TrendsView: View {
             }
             .refreshable {
                 await viewModel.refresh(container: container)
+            }
+            // 数据版本变化（同步完成 / 清库 / 设置修改）时自动重新加载。
+            .onReceive(container.syncManager.$dataVersion.dropFirst()) { _ in
+                Task { await viewModel.load(container: container) }
             }
         }
     }

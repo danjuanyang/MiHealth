@@ -531,7 +531,7 @@ func buildTrends(
     ))
 }
 
-/// 异步版本（`buildTrendsAsync`）：同步读取在后台任务中执行。
+/// 异步版本（`buildTrendsAsync`）：同步读取与计算切到全局并发队列的后台线程执行，不阻塞主线程。
 func buildTrendsAsync(
     db: PulseDataReader,
     days: Double,
@@ -539,5 +539,7 @@ func buildTrendsAsync(
     timeZone: String = "Asia/Taipei",
     nowSec: Int? = nil
 ) async -> TrendsResponse {
-    buildTrends(db: db, days: days, endDate: endDate, timeZone: timeZone, nowSec: nowSec)
+    await runAnalyticsOnBackgroundQueue {
+        buildTrends(db: db, days: days, endDate: endDate, timeZone: timeZone, nowSec: nowSec)
+    }
 }

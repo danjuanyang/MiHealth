@@ -1,4 +1,5 @@
 import SwiftUI
+import Combine
 import UIKit
 
 /// 分析报告页：日期 / 日报周报切换 + 要点摘要 + 核心指标 + 多期对比 + 异常雷达 + 预览图 + PDF 分享导出。
@@ -30,6 +31,10 @@ struct ReportView: View {
                 Task { await viewModel.load(container: container) }
             }
             .onChange(of: viewModel.isWeekly) { _, _ in
+                Task { await viewModel.load(container: container) }
+            }
+            // 数据版本变化（同步完成 / 清库 / 设置修改）时重新生成报告。
+            .onReceive(container.syncManager.$dataVersion.dropFirst()) { _ in
                 Task { await viewModel.load(container: container) }
             }
         }
@@ -120,6 +125,11 @@ struct ReportView: View {
     @ViewBuilder
     private var content: some View {
         if let report = viewModel.report {
+            // 同键刷新（如 dataVersion 变化）保留旧报告，同时提示正在重新生成。
+            if viewModel.loading {
+                ProgressView()
+                    .padding(.top, 8)
+            }
             if let message = viewModel.errorMessage {
                 Text(message)
                     .font(.caption)

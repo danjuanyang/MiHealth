@@ -1,5 +1,6 @@
 import SwiftUI
 import Foundation
+import Combine
 
 /// 活动页：本周训练负荷 + 分类筛选 chips + 最近 90 天运动列表（点击进入详情）。
 struct ActivityView: View {
@@ -24,6 +25,10 @@ struct ActivityView: View {
             }
             .refreshable {
                 await viewModel.load(container: container)
+            }
+            // 数据版本变化（同步完成 / 清库 / 设置修改）时自动重新加载。
+            .onReceive(container.syncManager.$dataVersion.dropFirst()) { _ in
+                Task { await viewModel.load(container: container) }
             }
         }
     }

@@ -16,6 +16,8 @@ final class TodayViewModel: ObservableObject {
 
     private let now: () -> Int
     let timeZone: String
+    /// 请求代次：每次 `load` 递增，过期请求不写状态也不清 `loading`。
+    private var loadGeneration = 0
 
     init(
         now: @escaping () -> Int = { Int(Date().timeIntervalSince1970) },
@@ -83,27 +85,34 @@ final class TodayViewModel: ObservableObject {
     }
 
     /// 加载当前所选日期的每日总览与 7 日趋势；非法日期设置中文错误提示。
+    /// 并发保护：仅最新一次请求（代次与 `selectedDate` 均一致）写状态并清除 `loading`；
+    /// 过期请求直接返回，不动 `loading` 与其他状态（此时更新的请求正在运行）。
     /// `AppContainer.buildDailyOverview` / `buildTrends` 均不抛错，因此本方法也不抛错。
     func load(container: AppContainer) async {
+        loadGeneration += 1
+        let gen = loadGeneration
+        let requestedDate = selectedDate
         loading = true
-        defer { loading = false }
 
-        guard Self.isValidIsoDate(selectedDate) else {
+        guard Self.isValidIsoDate(requestedDate) else {
             overview = nil
             comparison = nil
             hrvStatus = nil
             stressHrvCorrelation = nil
             errorMessage = "日期格式无效，请选择 YYYY-MM-DD 格式的日期"
+            loading = false
             return
         }
 
-        let ov = await container.buildDailyOverview(for: selectedDate)
-        let trends = await container.buildTrends(days: 7, endDate: selectedDate)
+        let ov = await container.buildDailyOverview(for: requestedDate)
+        let trends = await container.buildTrends(days: 7, endDate: requestedDate)
+        guard gen == loadGeneration, requestedDate == selectedDate else { return }
         overview = ov
         comparison = trends.periodComparison
         hrvStatus = trends.hrvStatus
         stressHrvCorrelation = trends.stressHrvCorrelation
         errorMessage = nil
+        loading = false
     }
 
     /// 下拉刷新 / 同步按钮：先触发手动同步，再重新加载所选日期。

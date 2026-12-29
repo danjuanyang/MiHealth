@@ -454,12 +454,25 @@ func buildDailyOverview(
     ))
 }
 
-/// 异步版本（`buildDailyOverviewAsync`）：同步读取在后台任务中执行，避免阻塞主线程。
+/// 在全局并发队列（userInitiated）执行同步工作并桥接为 async，避免阻塞主线程。
+/// `buildDailyOverviewAsync` / `buildTrendsAsync` 共用；`work` 只应访问线程安全的读取端口（GRDB
+/// `DatabaseQueue` 读取线程安全）或纯计算，不得触碰 `@MainActor` 状态。
+func runAnalyticsOnBackgroundQueue<T>(_ work: @escaping () -> T) async -> T {
+    await withCheckedContinuation { continuation in
+        DispatchQueue.global(qos: .userInitiated).async {
+            continuation.resume(returning: work())
+        }
+    }
+}
+
+/// 异步版本（`buildDailyOverviewAsync`）：同步读取与计算切到全局并发队列的后台线程执行，不阻塞主线程。
 func buildDailyOverviewAsync(
     db: PulseDataReader,
     targetDate: String,
     timeZone: String,
     nowSec: Int? = nil
 ) async -> DailyOverview {
-    buildDailyOverview(db: db, targetDate: targetDate, timeZone: timeZone, nowSec: nowSec)
+    await runAnalyticsOnBackgroundQueue {
+        buildDailyOverview(db: db, targetDate: targetDate, timeZone: timeZone, nowSec: nowSec)
+    }
 }

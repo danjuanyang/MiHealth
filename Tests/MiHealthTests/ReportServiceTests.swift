@@ -131,12 +131,15 @@ final class ReportServiceTests: XCTestCase {
         recoveryZone: String = "green",
         hrvMs: Double? = 60,
         sleepDurationMin: Int = 450,
+        sleepNeedMin: Int? = 450,
         healthStatus: String = "normal",
         healthSignals: [HealthSignalSummary] = [],
         trainingLoadStatus: String = "productive",
         acwr: Double? = 1.12,
         vo2Max: Double? = 48.5,
         fitnessAge: Int? = 28,
+        hrvStatus: String? = nil,
+        hrvDeltaPct: Double? = nil,
         highlights: [String] = []
     ) -> HealthReport {
         HealthReport(
@@ -149,6 +152,7 @@ final class ReportServiceTests: XCTestCase {
             restingHr: 52,
             sleepScore: 86,
             sleepDurationMin: sleepDurationMin,
+            sleepNeedMin: sleepNeedMin,
             spo2Avg: 97.0,
             steps: 8500,
             activeCalories: 420,
@@ -160,6 +164,8 @@ final class ReportServiceTests: XCTestCase {
             acwr: acwr,
             vo2Max: vo2Max,
             fitnessAge: fitnessAge,
+            hrvStatus: hrvStatus,
+            hrvDeltaPct: hrvDeltaPct,
             comparisonRows: [],
             highlights: highlights
         )
@@ -184,7 +190,7 @@ final class ReportServiceTests: XCTestCase {
 
     // MARK: - 1. 空库日报：pending + 校准中，仍生成要点与 PDF
 
-    func test_dailyReport_emptyStore_pendingAndCalibrating() throws {
+    func test_dailyReport_emptyStore_pendingAndCalibrating() async throws {
         let store = try makeEmptyStore()
         let overview = buildDailyOverview(db: store, targetDate: date, timeZone: tz, nowSec: fixedNow)
         let trends = buildTrends(db: store, days: 30, endDate: date, timeZone: tz, nowSec: fixedNow)
@@ -213,13 +219,13 @@ final class ReportServiceTests: XCTestCase {
         XCTAssertTrue(joined.contains("夜间 HRV：暂无数据"), joined)
         XCTAssertTrue(joined.contains("训练负荷：校准中"), joined)
 
-        let pdf = ReportService.renderPDF(report: report, highlights: report.highlights)
+        let pdf = await ReportService.renderPDF(report: report, highlights: report.highlights)
         assertValidPDF(pdf)
     }
 
     // MARK: - 2. 有数据日报：字段映射、要点与 PDF
 
-    func test_dailyReport_withData_fieldsHighlightsAndPDF() throws {
+    func test_dailyReport_withData_fieldsHighlightsAndPDF() async throws {
         let store = try makePopulatedStore()
         let overview = buildDailyOverview(db: store, targetDate: date, timeZone: tz, nowSec: fixedNow)
         let trends = buildTrends(db: store, days: 30, endDate: date, timeZone: tz, nowSec: fixedNow)
@@ -276,13 +282,13 @@ final class ReportServiceTests: XCTestCase {
         XCTAssertTrue(report.highlights.first?.contains("恢复度") == true)
 
         // PDF。
-        let pdf = ReportService.renderPDF(report: report, highlights: report.highlights)
+        let pdf = await ReportService.renderPDF(report: report, highlights: report.highlights)
         assertValidPDF(pdf)
     }
 
     // MARK: - 3. 周报聚合
 
-    func test_weeklyReport_aggregatesAndHighlights() throws {
+    func test_weeklyReport_aggregatesAndHighlights() async throws {
         let store = try makePopulatedStore()
         let overview = buildDailyOverview(db: store, targetDate: date, timeZone: tz, nowSec: fixedNow)
         let trends = buildTrends(db: store, days: 7, endDate: date, timeZone: tz, nowSec: fixedNow)
@@ -313,7 +319,7 @@ final class ReportServiceTests: XCTestCase {
         XCTAssertTrue(joined.contains("睡眠"), joined)
         XCTAssertTrue(joined.contains("训练负荷"), joined)
 
-        let pdf = ReportService.renderPDF(report: report, highlights: report.highlights)
+        let pdf = await ReportService.renderPDF(report: report, highlights: report.highlights)
         assertValidPDF(pdf)
     }
 
@@ -377,6 +383,177 @@ final class ReportServiceTests: XCTestCase {
             generatedAt: fixedNow
         )
         XCTAssertEqual(noneReport.strainPct, 0, accuracy: 1e-6)
+    }
+
+    // MARK: - 3b. 周报聚合：健康雷达状态 / 信号取一周最严重，睡眠需求取有效日均值（M7/M8/I4）
+
+    /// 构造带指定健康雷达状态与信号的 `DailyOverview`（基于真实概览复制，避免手写全部字段）。
+    private func dayOverview(
+        _ base: DailyOverview,
+        healthStatus: HealthMonitorStatus,
+        signals: [HealthMonitorSignal]
+    ) -> DailyOverview {
+        var copy = base
+        let flagged = signals.filter { $0.severity == .elevated || $0.severity == .alert }.count
+        copy.healthMonitor = HealthMonitorResult(
+            status: healthStatus,
+            flaggedCount: flagged,
+            signals: signals,
+            reasonCodes: [],
+            recommendRest: healthStatus == .alert
+        )
+        return copy
+    }
+
+    private func makeSignal(
+        _ key: HealthSignalKey,
+        _ severity: HealthSignalSeverity,
+        value: Double?
+    ) -> HealthMonitorSignal {
+        HealthMonitorSignal(
+            key: key, severity: severity, value: value,
+            baselineMean: nil, zScore: value.map { _ in 0.0 }, delta: nil
+        )
+    }
+
+    func test_weeklyReport_healthStatus_takesWorstAcrossDays() throws {
+        let store = try makePopulatedStore()
+        let base = buildDailyOverview(db: store, targetDate: date, timeZone: tz, nowSec: fixedNow)
+        let trends = buildTrends(db: store, days: 7, endDate: date, timeZone: tz, nowSec: fixedNow)
+        let signals: [HealthMonitorSignal] = [
+            makeSignal(.rhr, .normal, value: 52),
+            makeSignal(.spo2, .normal, value: 97),
+        ]
+
+        // alert + watch + normal → alert。
+        let mixed = [
+            dayOverview(base, healthStatus: .normal, signals: signals),
+            dayOverview(base, healthStatus: .alert, signals: signals),
+            dayOverview(base, healthStatus: .watch, signals: signals),
+        ]
+        let mixedReport = ReportService.buildWeeklyReport(days: mixed, trends: trends, generatedAt: fixedNow)
+        XCTAssertEqual(mixedReport.healthStatus, "alert")
+        XCTAssertEqual(mixedReport.healthSignals.count, 2)
+
+        // watch + normal + normal → watch（不再仅取最后一天）。
+        let watch = [
+            dayOverview(base, healthStatus: .watch, signals: signals),
+            dayOverview(base, healthStatus: .normal, signals: signals),
+            dayOverview(base, healthStatus: .normal, signals: signals),
+        ]
+        XCTAssertEqual(
+            ReportService.buildWeeklyReport(days: watch, trends: trends, generatedAt: fixedNow).healthStatus,
+            "watch"
+        )
+
+        // 全 normal → normal；空 days → calibrating。
+        let allNormal = [
+            dayOverview(base, healthStatus: .normal, signals: signals),
+            dayOverview(base, healthStatus: .normal, signals: signals),
+        ]
+        XCTAssertEqual(
+            ReportService.buildWeeklyReport(days: allNormal, trends: trends, generatedAt: fixedNow).healthStatus,
+            "normal"
+        )
+        XCTAssertEqual(ReportService.worstHealthStatus([]), "calibrating")
+        XCTAssertEqual(ReportService.worstHealthStatus([.calibrating, .normal, .calibrating]), "normal")
+        XCTAssertEqual(ReportService.worstHealthStatus([.normal, .watch, .alert, .watch]), "alert")
+    }
+
+    func test_weeklyReport_healthSignals_takesWorstPerKey_laterDayOnTie() throws {
+        let store = try makePopulatedStore()
+        let base = buildDailyOverview(db: store, targetDate: date, timeZone: tz, nowSec: fixedNow)
+        let trends = buildTrends(db: store, days: 7, endDate: date, timeZone: tz, nowSec: fixedNow)
+
+        // 第 1 天 rhr alert、hrv normal、spo2 无数据、breath no_data；
+        // 第 2 天 rhr normal（不应覆盖更严重的 alert）、hrv elevated、spo2 normal（覆盖 no_data）、breath elevated；
+        // 第 3 天 rhr elevated（仍不敌 alert）、hrv alert（覆盖 elevated）、spo2 normal（同级取较晚日期的 97.5）、breath no_data。
+        let day1 = dayOverview(base, healthStatus: .alert, signals: [
+            makeSignal(.rhr, .alert, value: 80),
+            makeSignal(.hrv, .normal, value: 55),
+            makeSignal(.spo2, .noData, value: nil),
+            makeSignal(.breathRate, .noData, value: nil),
+        ])
+        let day2 = dayOverview(base, healthStatus: .watch, signals: [
+            makeSignal(.rhr, .normal, value: 60),
+            makeSignal(.hrv, .elevated, value: 48),
+            makeSignal(.spo2, .normal, value: 97),
+            makeSignal(.breathRate, .elevated, value: 18.5),
+        ])
+        let day3 = dayOverview(base, healthStatus: .watch, signals: [
+            makeSignal(.rhr, .elevated, value: 70),
+            makeSignal(.hrv, .alert, value: 32),
+            makeSignal(.spo2, .normal, value: 97.5),
+            makeSignal(.breathRate, .noData, value: nil),
+        ])
+
+        let report = ReportService.buildWeeklyReport(days: [day1, day2, day3], trends: trends, generatedAt: fixedNow)
+        XCTAssertEqual(report.healthSignals.map { $0.key }, ["rhr", "hrv", "spo2", "breath_rate"])
+        XCTAssertEqual(report.healthSignals.map { $0.severity }, ["alert", "alert", "normal", "elevated"])
+        // 同级取较晚日期的值。
+        XCTAssertEqual(report.healthSignals[0].value ?? 0, 80, accuracy: 1e-6)   // rhr：第 1 天 alert 保留
+        XCTAssertEqual(report.healthSignals[1].value ?? 0, 32, accuracy: 1e-6)   // hrv：第 3 天 alert
+        XCTAssertEqual(report.healthSignals[2].value ?? 0, 97.5, accuracy: 1e-6) // spo2：第 3 天 normal 覆盖第 2 天
+        XCTAssertEqual(report.healthSignals[3].value ?? 0, 18.5, accuracy: 1e-6) // breath：第 2 天 elevated 保留
+
+        // 直接调用帮助函数：空 days → []；单日与当日信号一致。
+        XCTAssertTrue(ReportService.weeklyHealthSignals([]).isEmpty)
+        let single = ReportService.weeklyHealthSignals([day1])
+        XCTAssertEqual(single.map { $0.severity }, ["alert", "normal", "no_data", "no_data"])
+        // 缺少某信号 key 时仅输出出现过的 key，且保持固定顺序。
+        let sparseDay = dayOverview(base, healthStatus: .normal, signals: [
+            makeSignal(.breathRate, .elevated, value: 18),
+            makeSignal(.rhr, .normal, value: 60),
+        ])
+        XCTAssertEqual(
+            ReportService.weeklyHealthSignals([sparseDay]).map { $0.key },
+            ["rhr", "breath_rate"]
+        )
+    }
+
+    func test_weeklyReport_sleepNeedMin_averagesOnlyDaysWithSleep() throws {
+        let store = try makePopulatedStore()
+        let base = buildDailyOverview(db: store, targetDate: date, timeZone: tz, nowSec: fixedNow)
+        let trends = buildTrends(db: store, days: 7, endDate: date, timeZone: tz, nowSec: fixedNow)
+        XCTAssertGreaterThan(base.sleep.durationMin, 0)
+
+        func withSleep(_ day: DailyOverview, durationMin: Int, sleepNeedMin: Int) -> DailyOverview {
+            var copy = day
+            copy.sleep.durationMin = durationMin
+            copy.sleep.sleepNeedMin = sleepNeedMin
+            return copy
+        }
+
+        // 有睡眠的两天需求 440 / 460（均值 450）；无睡眠日（durationMin == 0，占位需求 450）不参与均值。
+        let report = ReportService.buildWeeklyReport(
+            days: [
+                withSleep(base, durationMin: 0, sleepNeedMin: 450),
+                withSleep(base, durationMin: 400, sleepNeedMin: 440),
+                withSleep(base, durationMin: 480, sleepNeedMin: 460),
+            ],
+            trends: trends,
+            generatedAt: fixedNow
+        )
+        XCTAssertEqual(report.sleepNeedMin, 450)
+
+        // 全部无睡眠记录 → nil（要点回退通用参考值 450 分钟）。
+        let none = ReportService.buildWeeklyReport(
+            days: [withSleep(base, durationMin: 0, sleepNeedMin: 420)],
+            trends: trends,
+            generatedAt: fixedNow
+        )
+        XCTAssertNil(none.sleepNeedMin)
+        XCTAssertEqual(none.sleepDurationMin, 0)
+        XCTAssertTrue(none.highlights.contains("睡眠：暂无数据"))
+
+        // 仅一天有睡眠且需求 420、时长 400 → 未达标，缺口 20 分（未标注通用参考值）。
+        let one = ReportService.buildWeeklyReport(
+            days: [withSleep(base, durationMin: 400, sleepNeedMin: 420)],
+            trends: trends,
+            generatedAt: fixedNow
+        )
+        XCTAssertEqual(one.sleepNeedMin, 420)
+        XCTAssertTrue(one.highlights.contains("睡眠 6 小时 40 分（未达标，缺口 20 分）"), "\(one.highlights)")
     }
 
     // MARK: - 4. highlights 规则（各区间 / 状态 / 缺失字段）
@@ -482,6 +659,169 @@ final class ReportServiceTests: XCTestCase {
         XCTAssertEqual(first, second, "highlights(for:) 应为纯函数，不依赖 report.highlights")
     }
 
+    // MARK: - 4b. I4 睡眠需求（sleepNeedMin）与 I5 HRV 7 日状态
+
+    func test_dailyReport_usesProfileSleepNeedAndHrvStatus() throws {
+        let store = try makePopulatedStore()
+        // 自定义个人基础睡眠需求 420 分钟：日报应记录当日动态睡眠需求，而非固定 450。
+        _ = try store.saveUserProfile(UserProfilePatch(baseSleepNeedMin: 420))
+        let overview = buildDailyOverview(db: store, targetDate: date, timeZone: tz, nowSec: fixedNow)
+        XCTAssertEqual(overview.sleep.durationMin, 480)
+        XCTAssertEqual(overview.sleep.baseSleepNeedMin, 420)
+        let trends = buildTrends(db: store, days: 30, endDate: date, timeZone: tz, nowSec: fixedNow)
+
+        let hrv = HrvStatusResult(
+            status: .balanced,
+            rolling7dGeoMean: 58.0,
+            baselineGeoMean: 58.0,
+            zScore: 0.1,
+            deltaPct: -3.0,
+            recent7dCount: 7,
+            baselineCount: 50,
+            balancedLowMs: 50,
+            balancedHighMs: 70
+        )
+        let report = ReportService.buildDailyReport(
+            overview: overview,
+            comparison: trends.periodComparison,
+            hrvStatus: hrv,
+            generatedAt: fixedNow
+        )
+
+        XCTAssertEqual(report.sleepNeedMin, overview.sleep.sleepNeedMin)
+        XCTAssertEqual(report.sleepNeedMin, 420)
+        XCTAssertEqual(report.hrvStatus, "balanced")
+        XCTAssertEqual(report.hrvDeltaPct ?? 0, -3.0, accuracy: 1e-9)
+        let joined = report.highlights.joined(separator: "\n")
+        XCTAssertTrue(joined.contains("HRV 7 日状态：平衡（较基线 -3.0%）"), joined)
+        // 480 >= 420 → 达标。
+        XCTAssertTrue(joined.contains("睡眠 8 小时 0 分（达标）"), joined)
+    }
+
+    func test_dailyReport_calibratingHrvStatus_hasNoDeltaLine() throws {
+        let store = try makePopulatedStore()
+        let overview = buildDailyOverview(db: store, targetDate: date, timeZone: tz, nowSec: fixedNow)
+        let trends = buildTrends(db: store, days: 30, endDate: date, timeZone: tz, nowSec: fixedNow)
+        let hrv = HrvStatusResult(
+            status: .calibrating,
+            rolling7dGeoMean: 55.0,
+            baselineGeoMean: nil,
+            zScore: nil,
+            deltaPct: nil,
+            recent7dCount: 2,
+            baselineCount: 0,
+            balancedLowMs: nil,
+            balancedHighMs: nil
+        )
+        let report = ReportService.buildDailyReport(
+            overview: overview,
+            comparison: trends.periodComparison,
+            hrvStatus: hrv,
+            generatedAt: fixedNow
+        )
+        XCTAssertEqual(report.hrvStatus, "calibrating")
+        XCTAssertNil(report.hrvDeltaPct)
+        XCTAssertTrue(report.highlights.contains("HRV 7 日状态：校准中"), "\(report.highlights)")
+    }
+
+    func test_weeklyReport_writesHrvStatusFromTrends() throws {
+        let store = try makePopulatedStore()
+        let overview = buildDailyOverview(db: store, targetDate: date, timeZone: tz, nowSec: fixedNow)
+        let trends = buildTrends(db: store, days: 7, endDate: date, timeZone: tz, nowSec: fixedNow)
+        XCTAssertNotNil(trends.hrvStatus, "7 天数据应计算出 HRV 状态（校准中或已建立）")
+
+        let report = ReportService.buildWeeklyReport(days: [overview], trends: trends, generatedAt: fixedNow)
+        XCTAssertEqual(report.hrvStatus, trends.hrvStatus?.status.rawValue)
+        if let delta = trends.hrvStatus?.deltaPct {
+            XCTAssertEqual(report.hrvDeltaPct ?? 0, delta, accuracy: 1e-9)
+        } else {
+            XCTAssertNil(report.hrvDeltaPct)
+        }
+        // 空库周报：trends.hrvStatus 为 nil → 报告不追加 HRV 状态行。
+        let emptyStore = try makeEmptyStore()
+        let emptyTrends = buildTrends(db: emptyStore, days: 7, endDate: date, timeZone: tz, nowSec: fixedNow)
+        XCTAssertNil(emptyTrends.hrvStatus)
+        let emptyReport = ReportService.buildWeeklyReport(days: [], trends: emptyTrends, generatedAt: fixedNow)
+        XCTAssertNil(emptyReport.hrvStatus)
+        XCTAssertNil(emptyReport.hrvDeltaPct)
+    }
+
+    func test_highlights_sleepNeedMin_dynamicAndFallback() {
+        // 个人需求 420 + 时长 400 → 未达标，缺口 20。
+        let custom = makeSyntheticReport(sleepDurationMin: 400, sleepNeedMin: 420)
+        let customHighlights = ReportService.highlights(for: custom)
+        XCTAssertTrue(customHighlights.contains("睡眠 6 小时 40 分（未达标，缺口 20 分）"), "\(customHighlights)")
+
+        // 需求 480 + 时长 480 → 达标（边界相等）。
+        let met = makeSyntheticReport(sleepDurationMin: 480, sleepNeedMin: 480)
+        XCTAssertTrue(ReportService.highlights(for: met).contains("睡眠 8 小时 0 分（达标）"))
+
+        // 无有效需求（nil）+ 时长 400 → 回退通用参考值 450 分钟并标注。
+        let fallback = makeSyntheticReport(sleepDurationMin: 400, sleepNeedMin: nil)
+        let fallbackHighlights = ReportService.highlights(for: fallback)
+        XCTAssertTrue(
+            fallbackHighlights.contains("睡眠 6 小时 40 分（未达标，缺口 50 分，按通用参考值 450 分钟）"),
+            "\(fallbackHighlights)"
+        )
+        // 默认值 450 与既有文本保持一致（不标注通用参考值）。
+        let defaultReport = makeSyntheticReport(sleepDurationMin: 400)
+        XCTAssertTrue(
+            ReportService.highlights(for: defaultReport).contains("睡眠 6 小时 40 分（未达标，缺口 50 分）")
+        )
+        // 无睡眠数据 → 暂无数据（与需求无关）。
+        let noSleep = makeSyntheticReport(sleepDurationMin: 0, sleepNeedMin: nil)
+        XCTAssertTrue(ReportService.highlights(for: noSleep).contains("睡眠：暂无数据"))
+    }
+
+    func test_highlights_hrvStatus_appendsAfterHrvLine() {
+        // balanced + delta → 8 条：[3] 夜间 HRV，[4] HRV 7 日状态，[5] 训练负荷。
+        let report = makeSyntheticReport(hrvStatus: "balanced", hrvDeltaPct: 5.2)
+        let highlights = ReportService.highlights(for: report)
+        XCTAssertEqual(highlights.count, 8, "\(highlights)")
+        XCTAssertEqual(highlights[3], "夜间 HRV 60.0 ms")
+        XCTAssertEqual(highlights[4], "HRV 7 日状态：平衡（较基线 +5.2%）")
+        XCTAssertEqual(highlights[5], "训练负荷：有效提升（ACWR 1.12）")
+        XCTAssertEqual(highlights[6], "VO₂max 48.5 mL/kg/min")
+        XCTAssertEqual(highlights[7], "体能年龄 28 岁")
+
+        // calibrating 无 delta → 不带括号只显示状态名。
+        let calibrating = makeSyntheticReport(hrvStatus: "calibrating")
+        let calibratingHighlights = ReportService.highlights(for: calibrating)
+        XCTAssertEqual(calibratingHighlights.count, 8)
+        XCTAssertEqual(calibratingHighlights[4], "HRV 7 日状态：校准中")
+
+        // 其余状态中文映射与负值 / 零值格式。
+        let low = makeSyntheticReport(hrvStatus: "low", hrvDeltaPct: -3.0)
+        XCTAssertTrue(ReportService.highlights(for: low).contains("HRV 7 日状态：偏低（较基线 -3.0%）"))
+        let unbalancedLow = makeSyntheticReport(hrvStatus: "unbalanced_low", hrvDeltaPct: -7.3)
+        XCTAssertTrue(ReportService.highlights(for: unbalancedLow).contains("HRV 7 日状态：偏低失衡（较基线 -7.3%）"))
+        let high = makeSyntheticReport(hrvStatus: "unbalanced_high", hrvDeltaPct: 0.0)
+        XCTAssertTrue(ReportService.highlights(for: high).contains("HRV 7 日状态：偏高（较基线 0.0%）"))
+        let unknown = makeSyntheticReport(hrvStatus: "custom_state")
+        XCTAssertTrue(ReportService.highlights(for: unknown).contains("HRV 7 日状态：custom_state"))
+
+        // 无数据时仍保留「夜间 HRV：暂无数据」，其后追加状态行。
+        let noHrv = makeSyntheticReport(hrvMs: nil, hrvStatus: "low", hrvDeltaPct: nil)
+        let noHrvHighlights = ReportService.highlights(for: noHrv)
+        XCTAssertEqual(noHrvHighlights[3], "夜间 HRV：暂无数据")
+        XCTAssertEqual(noHrvHighlights[4], "HRV 7 日状态：偏低")
+
+        // nil 状态不追加（既有 7 条断言已覆盖，这里再次确认边界）。
+        let none = makeSyntheticReport(hrvStatus: nil, hrvDeltaPct: 5.2)
+        XCTAssertEqual(ReportService.highlights(for: none).count, 7)
+        // 空字符串状态不追加。
+        let emptyStatus = makeSyntheticReport(hrvStatus: "", hrvDeltaPct: nil)
+        XCTAssertEqual(ReportService.highlights(for: emptyStatus).count, 7)
+
+        // 标签映射直接断言。
+        XCTAssertEqual(ReportService.hrvStatusLabel("balanced"), "平衡")
+        XCTAssertEqual(ReportService.hrvStatusLabel("unbalanced_low"), "偏低失衡")
+        XCTAssertEqual(ReportService.hrvStatusLabel("low"), "偏低")
+        XCTAssertEqual(ReportService.hrvStatusLabel("unbalanced_high"), "偏高")
+        XCTAssertEqual(ReportService.hrvStatusLabel("calibrating"), "校准中")
+        XCTAssertEqual(ReportService.hrvStatusLabel("other"), "other")
+    }
+
     // MARK: - 5. 指标行与标签映射
 
     func test_metricRows_coversAllCoreMetrics() {
@@ -565,7 +905,7 @@ final class ReportServiceTests: XCTestCase {
 
     // MARK: - 6. PDF 多页分页
 
-    func test_renderPDF_longReport_paginatesToMultiplePages() {
+    func test_renderPDF_longReport_paginatesToMultiplePages() async {
         let longHighlights = (1...80).map { i in
             "要点 \(i)：恢复度良好，睡眠充足，HRV 稳定，训练负荷适中，继续保持规律作息与适度运动。"
         }
@@ -588,7 +928,7 @@ final class ReportServiceTests: XCTestCase {
             HealthSignalSummary(key: "breath_rate", severity: "no_data", value: nil, zScore: nil),
         ]
 
-        let pdf = ReportService.renderPDF(report: report, highlights: longHighlights)
+        let pdf = await ReportService.renderPDF(report: report, highlights: longHighlights)
         assertValidPDF(pdf)
         guard let pdf = pdf else { return }
         guard let pages = pageCount(of: pdf) else {
@@ -602,13 +942,30 @@ final class ReportServiceTests: XCTestCase {
 
     func test_healthReport_codableRoundTrip() throws {
         let report = makeSyntheticReport(
+            sleepNeedMin: 420,
             healthSignals: [
                 HealthSignalSummary(key: "rhr", severity: "normal", value: 52, zScore: -0.3),
-            ]
+            ],
+            hrvStatus: "balanced",
+            hrvDeltaPct: 5.2
         )
         let data = try JSONEncoder().encode(report)
         let decoded = try JSONDecoder().decode(HealthReport.self, from: data)
         XCTAssertEqual(decoded, report)
+        XCTAssertEqual(decoded.sleepNeedMin, 420)
+        XCTAssertEqual(decoded.hrvStatus, "balanced")
+        XCTAssertEqual(decoded.hrvDeltaPct ?? 0, 5.2, accuracy: 1e-9)
+
+        // 旧版本 JSON 缺少新字段（sleepNeedMin / hrvStatus / hrvDeltaPct）时解码为 nil。
+        var raw = try XCTUnwrap(JSONSerialization.jsonObject(with: data) as? [String: Any])
+        raw.removeValue(forKey: "sleepNeedMin")
+        raw.removeValue(forKey: "hrvStatus")
+        raw.removeValue(forKey: "hrvDeltaPct")
+        let legacyData = try JSONSerialization.data(withJSONObject: raw)
+        let legacy = try JSONDecoder().decode(HealthReport.self, from: legacyData)
+        XCTAssertNil(legacy.sleepNeedMin)
+        XCTAssertNil(legacy.hrvStatus)
+        XCTAssertNil(legacy.hrvDeltaPct)
     }
 
     // MARK: - 8. ReportViewModel 端到端（内存容器）

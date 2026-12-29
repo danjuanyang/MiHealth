@@ -12,7 +12,7 @@ import Foundation
 /// 但保留所有 `alert` 与 SpO2/呼吸告警。
 
 /// 信号键（`HealthSignalKey`）。
-enum HealthSignalKey: String, Codable, Equatable {
+enum HealthSignalKey: String, Codable, Equatable, Hashable {
     case rhr
     case hrv
     case spo2

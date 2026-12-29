@@ -14,6 +14,8 @@ struct HealthReport: Codable, Equatable {
     var restingHr: Int?
     var sleepScore: Int?
     var sleepDurationMin: Int
+    /// 睡眠需求分钟（来自个人档案 `baseSleepNeedMin` 等动态计算）；nil 表示无有效值，要点回退通用参考值 450 分钟。
+    var sleepNeedMin: Int? = nil
     var spo2Avg: Double?
     var steps: Int
     var activeCalories: Double
@@ -25,6 +27,10 @@ struct HealthReport: Codable, Equatable {
     var acwr: Double?
     var vo2Max: Double?
     var fitnessAge: Int?
+    /// 7 日 HRV 趋势状态原始值（`balanced` / `unbalanced_low` / `low` / `unbalanced_high` / `calibrating`）。
+    var hrvStatus: String? = nil
+    /// 7 日 HRV 几何均值相对 60 天基线的带符号百分比差（百分数，如 +5.2 表示 +5.2%）。
+    var hrvDeltaPct: Double? = nil
     var comparisonRows: [ComparisonReportRow]
     var highlights: [String]
 }
@@ -59,14 +65,13 @@ enum ReportService {
     // MARK: - 日 / 周报构建
 
     /// 由每日总览 + 多期对比构建日报。
-    /// `hrvStatus` 预留给后续扩展（当前报告模型不单独存储 HRV 趋势状态）。
+    /// 写入动态睡眠需求（`overview.sleep.sleepNeedMin`）与 HRV 7 日状态（`hrvStatus`）。
     static func buildDailyReport(
         overview: DailyOverview,
         comparison: PeriodComparisonResult,
         hrvStatus: HrvStatusResult?,
         generatedAt: Int
     ) -> HealthReport {
-        _ = hrvStatus
         var report = HealthReport(
             targetDate: overview.date,
             generatedAt: generatedAt,
@@ -77,6 +82,7 @@ enum ReportService {
             restingHr: overview.restingHrBpm,
             sleepScore: overview.sleep.score,
             sleepDurationMin: overview.sleep.durationMin,
+            sleepNeedMin: overview.sleep.sleepNeedMin > 0 ? overview.sleep.sleepNeedMin : nil,
             spo2Avg: overview.spo2Avg,
             steps: overview.steps,
             activeCalories: Double(overview.activeCalories),
@@ -95,6 +101,8 @@ enum ReportService {
             acwr: overview.trainingLoad.acwr,
             vo2Max: overview.cardioFitness.vo2Max,
             fitnessAge: overview.cardioFitness.fitnessAge,
+            hrvStatus: hrvStatus?.status.rawValue,
+            hrvDeltaPct: hrvStatus?.deltaPct,
             comparisonRows: comparison.rows.map { Self.comparisonRow($0) },
             highlights: []
         )
@@ -104,7 +112,8 @@ enum ReportService {
 
     /// 由 7 天每日总览 + 趋势响应构建周报：
     /// 恢复度 / HRV / 睡眠分数 / 静息心率 / 血氧 / 压力按有效天取均值；
-    /// 步数与活动热量取 7 日合计；健康雷达与负荷取最新/趋势聚合值。
+    /// 步数与活动热量取 7 日合计；健康雷达取一周内最严重状态与各信号最严重项；
+    /// 睡眠需求取有睡眠记录日的均值；HRV 状态取趋势响应。
     static func buildWeeklyReport(
         days: [DailyOverview],
         trends: TrendsResponse,
@@ -140,6 +149,12 @@ enum ReportService {
             let total = sleepDurations.reduce(0, +)
             sleepDurationMin = jsRoundInt(Double(total) / Double(sleepDurations.count))
         }
+        // 仅取有睡眠记录日的动态睡眠需求（无睡眠日的 `sleepNeedMin` 只是占位基础值），全部无值时为 nil（要点回退 450）。
+        let sleepNeeds = days.filter { $0.sleep.durationMin > 0 && $0.sleep.sleepNeedMin > 0 }
+            .map { $0.sleep.sleepNeedMin }
+        let sleepNeedMin: Int? = sleepNeeds.isEmpty
+            ? nil
+            : jsRoundInt(Double(sleepNeeds.reduce(0, +)) / Double(sleepNeeds.count))
         let spo2Avg = average(days.compactMap { $0.spo2Avg }).map { round1($0) }
         let steps = days.reduce(0) { $0 + $1.steps }
         let activeCalories = Double(days.reduce(0) { $0 + $1.activeCalories })
@@ -154,15 +169,11 @@ enum ReportService {
         let stressAvg = average(days.compactMap { $0.stress.avg.map { Double($0) } }).map { round1($0) }
 
         let latest = days.last
-        let healthStatus = latest?.healthMonitor.status.rawValue ?? HealthMonitorStatus.calibrating.rawValue
-        let healthSignals = (latest?.healthMonitor.signals ?? []).map { signal in
-            HealthSignalSummary(
-                key: signal.key.rawValue,
-                severity: signal.severity.rawValue,
-                value: signal.value,
-                zScore: signal.zScore
-            )
-        }
+        // 一周健康雷达状态取最严重：alert > watch > normal > calibrating；空周为 calibrating。
+        let healthStatus = Self.worstHealthStatus(days.map { $0.healthMonitor.status })
+        // 一周信号按 key 聚合最严重 severity（同级取较晚日期），顺序按 HealthMonitor 固定信号顺序。
+        let healthSignals = Self.weeklyHealthSignals(days)
+        // `buildTrends` 保证 `trends.points.count == days` 且最后日期 == 请求 endDate，因此该表达式即报告结束日。
         let targetDate = trends.points.last?.date ?? days.last?.date ?? ""
         let vo2Max = trends.cardioFitness.vo2Max ?? latest?.cardioFitness.vo2Max
         let fitnessAge = trends.cardioFitness.fitnessAge ?? latest?.cardioFitness.fitnessAge
@@ -177,6 +188,7 @@ enum ReportService {
             restingHr: rhrAvg,
             sleepScore: sleepScore,
             sleepDurationMin: sleepDurationMin,
+            sleepNeedMin: sleepNeedMin,
             spo2Avg: spo2Avg,
             steps: steps,
             activeCalories: activeCalories,
@@ -188,6 +200,8 @@ enum ReportService {
             acwr: trends.trainingLoad.acwr,
             vo2Max: vo2Max,
             fitnessAge: fitnessAge,
+            hrvStatus: trends.hrvStatus?.status.rawValue,
+            hrvDeltaPct: trends.hrvStatus?.deltaPct,
             comparisonRows: trends.periodComparison.rows.map { Self.comparisonRow($0) },
             highlights: []
         )
@@ -195,10 +209,74 @@ enum ReportService {
         return report
     }
 
+    /// 一周健康雷达整体状态：取最严重（alert > watch > normal > calibrating）。
+    static func worstHealthStatus(_ statuses: [HealthMonitorStatus]) -> String {
+        var worst = HealthMonitorStatus.calibrating
+        for status in statuses {
+            if Self.healthStatusRank(status) > Self.healthStatusRank(worst) {
+                worst = status
+            }
+        }
+        return worst.rawValue
+    }
+
+    private static func healthStatusRank(_ status: HealthMonitorStatus) -> Int {
+        switch status {
+        case .calibrating: return 0
+        case .normal: return 1
+        case .watch: return 2
+        case .alert: return 3
+        }
+    }
+
+    private static func signalSeverityRank(_ severity: HealthSignalSeverity) -> Int {
+        switch severity {
+        case .noData: return 0
+        case .normal: return 1
+        case .elevated: return 2
+        case .alert: return 3
+        }
+    }
+
+    /// 一周信号聚合：对每个信号 key 取最严重 severity（同级取较晚日期条目），
+    /// 输出顺序按 `HealthMonitor` 固定信号顺序（rhr → hrv → spo2 → breath_rate）；无数据返回空数组。
+    static func weeklyHealthSignals(_ days: [DailyOverview]) -> [HealthSignalSummary] {
+        let keyOrder: [HealthSignalKey] = [.rhr, .hrv, .spo2, .breathRate]
+        var chosen: [HealthSignalKey: (severity: HealthSignalSeverity, signal: HealthMonitorSignal)] = [:]
+        for day in days {
+            for signal in day.healthMonitor.signals {
+                if let existing = chosen[signal.key] {
+                    // 同级取较晚日期（遍历按日期递增，用 >= 让后者覆盖）。
+                    if Self.signalSeverityRank(signal.severity) >= Self.signalSeverityRank(existing.severity) {
+                        chosen[signal.key] = (signal.severity, signal)
+                    }
+                } else {
+                    chosen[signal.key] = (signal.severity, signal)
+                }
+            }
+        }
+        // 先按固定顺序输出已知 key，再补任何未知 key（保持首次出现顺序，理论上不存在）。
+        var orderedKeys: [HealthSignalKey] = keyOrder.filter { chosen[$0] != nil }
+        for day in days {
+            for signal in day.healthMonitor.signals where !orderedKeys.contains(signal.key) {
+                orderedKeys.append(signal.key)
+            }
+        }
+        return orderedKeys.compactMap { key in
+            guard let item = chosen[key] else { return nil }
+            return HealthSignalSummary(
+                key: item.signal.key.rawValue,
+                severity: item.severity.rawValue,
+                value: item.signal.value,
+                zScore: item.signal.zScore
+            )
+        }
+    }
+
     // MARK: - 中文要点（highlights）
 
     /// 基于报告字段生成中文要点列表（纯函数，不读取 `report.highlights`，可独立调用）。
-    /// 顺序：恢复度 → 异常雷达 → 睡眠 → HRV → 负荷/ACWR → VO₂max → 体能年龄。
+    /// 顺序：恢复度 → 异常雷达 → 睡眠 → HRV →（有 hrvStatus 时）HRV 7 日状态 → 负荷/ACWR → VO₂max → 体能年龄。
     /// 至少返回恢复度与雷达两条，保证列表非空。
     static func highlights(for report: HealthReport) -> [String] {
         var out: [String] = []
@@ -240,24 +318,34 @@ enum ReportService {
             out.append("身体异常雷达：\(report.healthStatus)")
         }
 
-        // 3. 睡眠是否达标（报告未存动态睡眠需求，采用通用达标线 450 分钟）
+        // 3. 睡眠是否达标（优先使用报告记录的个人睡眠需求；无值时回退通用参考值 450 分钟并标注）
         if report.sleepDurationMin <= 0 {
             out.append("睡眠：暂无数据")
         } else {
-            let target = 450
+            let target = report.sleepNeedMin ?? 450
             let sleepText = "睡眠 \(durationText(report.sleepDurationMin))"
             if report.sleepDurationMin >= target {
                 out.append("\(sleepText)（达标）")
-            } else {
+            } else if report.sleepNeedMin != nil {
                 out.append("\(sleepText)（未达标，缺口 \(target - report.sleepDurationMin) 分）")
+            } else {
+                out.append("\(sleepText)（未达标，缺口 \(target - report.sleepDurationMin) 分，按通用参考值 450 分钟）")
             }
         }
 
-        // 4. HRV
+        // 4. HRV（当日 / 周均夜间 HRV；若报告含 HRV 7 日趋势状态则紧随其后追加一行）
         if let hrv = report.hrvMs, hrv.isFinite {
             out.append("夜间 HRV \(fmt(hrv, decimals: 1)) ms")
         } else {
             out.append("夜间 HRV：暂无数据")
+        }
+        if let rawStatus = report.hrvStatus, !rawStatus.isEmpty {
+            let label = Self.hrvStatusLabel(rawStatus)
+            if let delta = report.hrvDeltaPct, delta.isFinite {
+                out.append("HRV 7 日状态：\(label)（较基线 \(signed(delta, decimals: 1))%）")
+            } else {
+                out.append("HRV 7 日状态：\(label)")
+            }
         }
 
         // 5. 训练负荷 / ACWR
@@ -277,6 +365,19 @@ enum ReportService {
         }
 
         return out
+    }
+
+    /// HRV 7 日趋势状态中文名：balanced「平衡」、unbalanced_low「偏低失衡」、low「偏低」、
+    /// unbalanced_high「偏高」、calibrating「校准中」；未知值原样返回。
+    static func hrvStatusLabel(_ rawStatus: String) -> String {
+        switch rawStatus {
+        case "balanced": return "平衡"
+        case "unbalanced_low": return "偏低失衡"
+        case "low": return "偏低"
+        case "unbalanced_high": return "偏高"
+        case "calibrating": return "校准中"
+        default: return rawStatus
+        }
     }
 
     // MARK: - 指标行（视图 / 预览 / PDF 共用）
@@ -475,10 +576,20 @@ enum ReportService {
 
     // MARK: - PDF 渲染
 
+    /// 异步渲染 PDF：把同步绘制切到全局并发队列（userInitiated）执行，避免在主线程阻塞。
+    /// `UIGraphicsPDFRenderer` / `NSAttributedString` / `UIFont` 可在任意线程使用，绘制过程不访问任何 UI 视图或 `@MainActor` 状态。
+    static func renderPDF(report: HealthReport, highlights: [String]) async -> Data? {
+        await withCheckedContinuation { continuation in
+            DispatchQueue.global(qos: .userInitiated).async {
+                continuation.resume(returning: Self.renderPDFSync(report: report, highlights: highlights))
+            }
+        }
+    }
+
     /// 使用 `UIGraphicsPDFRenderer` 绘制 A4（595×842pt）多页健康分析报告：
     /// 标题、要点摘要、核心指标、多期对比、异常雷达信号；内容超出页面时自动分页。
-    @MainActor
-    static func renderPDF(report: HealthReport, highlights: [String]) -> Data? {
+    /// 仅供 `renderPDF` 在后台队列调用；除绘图外不访问 UI / 主线程状态。
+    private static func renderPDFSync(report: HealthReport, highlights: [String]) -> Data? {
         let pageRect = CGRect(x: 0, y: 0, width: 595, height: 842)
         let format = UIGraphicsPDFRendererFormat()
         let renderer = UIGraphicsPDFRenderer(bounds: pageRect, format: format)
