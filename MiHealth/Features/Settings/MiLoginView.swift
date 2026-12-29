@@ -217,7 +217,7 @@ struct MiLoginView: View {
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
             Button {
-                Task { await vm.sendOtp(container: container, captchaCode: vm.captchaCode) }
+                Task { await vm.sendOtp(container: container, captchaInput: vm.captchaCode) }
             } label: {
                 submitLabel("提交并发送验证码")
             }

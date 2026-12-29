@@ -145,8 +145,8 @@ final class MiLoginViewModel: ObservableObject {
     // MARK: - 验证码（OTP）
 
     /// 发送验证码。密码登录挑战路径使用默认选项（不新建会话）；验证码登录路径显式 `createIfMissing: true`。
-    /// `captchaCode` 非空时作为发送验证码的图形验证码一并提交。
-    func sendOtp(container: AppContainer, captchaCode: String? = nil) async {
+    /// `captchaInput` 非空时作为发送验证码的图形验证码一并提交。
+    func sendOtp(container: AppContainer, captchaInput: String? = nil) async {
         guard !loading else { return }
         let id = identifier.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !id.isEmpty else {
@@ -155,7 +155,7 @@ final class MiLoginViewModel: ObservableObject {
         }
 
         var options = SendOtpOptions(createIfMissing: mode == .otp)
-        if let code = captchaCode?.trimmingCharacters(in: .whitespacesAndNewlines), !code.isEmpty {
+        if let code = captchaInput?.trimmingCharacters(in: .whitespacesAndNewlines), !code.isEmpty {
             options.captchaCode = code
         }
 
