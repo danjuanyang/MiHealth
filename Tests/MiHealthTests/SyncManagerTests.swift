@@ -71,7 +71,7 @@ final class SyncManagerTests: XCTestCase {
         try store.saveSyncStatus(.empty)
 
         let manager = SyncManager(
-            store: store, credentials: credsStore, transport: successTransport(), timeZone: { "Asia/Taipei" }
+            store: store, credentials: credsStore, transport: Self.successTransport(), timeZone: { "Asia/Taipei" }
         )
         // 让 clearLocalData 抛错模拟清理失败。
         struct ClearFailed: Error {}
@@ -105,7 +105,7 @@ final class SyncManagerTests: XCTestCase {
         try store.setLastMiUserId("A")
         try store.saveSyncStatus(.empty)
 
-        let transport = successTransport()
+        let transport = Self.successTransport()
         let manager = SyncManager(
             store: store, credentials: credsStore, transport: transport, timeZone: { "Asia/Taipei" }
         )
@@ -269,7 +269,7 @@ final class SyncManagerTests: XCTestCase {
         try store.setLastMiUserId("A")
         try store.saveSyncProfile(intervalMinutes: 60)
 
-        let transport = successTransport()
+        let transport = Self.successTransport()
         let manager = SyncManager(store: store, credentials: credsStore, transport: transport, timeZone: { "Asia/Taipei" })
         let now = Int(Date().timeIntervalSince1970)
 
@@ -326,7 +326,7 @@ final class SyncManagerTests: XCTestCase {
         let credsStore = InMemoryCredentialStore()
         try store.saveSyncProfile(intervalMinutes: 60)
         let manager = SyncManager(
-            store: store, credentials: credsStore, transport: successTransport(), timeZone: { "Asia/Taipei" }
+            store: store, credentials: credsStore, transport: Self.successTransport(), timeZone: { "Asia/Taipei" }
         )
         let now = Int(Date().timeIntervalSince1970)
         // 无凭据：不到期。
@@ -359,7 +359,7 @@ final class SyncManagerTests: XCTestCase {
         try store.saveSyncStatus(s)
 
         let manager = SyncManager(
-            store: store, credentials: credsStore, transport: successTransport(), timeZone: { "Asia/Taipei" }
+            store: store, credentials: credsStore, transport: Self.successTransport(), timeZone: { "Asia/Taipei" }
         )
         XCTAssertEqual(manager.status.lastSyncStatus, .syncing)
         manager.recoverOnLaunch()
@@ -397,7 +397,7 @@ final class SyncManagerTests: XCTestCase {
         try store.saveSyncStatus(s)
 
         let manager = SyncManager(
-            store: store, credentials: credsStore, transport: successTransport(), timeZone: { "Asia/Taipei" }
+            store: store, credentials: credsStore, transport: Self.successTransport(), timeZone: { "Asia/Taipei" }
         )
         manager.recoverOnLaunch()
         let v0 = manager.dataVersion
