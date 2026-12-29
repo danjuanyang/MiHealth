@@ -336,6 +336,49 @@ final class ReportServiceTests: XCTestCase {
         XCTAssertEqual(report.targetDate, trends.points.last?.date ?? "")
     }
 
+    func test_weeklyReport_strainAverageExcludesDaysWithoutHrSamples() throws {
+        let store = try makePopulatedStore()
+        let overview = buildDailyOverview(db: store, targetDate: date, timeZone: tz, nowSec: fixedNow)
+        let trends = buildTrends(db: store, days: 7, endDate: date, timeZone: tz, nowSec: fixedNow)
+        XCTAssertGreaterThan(overview.strain.sampleCount, 0)
+
+        func day(strainPct: Double, sampleCount: Int) -> DailyOverview {
+            var copy = overview
+            copy.strain = StrainResult(
+                strainPct: strainPct,
+                strainIndex: strainPct / 100 * 21,
+                rawTrimp: strainPct,
+                maxHrUsed: overview.strain.maxHrUsed,
+                restingHrUsed: overview.strain.restingHrUsed,
+                peakBpm: nil,
+                avgBpm: nil,
+                sampleCount: sampleCount,
+                zones: overview.strain.zones
+            )
+            return copy
+        }
+
+        let validA = day(strainPct: 40, sampleCount: 12)
+        let validB = day(strainPct: 20, sampleCount: 8)
+        let noHr = day(strainPct: 0, sampleCount: 0)
+
+        // 7 天中仅 2 天有 HR 样本：均值应为 (40 + 20) / 2 = 30，而不是把 5 个无样本日按 0 计入。
+        let report = ReportService.buildWeeklyReport(
+            days: [validA, validB, noHr, noHr, noHr, noHr, noHr],
+            trends: trends,
+            generatedAt: fixedNow
+        )
+        XCTAssertEqual(report.strainPct, 30, accuracy: 1e-6)
+
+        // 全部无 HR 样本 → 0。
+        let noneReport = ReportService.buildWeeklyReport(
+            days: [noHr, noHr],
+            trends: trends,
+            generatedAt: fixedNow
+        )
+        XCTAssertEqual(noneReport.strainPct, 0, accuracy: 1e-6)
+    }
+
     // MARK: - 4. highlights 规则（各区间 / 状态 / 缺失字段）
 
     func test_highlights_allCategories_withRichReport() {

@@ -143,7 +143,8 @@ enum ReportService {
         let spo2Avg = average(days.compactMap { $0.spo2Avg }).map { round1($0) }
         let steps = days.reduce(0) { $0 + $1.steps }
         let activeCalories = Double(days.reduce(0) { $0 + $1.activeCalories })
-        let strainValues = days.map { $0.strain.strainPct }.filter { $0.isFinite }
+        // 仅统计有 HR 样本的有效日，避免无数据日按 0 拉低周均值。
+        let strainValues = days.filter { $0.strain.sampleCount > 0 }.map { $0.strain.strainPct }.filter { $0.isFinite }
         let strainPct: Double
         if strainValues.isEmpty {
             strainPct = 0
