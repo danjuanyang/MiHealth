@@ -1,4 +1,5 @@
 import Foundation
+import Combine
 import HealthKit
 import XCTest
 @testable import MiHealth
@@ -286,5 +287,37 @@ final class TodayViewModelTests: XCTestCase {
         await vm.load(container: container)
         XCTAssertEqual(vm.overview?.date, "2026-06-14")
         XCTAssertEqual(vm.comparison?.targetDate, "2026-06-14")
+    }
+
+    // MARK: - 6. 同步进度状态（syncing）
+
+    /// `syncing` 为 @Published：同步开始前置 true（视图据此显示 ProgressView 并禁用按钮），
+    /// 同步 + 加载结束后复位 false。通过 Combine 订阅记录真实的状态翻转序列。
+    func test_syncAndLoad_togglesSyncingAroundLoad() async throws {
+        let container = try makeContainer()
+        let vm = makeViewModel()
+        var observed: [Bool] = []
+        let cancellable = vm.$syncing.sink { observed.append($0) }
+
+        // 空库无线程凭据：syncNow 立即返回，随后重新加载所选日期。
+        await vm.syncAndLoad(container: container)
+        cancellable.cancel()
+
+        XCTAssertEqual(observed, [false, true, false])
+        XCTAssertFalse(vm.syncing)
+        XCTAssertNotNil(vm.overview)
+        XCTAssertNil(vm.errorMessage)
+    }
+
+    /// 同步进行中再次调用 `syncAndLoad` 直接忽略（即使从非按钮入口如 refreshable 触发也不会重入）。
+    func test_syncAndLoad_reentrantCallIgnoredWhileSyncing() async throws {
+        let container = try makeContainer()
+        let vm = makeViewModel()
+        vm.syncing = true
+        await vm.syncAndLoad(container: container)
+        // 重入被忽略：未执行同步/加载，syncing 保持原值由调用方负责。
+        XCTAssertTrue(vm.syncing)
+        XCTAssertNil(vm.overview)
+        vm.syncing = false
     }
 }

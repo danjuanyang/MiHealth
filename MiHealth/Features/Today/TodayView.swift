@@ -139,12 +139,13 @@ struct TodayView: View {
                     await viewModel.syncAndLoad(container: container)
                 }
             } label: {
-                if container.syncManager.isSyncing {
+                if viewModel.syncing {
                     ProgressView()
                 } else {
                     Image(systemName: "arrow.triangle.2.circlepath")
                 }
             }
+            .disabled(viewModel.syncing)
             .accessibilityLabel("同步")
         }
         ToolbarItem(placement: .topBarTrailing) {

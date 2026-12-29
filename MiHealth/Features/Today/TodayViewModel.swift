@@ -10,6 +10,8 @@ final class TodayViewModel: ObservableObject {
     @Published var hrvStatus: HrvStatusResult?
     @Published var stressHrvCorrelation: StressHrvCorrelation?
     @Published var loading: Bool = false
+    /// 手动同步进行中（工具栏同步按钮据此显示进度并禁用，防止连点重复同步）。
+    @Published var syncing: Bool = false
     @Published var errorMessage: String?
 
     private let now: () -> Int
@@ -105,7 +107,11 @@ final class TodayViewModel: ObservableObject {
     }
 
     /// 下拉刷新 / 同步按钮：先触发手动同步，再重新加载所选日期。
+    /// `syncing` 在同步全程保持 true（@Published 驱动视图显示进度并禁用按钮）。
     func syncAndLoad(container: AppContainer) async {
+        guard !syncing else { return }
+        syncing = true
+        defer { syncing = false }
         await container.syncManager.syncNow()
         await load(container: container)
     }
