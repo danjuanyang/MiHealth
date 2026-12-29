@@ -1,0 +1,112 @@
+import Foundation
+import Combine
+
+/// 今日页视图模型：按所选日期加载每日总览与 7 日趋势（HRV 状态、多期对比、压力×HRV 关联）。
+@MainActor
+final class TodayViewModel: ObservableObject {
+    @Published var selectedDate: String
+    @Published var overview: DailyOverview?
+    @Published var comparison: PeriodComparisonResult?
+    @Published var hrvStatus: HrvStatusResult?
+    @Published var stressHrvCorrelation: StressHrvCorrelation?
+    @Published var loading: Bool = false
+    @Published var errorMessage: String?
+
+    private let now: () -> Int
+    let timeZone: String
+
+    init(
+        now: @escaping () -> Int = { Int(Date().timeIntervalSince1970) },
+        timeZone: String = TimeZone.current.identifier
+    ) {
+        self.now = now
+        self.timeZone = timeZone
+        self.selectedDate = TimeUtil.formatDateInTz(now(), timeZone: timeZone)
+    }
+
+    /// 注入时钟下的「今天」（`YYYY-MM-DD`）。
+    var todayInTz: String {
+        TimeUtil.formatDateInTz(now(), timeZone: timeZone)
+    }
+
+    var isTodaySelected: Bool {
+        selectedDate == todayInTz
+    }
+
+    /// 是否允许前进到后一天（不允许越过今天）。
+    func canSelectNextDay() -> Bool {
+        guard Self.isValidIsoDate(selectedDate) else { return false }
+        return selectedDate < todayInTz
+    }
+
+    /// 向后翻一天；非法日期时不操作。
+    func selectPreviousDay() {
+        guard Self.isValidIsoDate(selectedDate) else { return }
+        selectedDate = TimeUtil.shiftIsoDate(selectedDate, -1)
+    }
+
+    /// 向前翻一天；不允许越过今天。
+    func selectNextDay() {
+        guard Self.isValidIsoDate(selectedDate) else { return }
+        let next = TimeUtil.shiftIsoDate(selectedDate, 1)
+        guard next <= todayInTz else { return }
+        selectedDate = next
+    }
+
+    /// 回到今天。
+    func selectToday() {
+        selectedDate = todayInTz
+    }
+
+    /// 严格校验 `YYYY-MM-DD` 且为真实存在的公历日期（如 2026-02-30 无效）。
+    static func isValidIsoDate(_ s: String) -> Bool {
+        guard s.count == 10,
+              s.range(of: "^\\d{4}-\\d{2}-\\d{2}$", options: .regularExpression) != nil else {
+            return false
+        }
+        let parts = s.split(separator: "-", omittingEmptySubsequences: false)
+        guard parts.count == 3,
+              let y = Int(parts[0]), let m = Int(parts[1]), let d = Int(parts[2]) else {
+            return false
+        }
+        var cal = Calendar(identifier: .gregorian)
+        cal.timeZone = TimeZone(secondsFromGMT: 0) ?? TimeZone(identifier: "UTC")!
+        var comps = DateComponents()
+        comps.year = y
+        comps.month = m
+        comps.day = d
+        guard let date = cal.date(from: comps) else { return false }
+        let back = cal.dateComponents([.year, .month, .day], from: date)
+        return back.year == y && back.month == m && back.day == d
+    }
+
+    /// 加载当前所选日期的每日总览与 7 日趋势；非法日期设置中文错误提示。
+    /// `AppContainer.buildDailyOverview` / `buildTrends` 均不抛错，因此本方法也不抛错。
+    func load(container: AppContainer) async {
+        loading = true
+        defer { loading = false }
+
+        guard Self.isValidIsoDate(selectedDate) else {
+            overview = nil
+            comparison = nil
+            hrvStatus = nil
+            stressHrvCorrelation = nil
+            errorMessage = "日期格式无效，请选择 YYYY-MM-DD 格式的日期"
+            return
+        }
+
+        let ov = await container.buildDailyOverview(for: selectedDate)
+        let trends = await container.buildTrends(days: 7, endDate: selectedDate)
+        overview = ov
+        comparison = trends.periodComparison
+        hrvStatus = trends.hrvStatus
+        stressHrvCorrelation = trends.stressHrvCorrelation
+        errorMessage = nil
+    }
+
+    /// 下拉刷新 / 同步按钮：先触发手动同步，再重新加载所选日期。
+    func syncAndLoad(container: AppContainer) async {
+        await container.syncManager.syncNow()
+        await load(container: container)
+    }
+}
