@@ -460,6 +460,18 @@ final class MetricStore: PulseDataReader {
         }
     }
 
+    /// 各业务表当前行数统计（按 `Schema.tableNames` 固定顺序：`kv_store` 在前，随后 8 张指标表）。
+    func tableCounts() throws -> [(String, Int)] {
+        try database.read { db -> [(String, Int)] in
+            var result: [(String, Int)] = []
+            for table in Schema.tableNames {
+                let count = try Int.fetchOne(db, sql: "SELECT COUNT(*) FROM \(table)") ?? 0
+                result.append((table, count))
+            }
+            return result
+        }
+    }
+
     // MARK: - PulseDataReader queries
 
     func getSleepSessionsByDateRange(_ startDate: String, _ endDate: String) -> [StoredSleepRow] {

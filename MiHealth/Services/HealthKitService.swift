@@ -77,6 +77,12 @@ final class HealthKitService: ObservableObject {
     /// 健康数据是否可用（模拟器 / iPad 部分场景为 false；不可用时设置页可显示说明）。
     var isHealthDataAvailable: Bool { client.isHealthDataAvailable }
 
+    /// 只读授权状态：设备支持健康数据且心率类型已获写入授权时为 true（设置页展示用）。
+    var isAuthorized: Bool {
+        client.isHealthDataAvailable
+            && client.authorizationStatus(for: Self.heartRateType) == .sharingAuthorized
+    }
+
     /// 上次导出统计（每类写入条数，便于调试与测试断言）。
     private(set) var lastExportSummary: [String: Int] = [:]
 
