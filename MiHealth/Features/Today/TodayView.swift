@@ -4,6 +4,7 @@ import SwiftUI
 struct TodayView: View {
     @EnvironmentObject private var container: AppContainer
     @StateObject private var viewModel = TodayViewModel()
+    @State private var showReport = false
 
     var body: some View {
         NavigationStack {
@@ -26,6 +27,11 @@ struct TodayView: View {
             }
             .onChange(of: viewModel.selectedDate) { _, _ in
                 Task { await viewModel.load(container: container) }
+            }
+            .sheet(isPresented: $showReport) {
+                // sheet 位于新视图层级，需显式重新注入容器。
+                ReportView()
+                    .environmentObject(container)
             }
         }
     }
@@ -149,8 +155,9 @@ struct TodayView: View {
             .accessibilityLabel("同步")
         }
         ToolbarItem(placement: .topBarTrailing) {
-            // 报告页入口由任务 18 接入（ReportView）；此处先占位。
-            Button("报告", systemImage: "doc.text") {}
+            Button("报告", systemImage: "doc.text") {
+                showReport = true
+            }
         }
     }
 }
