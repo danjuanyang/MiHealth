@@ -10,6 +10,10 @@ final class MockKeychainClient: KeychainClient {
     var failWrites: Bool = false
     /// 仅第一次 write 失败（模拟凭据写入失败，不改变 deviceId 键）。
     var failFirstWriteOnly: Bool = false
+    /// 仅第二次 write 失败（模拟凭据写入成功、deviceId 写入失败）。
+    var failSecondWriteOnly: Bool = false
+    /// 指定第几次 write（1 基，按累计计数）失败一次。
+    var failOnWriteIndex: Int? = nil
     var failReads: Bool = false
     private(set) var writeCount = 0
     private(set) var deleteCount = 0
@@ -27,6 +31,14 @@ final class MockKeychainClient: KeychainClient {
         if failWrites { return .failure(-34018) }
         if failFirstWriteOnly {
             failFirstWriteOnly = false
+            return .failure(-34018)
+        }
+        if failSecondWriteOnly && writeCount == 2 {
+            failSecondWriteOnly = false
+            return .failure(-34018)
+        }
+        if let idx = failOnWriteIndex, writeCount == idx {
+            failOnWriteIndex = nil
             return .failure(-34018)
         }
         accessibleValues.append(accessible)
@@ -86,13 +98,23 @@ final class CredentialStoreTests: XCTestCase {
         XCTAssertThrowsError(try store.saveCredentials(makeCreds(), persistStableDeviceId: true))
         XCTAssertNil(store.getStableDeviceId())
 
-        // 凭据写入成功但 deviceId 写入失败：抛错。
+        // 凭据写入成功但 deviceId 写入失败：抛错，凭据保留、deviceId 未写入。
         let client2 = MockKeychainClient()
         let store2 = KeychainCredentialStore(client: client2)
-        client2.failFirstWriteOnly = true
+        client2.failSecondWriteOnly = true
         XCTAssertThrowsError(try store2.saveCredentials(makeCreds(), persistStableDeviceId: true))
+        XCTAssertEqual(client2.writeCount, 2)
         XCTAssertEqual(store2.loadCredentials()?.userId, "123")
         XCTAssertNil(store2.getStableDeviceId())
+
+        // failOnWriteIndex 等价用法：第 1 次写失败 → 凭据与 deviceId 均未写入。
+        let client3 = MockKeychainClient()
+        let store3 = KeychainCredentialStore(client: client3)
+        client3.failOnWriteIndex = 1
+        XCTAssertThrowsError(try store3.saveCredentials(makeCreds(), persistStableDeviceId: true))
+        XCTAssertEqual(client3.writeCount, 1)
+        XCTAssertNil(store3.loadCredentials())
+        XCTAssertNil(store3.getStableDeviceId())
     }
 
     func test_corruptOrMissing_returnsNil() {

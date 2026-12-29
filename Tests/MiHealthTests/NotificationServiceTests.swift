@@ -103,6 +103,7 @@ final class NotificationServiceTests: XCTestCase {
     func test_requestAuthorizationIfNeeded_onlyOnce() async {
         let client = MockNotificationCenterClient()
         let service = makeService(client: client)
+        service.isEnabled = true
         await service.requestAuthorizationIfNeeded()
         await service.requestAuthorizationIfNeeded()
         XCTAssertEqual(client.authRequests.count, 1)
