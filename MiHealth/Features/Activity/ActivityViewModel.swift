@@ -86,12 +86,42 @@ final class ActivityViewModel: ObservableObject {
 
         let trends = await container.buildTrends(days: 90, endDate: today)
         trainingLoad = trends.trainingLoad
-        // 用趋势响应中已补全 SpO2 / 单次 VO₂ / 热应激等级的摘要替换同 startTime 的原始摘要。
+        // 用趋势响应中已补全的 SpO2 / 单次 VO₂ / 热应激字段逐字段合并到原始摘要，
+        // 保留原始存储行的 workout（含天气字段）：`scopeWorkoutsWeatherToProfile` 在未开启
+        // 天气补偿（默认 weatherHeatAdjust=false）时会把 enriched 摘要的天气字段清空。
         if !trends.workouts.isEmpty {
             var enriched: [Int: WorkoutSummary] = [:]
             for w in trends.workouts { enriched[w.workout.startTime] = w }
-            workouts = sorted.map { enriched[$0.workout.startTime] ?? $0 }
+            workouts = sorted.map { base in
+                guard let e = enriched[base.workout.startTime] else { return base }
+                return Self.merge(base: base, enriched: e)
+            }
         }
         errorMessage = nil
+    }
+
+    /// 逐字段合并 enriched 摘要：只覆盖 SpO2 / 单次 VO₂ / 热应激；原始天气字段与 workout 始终保留。
+    private static func merge(base: WorkoutSummary, enriched e: WorkoutSummary) -> WorkoutSummary {
+        var out = base
+        out.spo2Avg = e.spo2Avg ?? base.spo2Avg
+        out.spo2Min = e.spo2Min ?? base.spo2Min
+        out.spo2Max = e.spo2Max ?? base.spo2Max
+        out.vo2MaxEstimate = e.vo2MaxEstimate ?? base.vo2MaxEstimate
+        out.vo2ExcludedByElevation = e.vo2ExcludedByElevation ?? base.vo2ExcludedByElevation
+        out.vo2HeatAdjusted = e.vo2HeatAdjusted ?? base.vo2HeatAdjusted
+        // 热应激等级：若 enriched 的 workout 缺少天气字段（被 scopeWorkoutsWeatherToProfile 清空），用原始行当场补算。
+        if let level = e.heatStressLevel {
+            out.heatStressLevel = level
+        } else if base.heatStressLevel != nil {
+            out.heatStressLevel = base.heatStressLevel
+        } else {
+            let raw = base.workout
+            out.heatStressLevel = evaluateHeatStress(
+                tempC: raw.weatherTempC,
+                dewPointC: raw.weatherDewPointC,
+                humidityPct: raw.weatherHumidityPct.map { Double($0) }
+            )?.level
+        }
+        return out
     }
 }

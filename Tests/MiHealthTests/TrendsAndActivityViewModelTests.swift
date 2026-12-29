@@ -241,7 +241,7 @@ final class TrendsAndActivityViewModelTests: XCTestCase {
         XCTAssertTrue(ids.contains("stress"))
     }
 
-    func test_trendMetricSummary_firstLastDelta() {
+    func test_trendMetricSummary_firstLastDelta() throws {
         let points = [
             TrendPoint(
                 date: "2026-06-13", recoveryScore: nil, recoveryZone: "pending",
@@ -265,21 +265,21 @@ final class TrendsAndActivityViewModelTests: XCTestCase {
         let recoverySpec = TrendMetricSpec.all.first { $0.id == "recovery" }!
         let recovery = TrendMetricSummary(points: points, spec: recoverySpec)
         XCTAssertEqual(recovery.validCount, 2)
-        XCTAssertEqual(recovery.latest, 82)
-        XCTAssertEqual(recovery.delta, 12)
+        XCTAssertEqual(try XCTUnwrap(recovery.latest), 82.0, accuracy: 0.0001)
+        XCTAssertEqual(try XCTUnwrap(recovery.delta), 12.0, accuracy: 0.0001)
         XCTAssertEqual(recovery.latestDate, "2026-06-15")
 
         let hrvSpec = TrendMetricSpec.all.first { $0.id == "hrv" }!
         let hrv = TrendMetricSummary(points: points, spec: hrvSpec)
         XCTAssertEqual(hrv.validCount, 2)
-        XCTAssertEqual(hrv.delta, 5)
-        XCTAssertEqual(hrv.latest, 55)
+        XCTAssertEqual(try XCTUnwrap(hrv.delta), 5.0, accuracy: 0.0001)
+        XCTAssertEqual(try XCTUnwrap(hrv.latest), 55.0, accuracy: 0.0001)
 
         // 只有一个有效点：无首末差
         let single = TrendMetricSummary(points: [points[0], points[1]], spec: hrvSpec)
         XCTAssertEqual(single.validCount, 1)
         XCTAssertNil(single.delta)
-        XCTAssertEqual(single.latest, 50)
+        XCTAssertEqual(try XCTUnwrap(single.latest), 50.0, accuracy: 0.0001)
     }
 
     // MARK: - 3. ActivityViewModel
@@ -371,6 +371,40 @@ final class TrendsAndActivityViewModelTests: XCTestCase {
         XCTAssertEqual(load.status, .calibrating)
         XCTAssertTrue(load.calibrating)
         XCTAssertEqual(load.weeklyAerobicGoalMin, 150, accuracy: 0.001)
+    }
+
+    /// 默认配置（weatherHeatAdjust=false）下：趋势 enriched 摘要的天气字段被 scopeWorkoutsWeatherToProfile 清空，
+    /// ActivityViewModel 合并时必须保留原始存储行的天气字段，并据其补算热应激等级。
+    func test_activity_load_preservesRawWeatherAndHeatStressUnderDefaultProfile() async throws {
+        let container = try makeContainer()
+        XCTAssertFalse(container.store.getUserProfile().weatherHeatAdjust)
+        try writeWorkouts(container, [
+            makeWorkout(localDate: "2026-06-14", sportKey: "outdoor_running", category: "running"),
+        ])
+        container.syncManager.bumpDataVersion()
+
+        // 先确认趋势响应本身确实丢失了天气字段（复现审查发现的前置条件）。
+        let trends = await container.buildTrends(days: 90, endDate: today)
+        let trendWorkout = try XCTUnwrap(trends.workouts.first)
+        XCTAssertNil(trendWorkout.workout.weatherTempC)
+        XCTAssertNil(trendWorkout.workout.weatherHumidityPct)
+        XCTAssertNil(trendWorkout.workout.weatherDewPointC)
+        XCTAssertNil(trendWorkout.heatStressLevel)
+
+        let vm = makeActivityViewModel()
+        await vm.load(container: container)
+
+        let w = try XCTUnwrap(vm.workouts.first)
+        // 原始天气字段保留
+        XCTAssertNotNil(w.workout.weatherTempC)
+        XCTAssertEqual(w.workout.weatherTempC ?? 0, 24.5, accuracy: 0.001)
+        XCTAssertEqual(w.workout.weatherHumidityPct, 62)
+        XCTAssertNotNil(w.workout.weatherDewPointC)
+        XCTAssertEqual(w.workout.weatherDewPointC ?? 0, 16.8, accuracy: 0.001)
+        // 热应激等级按原始天气补算，与真实评估一致
+        let expected = evaluateHeatStress(tempC: 24.5, dewPointC: 16.8, humidityPct: 62)?.level
+        XCTAssertNotNil(expected)
+        XCTAssertEqual(w.heatStressLevel, expected)
     }
 
     func test_activity_load_excludesWorkoutsOlderThan90Days() async throws {
