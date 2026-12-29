@@ -266,14 +266,16 @@ final class SettingsViewModelTests: XCTestCase {
     func test_healthKitTogglePersists() async throws {
         let suite = makeDefaults()
         let hkClient = MockHealthKitClient()
-        hkClient.authorizedTypes = [HealthKitService.heartRateType.identifier]
         let container = try makeContainer(hkClient: hkClient, defaults: suite)
         let vm = SettingsViewModel()
         await vm.refresh(container: container)
         XCTAssertFalse(vm.healthKitEnabled)
+        // 未授权 mock（authorizedTypes 为空）→ 未授权
         XCTAssertFalse(vm.healthKitAuthorized)
         XCTAssertTrue(vm.healthDataAvailable)
 
+        // 授权后开启开关：请求授权并刷新授权状态
+        hkClient.authorizedTypes = [HealthKitService.heartRateType.identifier]
         await vm.setHealthKitEnabled(true, container: container)
         XCTAssertTrue(container.healthKit.isEnabled)
         XCTAssertTrue(vm.healthKitEnabled)
@@ -315,8 +317,11 @@ final class SettingsViewModelTests: XCTestCase {
         let vm = SettingsViewModel()
         let secret = "token=SECRET_TOKEN_123456"
 
-        let api = vm.errorMessage(for: MiAuthError.api(code: 70016, message: "账号或密码错误"))
-        XCTAssertEqual(api, "登录失败（错误码 70016）：账号或密码错误")
+        // 服务端/内部原始文本一律不拼接进界面文案
+        let api = vm.errorMessage(for: MiAuthError.api(code: 70016, message: "Internal detail: \(secret)"))
+        XCTAssertEqual(api, "小米服务返回错误（错误码 70016），请稍后重试")
+        XCTAssertFalse(api.contains("SECRET_TOKEN"))
+        XCTAssertFalse(api.contains("Internal detail"))
 
         let expired = vm.errorMessage(for: MiAuthError.expired(secret))
         XCTAssertEqual(expired, "登录已过期，请重新登录小米账号")
@@ -369,9 +374,92 @@ final class SettingsViewModelTests: XCTestCase {
         XCTAssertEqual(SettingsViewModel.sleepHoursText(450), "7.5 小时")
         XCTAssertEqual(SettingsViewModel.sleepHoursText(480), "8 小时")
         XCTAssertEqual(SettingsViewModel.sleepHoursText(470), "7.8 小时")
+
+        // 同步阶段描述与按钮文案
+        XCTAssertNil(SettingsViewModel.syncPhaseDescription(SyncState()))
+        XCTAssertNil(SettingsViewModel.syncPhaseDescription(SyncState(syncing: true, phase: nil, days: nil)))
+        XCTAssertEqual(
+            SettingsViewModel.syncPhaseDescription(SyncState(syncing: true, phase: .quick, days: 3)),
+            "快速同步 3 天"
+        )
+        XCTAssertEqual(
+            SettingsViewModel.syncPhaseDescription(SyncState(syncing: true, phase: .backfill, days: 60)),
+            "回填 60 天"
+        )
+        XCTAssertEqual(
+            SettingsViewModel.syncPhaseDescription(SyncState(syncing: true, phase: .manual, days: nil)),
+            "手动同步"
+        )
+        XCTAssertEqual(
+            SettingsViewModel.syncPhaseDescription(SyncState(syncing: true, phase: .auto, days: 7)),
+            "自动同步"
+        )
+        XCTAssertEqual(
+            SettingsViewModel.syncPhaseDescription(SyncState(syncing: true, phase: .background, days: nil)),
+            "后台同步"
+        )
+        XCTAssertEqual(
+            SettingsViewModel.syncButtonTitle(syncing: true, state: SyncState(syncing: true, phase: .backfill, days: 60)),
+            "回填 60 天…"
+        )
+        XCTAssertEqual(
+            SettingsViewModel.syncButtonTitle(syncing: true, state: SyncState()),
+            "同步中…"
+        )
+        XCTAssertEqual(
+            SettingsViewModel.syncButtonTitle(syncing: false, state: SyncState(syncing: true, phase: .quick, days: 3)),
+            "立即同步"
+        )
+    }
+
+    // MARK: - 12. refresh 读取 syncState
+
+    func test_refresh_readsSyncStateFromSyncManager() async throws {
+        let container = try makeContainer()
+        let vm = SettingsViewModel()
+        // 初始：未同步
+        await vm.refresh(container: container)
+        XCTAssertEqual(vm.syncState, SyncState())
+        XCTAssertEqual(vm.syncState, container.syncManager.syncState)
+        XCTAssertNil(SettingsViewModel.syncPhaseDescription(vm.syncState))
+        // syncNow 结束后 syncing 复位、syncState 回落到 SyncManager 当前值
+        await vm.syncNow(container: container)
+        XCTAssertFalse(vm.syncing)
+        XCTAssertEqual(vm.syncState, container.syncManager.syncState)
     }
 
     // MARK: - 9. 天气位置保存与清理（粗粒度）
+
+    func test_weatherToggleWithoutCoords_doesNotEnable_untilLocationSaved() async throws {
+        let container = try makeContainer()
+        let vm = SettingsViewModel()
+        await vm.refresh(container: container)
+
+        // Toggle 开启但无坐标：仅提交 weatherHeatAdjust: true → normalized 因无有效坐标回退为关闭
+        await vm.saveProfile(UserProfilePatch(weatherHeatAdjust: true), container: container)
+        XCTAssertFalse(vm.profile.weatherHeatAdjust)
+        XCTAssertNil(vm.profile.weatherLat)
+        XCTAssertNil(vm.profile.weatherLon)
+        XCTAssertFalse(container.store.getUserProfile().weatherHeatAdjust)
+
+        // 保存位置（同时提交开启 + 粗粒度坐标 + 时区偏移）后才生效
+        let coarseLat = CoarseLocation.roundCoarseCoord(31.23456)
+        let coarseLon = CoarseLocation.roundCoarseCoord(121.45678)
+        await vm.saveProfile(
+            UserProfilePatch(
+                weatherHeatAdjust: true,
+                weatherLat: .value(coarseLat),
+                weatherLon: .value(coarseLon),
+                weatherTzOffsetMin: .value(480)
+            ),
+            container: container
+        )
+        XCTAssertTrue(vm.profile.weatherHeatAdjust)
+        XCTAssertEqual(vm.profile.weatherLat ?? 0, 31.2, accuracy: 1e-9)
+        XCTAssertEqual(vm.profile.weatherLon ?? 0, 121.5, accuracy: 1e-9)
+        XCTAssertEqual(vm.profile.weatherTzOffsetMin, 480)
+        XCTAssertTrue(container.store.getUserProfile().weatherHeatAdjust)
+    }
 
     func test_weatherLocation_roundsCoarseAndClears() async throws {
         let container = try makeContainer()

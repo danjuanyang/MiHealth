@@ -1,4 +1,5 @@
 import SwiftUI
+import Combine
 
 /// 小米账号页：登录状态、脱敏账号、区域、设备型号、同步状态与立即同步 / 重新登录 / 退出登录。
 struct MiAccountView: View {
@@ -8,6 +9,17 @@ struct MiAccountView: View {
     @State private var showLoginSheet: Bool = false
     @State private var showLogoutConfirm: Bool = false
     @State private var actionError: String? = nil
+
+    private var isSyncing: Bool {
+        vm.syncing || container.syncManager.isSyncing || vm.syncState.syncing
+    }
+
+    private var syncButtonTitle: String {
+        if vm.syncing {
+            return SettingsViewModel.syncButtonTitle(syncing: true, state: vm.syncState)
+        }
+        return SettingsViewModel.syncButtonTitle(syncing: isSyncing, state: container.syncManager.syncState)
+    }
 
     var body: some View {
         Form {
@@ -47,6 +59,13 @@ struct MiAccountView: View {
         }
         .refreshable {
             await vm.refresh(container: container)
+        }
+        .onReceive(container.syncManager.$syncState) { state in
+            vm.syncState = state
+        }
+        .onReceive(container.syncManager.$status) { status in
+            vm.syncStatus = status
+            vm.lastSyncError = status.lastSyncError
         }
         .sheet(isPresented: $showLoginSheet, onDismiss: {
             Task { await vm.refresh(container: container) }
@@ -97,6 +116,9 @@ struct MiAccountView: View {
                 SettingsViewModel.syncStatusLabel(vm.syncStatus.lastSyncStatus),
                 valueColor: syncStatusColor
             )
+            if let phaseText = SettingsViewModel.syncPhaseDescription(vm.syncState) {
+                labeledRow("当前阶段", phaseText)
+            }
             labeledRow("上次成功时间", SettingsViewModel.formatDateTime(vm.syncStatus.lastSyncAt, timeZone: container.timeZone()))
             if vm.syncStatus.consecutiveFailures > 0 {
                 labeledRow("连续失败次数", "\(vm.syncStatus.consecutiveFailures)", valueColor: .orange)
@@ -132,13 +154,13 @@ struct MiAccountView: View {
                 Task { await vm.syncNow(container: container) }
             } label: {
                 HStack {
-                    if vm.syncing || container.syncManager.isSyncing {
+                    if isSyncing {
                         ProgressView().padding(.trailing, 6)
                     }
-                    Text(vm.syncing || container.syncManager.isSyncing ? "同步中…" : "立即同步")
+                    Text(syncButtonTitle)
                 }
             }
-            .disabled(vm.syncing || container.syncManager.isSyncing)
+            .disabled(isSyncing)
 
             Button {
                 actionError = nil

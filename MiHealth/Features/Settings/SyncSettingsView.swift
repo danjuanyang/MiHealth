@@ -1,4 +1,5 @@
 import SwiftUI
+import Combine
 
 /// 同步设置：自动同步间隔、立即同步与同步状态卡片。
 struct SyncSettingsView: View {
@@ -9,6 +10,17 @@ struct SyncSettingsView: View {
     @State private var lastPersistedInterval: Int = 60
     @State private var loaded: Bool = false
     @State private var savedMessage: String? = nil
+
+    private var isSyncing: Bool {
+        vm.syncing || container.syncManager.isSyncing || vm.syncState.syncing
+    }
+
+    private var syncButtonTitle: String {
+        if vm.syncing {
+            return SettingsViewModel.syncButtonTitle(syncing: true, state: vm.syncState)
+        }
+        return SettingsViewModel.syncButtonTitle(syncing: isSyncing, state: container.syncManager.syncState)
+    }
 
     var body: some View {
         Form {
@@ -35,15 +47,15 @@ struct SyncSettingsView: View {
                 } label: {
                     HStack {
                         Spacer()
-                        if vm.syncing || container.syncManager.isSyncing {
+                        if isSyncing {
                             ProgressView().padding(.trailing, 6)
                         }
-                        Text(vm.syncing || container.syncManager.isSyncing ? "同步中…" : "立即同步")
+                        Text(syncButtonTitle)
                             .fontWeight(.semibold)
                         Spacer()
                     }
                 }
-                .disabled(vm.syncing || !vm.miConnected)
+                .disabled(isSyncing || !vm.miConnected)
 
                 if let savedMessage = savedMessage {
                     Text(savedMessage).font(.footnote).foregroundStyle(.secondary)
@@ -52,6 +64,9 @@ struct SyncSettingsView: View {
 
             Section("同步状态") {
                 statusRow("状态", SettingsViewModel.syncStatusLabel(vm.syncStatus.lastSyncStatus))
+                if let phaseText = SettingsViewModel.syncPhaseDescription(vm.syncState) {
+                    statusRow("当前阶段", phaseText)
+                }
                 statusRow("上次成功时间", SettingsViewModel.formatDateTime(vm.syncStatus.lastSyncAt, timeZone: container.timeZone()))
                 statusRow("连续失败次数", "\(vm.syncStatus.consecutiveFailures)")
                 statusRow("登录过期", vm.syncStatus.authExpired ? "是，请重新登录" : "否")
@@ -76,6 +91,14 @@ struct SyncSettingsView: View {
             interval = vm.profile.syncIntervalMinutes
             lastPersistedInterval = vm.profile.syncIntervalMinutes
             loaded = true
+        }
+        // 观察 SyncManager 的同步阶段（含后台 / 自动 / 登录后初始同步），实时刷新按钮与状态文本。
+        .onReceive(container.syncManager.$syncState) { state in
+            vm.syncState = state
+        }
+        .onReceive(container.syncManager.$status) { status in
+            vm.syncStatus = status
+            vm.lastSyncError = status.lastSyncError
         }
     }
 

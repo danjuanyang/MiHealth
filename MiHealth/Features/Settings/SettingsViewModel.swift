@@ -9,6 +9,7 @@ final class SettingsViewModel: ObservableObject {
     @Published var miUserId: String? = nil
     @Published var miRegion: String = ""
     @Published var syncStatus: SyncStatusInfo = .empty
+    @Published var syncState: SyncState = SyncState()
     @Published var syncing: Bool = false
     @Published var lastSyncError: String? = nil
     @Published var notificationsEnabled: Bool = false
@@ -31,6 +32,7 @@ final class SettingsViewModel: ObservableObject {
         miUserId = creds?.userId
         miRegion = creds?.region ?? ""
         syncStatus = container.syncManager.status
+        syncState = container.syncManager.syncState
         lastSyncError = container.syncManager.status.lastSyncError
         notificationsEnabled = container.notifications.isEnabled
         healthKitEnabled = container.healthKit.isEnabled
@@ -75,6 +77,7 @@ final class SettingsViewModel: ObservableObject {
     func syncNow(container: AppContainer) async {
         guard !syncing else { return }
         syncing = true
+        syncState = SyncState(syncing: true, phase: .manual, days: nil)
         defer { syncing = false }
         await container.syncManager.syncNow()
         refreshState(container: container)
@@ -106,8 +109,8 @@ final class SettingsViewModel: ObservableObject {
     nonisolated static func mapErrorMessage(for error: Error) -> String {
         if let auth = error as? MiAuthError {
             switch auth {
-            case .api(let code, let message):
-                return "登录失败（错误码 \(code)）：\(message)"
+            case .api(let code, _):
+                return "小米服务返回错误（错误码 \(code)），请稍后重试"
             case .expired:
                 return "登录已过期，请重新登录小米账号"
             case .network:
@@ -149,6 +152,34 @@ final class SettingsViewModel: ObservableObject {
         case .ok: return "正常"
         case .error: return "失败"
         }
+    }
+
+    /// 同步阶段中文描述（含天数，如「回填 60 天」）；非同步中返回 nil。
+    nonisolated static func syncPhaseDescription(_ state: SyncState) -> String? {
+        guard state.syncing, let phase = state.phase else { return nil }
+        switch phase {
+        case .quick:
+            if let days = state.days { return "快速同步 \(days) 天" }
+            return "快速同步"
+        case .backfill:
+            if let days = state.days { return "回填 \(days) 天" }
+            return "回填历史数据"
+        case .manual:
+            return "手动同步"
+        case .auto:
+            return "自动同步"
+        case .background:
+            return "后台同步"
+        }
+    }
+
+    /// 同步按钮文案：同步中显示阶段（如「回填 60 天…」），否则「立即同步」。
+    nonisolated static func syncButtonTitle(syncing: Bool, state: SyncState) -> String {
+        guard syncing else { return "立即同步" }
+        if let phase = syncPhaseDescription(state) {
+            return "\(phase)…"
+        }
+        return "同步中…"
     }
 
     /// 已登录账号的脱敏展示（`账号 ****1234`）；userId 不足 4 位时整体脱敏。

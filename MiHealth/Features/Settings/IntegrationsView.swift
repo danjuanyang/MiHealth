@@ -11,6 +11,8 @@ struct IntegrationsView: View {
     @State private var locationError: String? = nil
     @State private var savingLocation: Bool = false
     @State private var loaded: Bool = false
+    /// 本地待启用标记：Toggle 打开但尚未保存有效坐标时保持输入区可见（`normalized` 仅在坐标合法时保留开启状态）。
+    @State private var pendingEnable: Bool = false
 
     var body: some View {
         Form {
@@ -114,14 +116,15 @@ struct IntegrationsView: View {
     private var weatherSection: some View {
         Section {
             Toggle("跑步热应激补偿", isOn: Binding(
-                get: { vm.profile.weatherHeatAdjust },
+                get: { vm.profile.weatherHeatAdjust || pendingEnable },
                 set: { enabled in
                     Task { await setWeatherHeatAdjust(enabled) }
                 }
             ))
 
-            if vm.profile.weatherHeatAdjust {
-                if let lat = vm.profile.weatherLat, let lon = vm.profile.weatherLon {
+            if vm.profile.weatherHeatAdjust || pendingEnable {
+                if vm.profile.weatherHeatAdjust,
+                   let lat = vm.profile.weatherLat, let lon = vm.profile.weatherLon {
                     HStack {
                         Text("当前坐标")
                         Spacer()
@@ -135,7 +138,7 @@ struct IntegrationsView: View {
                         }
                     }
                 } else {
-                    Text("尚未设置城市位置，热应激补偿不会生效。")
+                    Text("尚未保存城市位置：输入纬度与经度并点击「保存位置」后热应激补偿才会生效。")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }
@@ -169,14 +172,17 @@ struct IntegrationsView: View {
                 }
                 .disabled(savingLocation)
 
-                Button("清除位置", role: .destructive) {
-                    Task { await clearLocation() }
+                if vm.profile.weatherHeatAdjust {
+                    Button("清除位置", role: .destructive) {
+                        Task { await clearLocation() }
+                    }
+                    .disabled(savingLocation)
                 }
             }
         } header: {
             Text("天气热应激")
         } footer: {
-            Text("仅使用约 0.1°（约 11km）城市级粗粒度位置匹配 Open-Meteo 历史天气；保存时坐标自动四舍五入到 0.1° 并记录当前时区偏移。")
+            Text("仅使用约 0.1°（约 11km）城市级粗粒度位置匹配 Open-Meteo 历史天气；保存位置时坐标自动四舍五入到 0.1° 并记录当前时区偏移，开启开关后需保存有效坐标才会生效。")
         }
     }
 
@@ -188,24 +194,26 @@ struct IntegrationsView: View {
             lonText = String(format: "%.1f", lon)
             locationError = nil
         }
+        if vm.profile.weatherHeatAdjust {
+            pendingEnable = false
+        }
     }
 
+    /// Toggle 仅控制输入区显示；开启本身不写入档案（无坐标时 `normalized` 会回退为关闭），
+    /// 关闭则清空已保存位置。
     private func setWeatherHeatAdjust(_ enabled: Bool) async {
         if enabled {
-            await vm.saveProfile(UserProfilePatch(weatherHeatAdjust: true), container: container)
-        } else {
-            await vm.saveProfile(
-                UserProfilePatch(
-                    weatherHeatAdjust: false,
-                    weatherLat: .null,
-                    weatherLon: .null,
-                    weatherTzOffsetMin: .null
-                ),
-                container: container
-            )
-            latText = ""
-            lonText = ""
+            pendingEnable = true
             locationError = nil
+        } else {
+            pendingEnable = false
+            if vm.profile.weatherHeatAdjust {
+                await clearLocation()
+            } else {
+                latText = ""
+                lonText = ""
+                locationError = nil
+            }
         }
     }
 
@@ -235,6 +243,7 @@ struct IntegrationsView: View {
             ),
             container: container
         )
+        pendingEnable = false
         latText = String(format: "%.1f", coarseLat)
         lonText = String(format: "%.1f", coarseLon)
     }
@@ -251,6 +260,7 @@ struct IntegrationsView: View {
             ),
             container: container
         )
+        pendingEnable = false
         latText = ""
         lonText = ""
         locationError = nil
