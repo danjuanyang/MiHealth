@@ -6,7 +6,8 @@ import GRDB
 ///
 /// 读取口径与参考 `packages/mobile/src/native/sqliteStore.ts` 的 SQL 查询一致。
 final class MetricStore: PulseDataReader {
-    private let database: HealthDatabase
+    /// 底层数据库连接（供 `AppContainer` 在仅注入 store 时复用同一连接，避免另开空库）。
+    let database: HealthDatabase
 
     init(_ database: HealthDatabase) {
         self.database = database
