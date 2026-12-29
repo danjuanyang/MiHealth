@@ -409,13 +409,13 @@ final class SyncManagerTests: XCTestCase {
         // 不清凭据。
         XCTAssertEqual(credsStore.loadCredentials()?.userId, "A")
 
-        // 重新写入状态后 logout：清凭据 + 清库 + 重置状态。
+        // 重新写入状态后 logout：清凭据 + 清库 + 重置状态，但保留稳定 deviceId（参考登出语义，供重新登录复用）。
         try store.saveSyncStatus(s)
         try store.setLastMiUserId("A")
         manager.recoverOnLaunch()
         manager.logout()
         XCTAssertNil(credsStore.loadCredentials())
-        XCTAssertNil(credsStore.getStableDeviceId())
+        XCTAssertEqual(credsStore.getStableDeviceId(), "dev_A")
         XCTAssertEqual(try store.getSyncStatus(), .empty)
         XCTAssertNil(try store.getLastMiUserId())
         XCTAssertEqual(manager.status, .empty)
@@ -466,9 +466,258 @@ final class SyncManagerTests: XCTestCase {
         let hrStart = MiDataTestSupport.decryptPayload(hrReq)["start_time"] as? Int
         XCTAssertEqual(hrStart, (now - 3600) - 6 * 3600)
     }
+
+    // MARK: - 附加：取消恢复竞态（同秒内新同步不得被旧任务覆盖）
+
+    func test_cancelled_old_sync_does_not_clobber_new_sync_same_second() async throws {
+        let store = try makeStore()
+        let credsA = makeCreds(userId: "A", deviceId: "dev_A") // serviceToken = svc_A
+        let credsB = MiCredentials(
+            userId: "A", ssecurity: MiDataTestSupport.ssecurity, serviceToken: "svc_B",
+            passToken: "pt_B", deviceId: "dev_A", region: "sg", cUserId: "c_A"
+        )
+        let credsStore = InMemoryCredentialStore(creds: credsA, deviceId: "dev_A")
+        try store.setLastMiUserId("A")
+        let fixedNow = 1_765_000_000
+        var oldStatus = SyncStatusInfo.empty
+        oldStatus.lastSyncAt = fixedNow - 3600
+        oldStatus.lastAttemptAt = fixedNow - 3600
+        oldStatus.lastSyncStatus = .ok
+        try store.saveSyncStatus(oldStatus)
+
+        let transport = TwoPhaseHangTransport(oldToken: "svc_A", newToken: "svc_B")
+        let manager = SyncManager(
+            store: store, credentials: credsStore, transport: transport, timeZone: { "Asia/Taipei" }
+        )
+        manager.now = { fixedNow }
+
+        // 旧同步（auto，凭据 A）：所有请求挂在 gate1。
+        let oldTask = Task { await manager.sync(phase: .auto, days: 7) }
+        await transport.waitUntilEnteredOld(1)
+
+        // 取消旧同步，切到新凭据（B）并同秒（同 attemptAt = fixedNow）启动新同步（manual）：请求挂在 gate2。
+        manager.cancelPending()
+        try credsStore.saveCredentials(credsB, persistStableDeviceId: false)
+        let newTask = Task { await manager.sync(phase: .manual, days: 7) }
+        await transport.waitUntilEnteredNew(1)
+
+        // 此时磁盘为新同步写入的 syncing + lastAttemptAt = fixedNow。
+        XCTAssertEqual(try store.getSyncStatus().lastSyncStatus, .syncing)
+        XCTAssertEqual(try store.getSyncStatus().lastAttemptAt, fixedNow)
+
+        // 先放行被取消的旧任务：它走到 restoreIfCancelled 时新同步仍在进行中（inFlight != nil），
+        // 必须跳过恢复，不得把磁盘状态覆盖回旧 prevStatus（ok + 旧游标）。
+        transport.releaseGate1()
+        _ = await oldTask.value
+        let duringNew = try store.getSyncStatus()
+        XCTAssertEqual(duringNew.lastSyncStatus, .syncing, "旧任务取消恢复覆盖了新同步的 syncing 状态")
+        XCTAssertEqual(duringNew.lastAttemptAt, fixedNow)
+        XCTAssertEqual(duringNew.lastSyncAt, fixedNow - 3600)
+
+        // 再放行新同步：完成后游标推进到 fixedNow、状态 ok。
+        transport.releaseGate2()
+        _ = await newTask.value
+        let finalStatus = try store.getSyncStatus()
+        XCTAssertEqual(finalStatus.lastSyncStatus, .ok)
+        XCTAssertEqual(finalStatus.lastSyncAt, fixedNow)
+        XCTAssertEqual(finalStatus.lastAttemptAt, fixedNow)
+        XCTAssertEqual(manager.status, finalStatus)
+    }
+
+    // MARK: - 附加：天气补全从本地库取近 120 天运动（而非仅本次批次）
+
+    func test_enrichWorkoutWeather_uses_recent_db_workouts() async throws {
+        let store = try makeStore()
+        let creds = makeCreds(userId: "A", deviceId: "dev_A")
+        let credsStore = InMemoryCredentialStore(creds: creds, deviceId: "dev_A")
+        try store.setLastMiUserId("A")
+        try store.saveSyncStatus(.empty)
+        // 开启天气热应激并设置粗粒度坐标。
+        var patch = UserProfilePatch()
+        patch.weatherHeatAdjust = true
+        patch.weatherLat = .value(25.0)
+        patch.weatherLon = .value(121.6)
+        patch.weatherTzOffsetMin = .value(480)
+        _ = try store.saveUserProfile(patch)
+
+        let fixedNow = Int(Date().timeIntervalSince1970)
+        let tz = "Asia/Taipei"
+        let today = TimeUtil.formatDateInTz(fixedNow, timeZone: tz)
+        let workoutStart = fixedNow - 2 * 86_400 // 户外跑步在 2 天前（计入 forecast 窗口）
+        let tzOffsetMin = 480
+        let workout = WorkoutRecord(
+            startTime: workoutStart, endTime: workoutStart + 1800,
+            sportKey: "outdoor_running", category: "running",
+            sportType: nil, durationSec: 1800, distanceM: 5000, calories: 300,
+            avgHr: nil, maxHr: nil, minHr: nil, avgPaceSecPerKm: nil, maxSpeedKmh: nil,
+            steps: nil, avgCadence: nil,
+            zonesSec: WorkoutHrZonesSec(warmup: 0, fatBurn: 0, aerobic: 0, anaerobic: 0, extreme: 0),
+            elevationGainM: nil, elevationLossM: nil, aerobicEffect: nil, anaerobicEffect: nil,
+            recoveryTimeHours: nil, avgStrideCm: nil, avgGroundContactMs: nil,
+            tzOffsetMin: tzOffsetMin,
+            weatherTempC: nil, weatherHumidityPct: nil, weatherDewPointC: nil, weatherCityId: nil
+        )
+        // 历史运动已入库。
+        _ = try store.upsertBatch(
+            ParsedSyncBatch(
+                heartRate: [], restingHr: [], sleep: [], spo2: [], steps: [], calories: [],
+                workouts: [workout]
+            ),
+            timeZone: tz
+        )
+        let startDate = TimeUtil.shiftIsoDate(today, -120)
+        let storedWorkouts = store.getWorkoutsByDateRange(startDate, today)
+        XCTAssertEqual(storedWorkouts.count, 1)
+
+        let transport = MiDataMockTransport { req in
+            let signed = SyncManagerTests.resolveSignedNonce(req)
+            return SyncManagerTests.encryptedEmpty(req, signed)
+        }
+        let manager = SyncManager(store: store, credentials: credsStore, transport: transport, timeZone: { tz })
+        manager.now = { fixedNow }
+        let weatherCalls = CounterBox()
+        manager.weatherHttpGetJson = { _, _ in
+            _ = weatherCalls.next()
+            // 返回覆盖该运动时间附近的逐小时样本。
+            let hourTs = Double(workoutStart - workoutStart % 3600)
+            return [
+                "hourly": [
+                    "time": [hourTs, hourTs + 3600] as [Any],
+                    "temperature_2m": [21.5, 22.0] as [Any],
+                    "relative_humidity_2m": [60, 61] as [Any],
+                    "dew_point_2m": [12.0, 12.5] as [Any],
+                ] as [String: Any],
+            ]
+        }
+
+        // 本次同步批次空（无运动）：仍应触发天气补全（从 DB 取历史运动）。
+        _ = await manager.sync(phase: .auto, days: 7)
+        XCTAssertGreaterThanOrEqual(weatherCalls.value, 1)
+        XCTAssertEqual(try store.getSyncStatus().lastSyncStatus, .ok)
+
+        // 历史运动已补全天气字段。
+        let after = store.getWorkoutsByDateRange(startDate, today).first?.workout
+        XCTAssertNotNil(after?.weatherTempC)
+        XCTAssertEqual(after?.weatherTempC ?? 0, 21.5, accuracy: 1e-6)
+        XCTAssertEqual(after?.weatherHumidityPct, 60)
+        XCTAssertEqual(after?.weatherCityId, "25.0,121.6")
+    }
 }
 
 // MARK: - 测试辅助
+
+/// 两阶段挂起传输：按 Cookie 中的 `serviceToken` 区分旧同步（`oldToken`，挂在 gate1）与
+/// 新同步（`newToken`，挂在 gate2），便于精确控制「旧任务被取消后恢复」与「新同步完成」的先后顺序。
+final class TwoPhaseHangTransport: MiHttpTransport, @unchecked Sendable {
+    private let oldToken: String
+    private let newToken: String
+    private let lock = NSLock()
+    private var entered1 = 0
+    private var entered2 = 0
+    private var waiters1: [CheckedContinuation<Void, Never>] = []
+    private var waiters2: [CheckedContinuation<Void, Never>] = []
+    private var released1 = false
+    private var released2 = false
+
+    init(oldToken: String, newToken: String) {
+        self.oldToken = oldToken
+        self.newToken = newToken
+    }
+
+    var enteredOld: Int {
+        lock.lock(); defer { lock.unlock() }
+        return entered1
+    }
+
+    var enteredNew: Int {
+        lock.lock(); defer { lock.unlock() }
+        return entered2
+    }
+
+    func releaseGate1() {
+        lock.lock()
+        released1 = true
+        let pending = waiters1
+        waiters1 = []
+        lock.unlock()
+        for cont in pending { cont.resume() }
+    }
+
+    func releaseGate2() {
+        lock.lock()
+        released2 = true
+        let pending = waiters2
+        waiters2 = []
+        lock.unlock()
+        for cont in pending { cont.resume() }
+    }
+
+    func waitUntilEnteredOld(_ target: Int) async {
+        while enteredOld < target {
+            try? await Task.sleep(nanoseconds: 1_000_000)
+        }
+    }
+
+    func waitUntilEnteredNew(_ target: Int) async {
+        while enteredNew < target {
+            try? await Task.sleep(nanoseconds: 1_000_000)
+        }
+    }
+
+    func request(_ req: MiHttpRequest) async throws -> MiHttpResponse {
+        let signed = SyncManagerTests.resolveSignedNonce(req)
+        let cookie = req.headers["Cookie"] ?? ""
+        let isOld = cookie.contains("serviceToken=\(oldToken)")
+        let isNew = cookie.contains("serviceToken=\(newToken)")
+        await waitForGate(isOld: isOld, isNew: isNew)
+        return SyncManagerTests.encryptedEmpty(req, signed)
+    }
+
+    private func waitForGate(isOld: Bool, isNew: Bool) async {
+        lock.lock()
+        if isOld {
+            entered1 += 1
+            if released1 {
+                lock.unlock()
+                return
+            }
+            await withCheckedContinuation { (cont: CheckedContinuation<Void, Never>) in
+                waiters1.append(cont)
+                lock.unlock()
+            }
+        } else if isNew {
+            entered2 += 1
+            if released2 {
+                lock.unlock()
+                return
+            }
+            await withCheckedContinuation { (cont: CheckedContinuation<Void, Never>) in
+                waiters2.append(cont)
+                lock.unlock()
+            }
+        } else {
+            lock.unlock()
+        }
+    }
+}
+
+/// 线程安全的计数器（测试用）。
+final class CounterBox: @unchecked Sendable {
+    private let lock = NSLock()
+    private var count = 0
+
+    @discardableResult
+    func next() -> Int {
+        lock.lock(); defer { lock.unlock() }
+        count += 1
+        return count
+    }
+
+    var value: Int {
+        lock.lock(); defer { lock.unlock() }
+        return count
+    }
+}
 
 private extension MetricStore {
     /// 仅设置同步间隔（其余字段取档案默认值）。

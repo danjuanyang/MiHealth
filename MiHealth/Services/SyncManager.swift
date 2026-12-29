@@ -77,12 +77,17 @@ final class SyncManager: ObservableObject {
     let credentials: CredentialStoring
     let transport: MiHttpTransport
     var timeZone: () -> String
+    /// 当前 Unix 秒（测试可注入固定时钟，保证同秒内的竞态场景可确定复现）。
+    var now: () -> Int = { Int(Date().timeIntervalSince1970) }
 
     /// 供 NotificationService / HealthKitService / UI 订阅的同步完成回调。
     var onSyncFinished: ((SyncOutcome) -> Void)?
 
     /// 测试注入点：在 `clearLocalData()` 真正清库前调用；抛错可模拟清理失败（验证账号切换回滚）。
     var onBeforeClearForTest: (() throws -> Void)?
+
+    /// 测试注入点：天气 HTTP GET 实现（nil 时由 `fetchOutdoorWorkoutWeather` 走 `URLSession.shared`）。
+    var weatherHttpGetJson: WeatherHttpGetJson?
 
     private let generationBox = SyncGeneration()
     private var inFlight: InFlightSync?
@@ -189,11 +194,12 @@ final class SyncManager: ObservableObject {
         dataVersion += 1
     }
 
-    /// 退出登录：取消进行中的同步、清除凭据与稳定 deviceId、清空本地数据并重置状态。
+    /// 退出登录：取消进行中的同步、清除凭据、清空本地数据并重置状态。
+    /// 刻意**保留**稳定 `deviceId`（`mi_device_id_v1`）供重新登录复用（参考 `mobileBackend.ts` 登出只清
+    /// `mi_credentials_v1`），避免重新登录时被小米视为新设备。
     func logout() {
         cancelPending()
         credentials.clearCredentials()
-        credentials.clearStableDeviceId()
         try? performClearLocalData()
         status = .empty
     }
@@ -337,7 +343,7 @@ final class SyncManager: ObservableObject {
             return .zero
         }
         let tz = timeZone()
-        let attemptAt = Int(Date().timeIntervalSince1970)
+        let attemptAt = now()
 
         // 兼容旧版本升级：缺失 last_mi_user_id 时回填，避免切换账号未清旧数据。
         if ((try? store.getLastMiUserId()) ?? nil) == nil {
@@ -402,7 +408,7 @@ final class SyncManager: ObservableObject {
             return .zero
         }
 
-        let nowDone = Int(Date().timeIntervalSince1970)
+        let nowDone = now()
         let hasPartialFailures = !result.batch.failedStreams.isEmpty
         // 非 critical 流部分失败时不推进增量游标（下次重试缺失窗口），并累加失败计数以便自动同步退避。
         var doneStatus = prevStatus
@@ -418,8 +424,8 @@ final class SyncManager: ObservableObject {
         try? store.saveSyncStatus(doneStatus)
         dataVersion += 1
 
-        // 可选天气补全（仅当用户开启天气热应激且坐标合法、批次含运动记录）；失败忽略。
-        await enrichWorkoutWeather(batch: result.batch, expectedGen: expectedGen)
+        // 可选天气补全（仅当用户开启天气热应激且坐标合法）；从本地库取近 120 天运动补全；失败忽略。
+        await enrichWorkoutWeather(expectedGen: expectedGen)
 
         // 健康异常雷达（供本地通知判断）。
         let today = TimeUtil.formatDateInTz(nowDone, timeZone: tz)
@@ -448,17 +454,27 @@ final class SyncManager: ObservableObject {
         return counts
     }
 
-    /// 后台补全户外运动天气；仅更新本账号位置匹配的户外运动，失败静默。
-    private func enrichWorkoutWeather(batch: ParsedSyncBatch, expectedGen: Int) async {
+    /// 后台补全户外运动天气（对齐参考 `mobileSync.ts` 的 `enrichWorkoutWeather`）：
+    /// 从本地库读取近 120 天运动记录（而非仅本批次），覆盖用户后开启天气热应激 / 坐标变更 /
+    /// 增量同步窗口无旧运动等场景，使历史运动也能补齐 Open-Meteo 天气。失败静默。
+    private func enrichWorkoutWeather(expectedGen: Int) async {
         let profile = store.getUserProfile()
         guard profile.weatherHeatAdjust,
               CoarseLocation.isValidCoarseLocation(profile.weatherLat, profile.weatherLon),
-              let lat = profile.weatherLat, let lon = profile.weatherLon,
-              !batch.workouts.isEmpty else {
+              let lat = profile.weatherLat, let lon = profile.weatherLon else {
             return
         }
+        let tz = timeZone()
+        let nowSec = now()
+        let todayIso = TimeUtil.formatDateInTz(nowSec, timeZone: tz)
+        let startDate = TimeUtil.shiftIsoDate(todayIso, -120)
+        let rows = store.getWorkoutsByDateRange(startDate, todayIso)
+        let workouts = rows.map { $0.workout }
+        guard !workouts.isEmpty else { return }
         let location = CoarseWeatherLocation(lat: lat, lon: lon, tzOffsetMin: profile.weatherTzOffsetMin)
-        let updates = await fetchOutdoorWorkoutWeather(location: location, workouts: batch.workouts)
+        let updates = await fetchOutdoorWorkoutWeather(
+            location: location, workouts: workouts, nowSec: nowSec, httpGetJson: weatherHttpGetJson
+        )
         guard !updates.isEmpty, generationBox.current() == expectedGen, !Task.isCancelled else { return }
         _ = try? store.updateWorkoutWeather(updates)
     }
@@ -517,15 +533,18 @@ final class SyncManager: ObservableObject {
             newHealthAlert: nil,
             credentialsUpdated: false,
             batch: nil,
-            targetDate: Self.safeTargetDate(timeZone: timeZone())
+            targetDate: TimeUtil.formatDateInTz(now(), timeZone: timeZone())
         )
         onSyncFinished?(outcome)
         return .zero
     }
 
-    /// 取消 / 账号切换时恢复 `syncing` 状态（仅当磁盘状态仍属于本次尝试）。
+    /// 取消 / 账号切换时恢复 `syncing` 状态（仅当磁盘状态仍属于本次尝试，且没有新同步在跑）。
     private func restoreIfCancelled(expectedGen: Int, prevStatus: SyncStatusInfo, attemptAt: Int) {
-        // 已被 cancelPending / 新登录接管时不覆盖更新的状态（新同步 / 登出会写新 attemptAt 或非 syncing 状态）。
+        // 参考 `mobileSync.ts:434-448` 的 `this.inFlight === null` 守卫：若 `cancelPending()` 后同秒内已启动
+        // 新同步（`inFlight != nil`），旧任务被取消后不得把新同步写下的 `syncing`（同 `attemptAt` 秒粒度）
+        // 覆盖回旧 `prevStatus`，否则会丢失新同步的状态/游标。
+        guard inFlight == nil else { return }
         let current = (try? store.getSyncStatus()) ?? status
         if current.lastSyncStatus == .syncing && current.lastAttemptAt == attemptAt {
             var restored = prevStatus
@@ -537,7 +556,4 @@ final class SyncManager: ObservableObject {
         }
     }
 
-    private static func safeTargetDate(timeZone: String) -> String {
-        TimeUtil.formatDateInTz(Int(Date().timeIntervalSince1970), timeZone: timeZone)
-    }
 }
