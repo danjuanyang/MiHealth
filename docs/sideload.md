@@ -85,7 +85,7 @@ unzip -l MiHealth-unsigned.ipa | head -20
 ### 3.4 Bundle ID 冲突
 
 - 应用 Bundle ID 固定为 `com.mihealth.app`。若同一设备上已安装另一个 `com.mihealth.app`（例如你自己用 Xcode 直接部署的版本），签名工具会报冲突；
-- 处理方式：先删除已安装的旧版本再侧载；或在签名 / 工程配置中修改 Bundle ID（例如改为 `com.example.mihealth`）。注意：修改 Bundle ID 后，钥匙串中的旧凭据与本地数据不会自动迁移，需要重新登录；健康数据授权也需重新确认。
+- 处理方式：先删除已安装的旧版本再侧载；或在 `project.yml` 中修改两处 target 的 `PRODUCT_BUNDLE_IDENTIFIER`（应用如改为 `com.example.mihealth`，测试 target 改为对应 `<新 Bundle ID>.tests`）后重新 `xcodegen generate` 并让 CI 重新构建（或在 Xcode 工程的 Signing & Capabilities 中改）。注意：修改 Bundle ID 后，钥匙串中的旧凭据与本地数据不会自动迁移，需要重新登录；健康数据授权也需重新确认。
 
 ## 4. 签名与 entitlement 注意事项
 
@@ -113,7 +113,7 @@ unzip -l MiHealth-unsigned.ipa | head -20
 ### 4.4 推送通知
 
 - 应用**没有远程推送**（无 `aps-environment` entitlement，也不依赖 APNs），只使用本地通知（`UNUserNotificationCenter`）；
-- 本地通知只需要用户在系统弹窗中允许通知权限，与开发者账号 / 描述文件无关；若未授权，可在「设置 → 集成 → 通知」点击「去系统设置」开启。
+- 本地通知只需要用户在系统弹窗中允许通知权限，与开发者账号 / 描述文件无关；若未授权，可在「设置 → 集成 → 通知、健康与算法」点击「去系统设置」开启。
 
 ### 4.5 Keychain
 
@@ -162,7 +162,7 @@ unzip -l MiHealth-unsigned.ipa | head -20
 
 - [ ] 设置 → 集成 → 打开「本地通知」，允许系统通知权限；
 - [ ] 制造一次同步失败（如飞行模式下手动同步），应收到「同步失败」本地通知；
-- [ ] 健康雷达为 `watch` / `alert` 时（如夜间血氧等信号异常），同步完成后应收到「身体异常提醒」；同一错误 / 同一天同一状态不重复提醒；
+- [ ] 健康雷达为 `watch` / `alert` 时（如夜间血氧等信号异常），同步完成后应收到「身体异常提醒」；按去重键（失败类型 / 日期 + 雷达状态）去重，同一键不重复提醒，与上一次提醒的键不同则会提醒；
 - [ ] 关闭开关后不再发送；未授权时可在集成页点击「去系统设置」开启。
 
 ### 5.6 HealthKit（如 entitlement 可用）

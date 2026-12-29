@@ -122,7 +122,7 @@ MiHealth/
 
 Tests/MiHealthTests/          28 个 XCTestCase 类、295 个测试方法（含 9 份黄金向量对拍）
 scripts/golden/               Node / tsx 黄金向量生成脚本（gen-*.ts）与 fixtures/（9 个 JSON）
-docs/                         设计规格、实现计划与侧载指南
+docs/                         设计规格与实现计划（docs/superpowers/）及侧载指南（docs/sideload.md）
 .github/workflows/            build-ipa.yml（CI：测试 + 未签名 IPA）
 project.yml                   XcodeGen 工程定义（不提交 MiHealth.xcodeproj）
 ```
