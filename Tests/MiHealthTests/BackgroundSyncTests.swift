@@ -147,4 +147,30 @@ final class BackgroundSyncTests: XCTestCase {
         let ok = await bg.performScheduledSync()
         XCTAssertFalse(ok)
     }
+
+    func test_expiration_reschedulesNextRefresh() throws {
+        let store = try MetricStore(path: ":memory:")
+        let manager = makeManager(store: store, credsStore: InMemoryCredentialStore())
+        let scheduler = MockBGTaskScheduler()
+        let bg = BackgroundSync(syncManager: manager, scheduler: scheduler)
+
+        // 默认间隔 60 分钟：过期处理会取消进行中任务并重新提交下一次刷新。
+        let baseline = scheduler.submittedRequests.count
+        bg.handleExpiration()
+        XCTAssertEqual(scheduler.submittedRequests.count, baseline + 1)
+        XCTAssertEqual(scheduler.submittedRequests.last?.identifier, BackgroundSync.taskIdentifier)
+        let request = try XCTUnwrap(scheduler.submittedRequests.last as? BGAppRefreshTaskRequest)
+        let earliest = try XCTUnwrap(request.earliestBeginDate)
+        let expected = Date().addingTimeInterval(60 * 60)
+        XCTAssertEqual(earliest.timeIntervalSince1970, expected.timeIntervalSince1970, accuracy: 120.0)
+        XCTAssertFalse(manager.isSyncing)
+
+        // 间隔为 0（关闭自动同步）：过期处理取消请求且不新增 submit。
+        try saveSyncProfile(store, minutes: 0)
+        let submittedBefore = scheduler.submittedRequests.count
+        bg.handleExpiration()
+        XCTAssertEqual(scheduler.submittedRequests.count, submittedBefore)
+        XCTAssertTrue(scheduler.cancelledIdentifiers.contains(BackgroundSync.taskIdentifier))
+        XCTAssertFalse(manager.isSyncing)
+    }
 }

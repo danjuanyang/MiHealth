@@ -194,6 +194,17 @@ final class SyncManager: ObservableObject {
         dataVersion += 1
     }
 
+    /// 仅清空本地健康指标并重置同步游标（保留 Keychain 凭据与个人资料）。
+    /// 清空 `sync_status` / `last_mi_user_id` 后，下次增量同步会按全量窗口重新拉取历史数据。
+    func clearHealthMetricsAndResetCursor() throws {
+        cancelPending()
+        try store.clearHealthMetrics()
+        try store.saveSyncStatus(.empty)
+        try store.setLastMiUserId(nil)
+        status = .empty
+        dataVersion += 1
+    }
+
     /// 退出登录：取消进行中的同步、清除凭据、清空本地数据并重置状态。
     /// 刻意**保留**稳定 `deviceId`（`mi_device_id_v1`）供重新登录复用（参考 `mobileBackend.ts` 登出只清
     /// `mi_credentials_v1`），避免重新登录时被小米视为新设备。
@@ -271,12 +282,14 @@ final class SyncManager: ObservableObject {
 
     /// 计划同步判定：读取用户同步间隔并用 `SyncPolicy.isScheduledSyncDue` 判定是否到期；
     /// 到期则执行一次 auto 同步并返回 true（同步成功时），否则返回 false。
-    func scheduledSyncIfDue(nowSec: Int = Int(Date().timeIntervalSince1970)) async -> Bool {
+    /// `nowSec` 为 nil 时使用可注入时钟 `now()`（测试可替换为固定时钟）。
+    func scheduledSyncIfDue(nowSec: Int? = nil) async -> Bool {
         guard inFlight == nil else { return false }
         guard credentials.loadCredentials() != nil else { return false }
         let profile = store.getUserProfile()
         let intervalMinutes = profile.syncIntervalMinutes
         if intervalMinutes <= 0 { return false }
+        let ts = nowSec ?? now()
         let currentStatus = (try? store.getSyncStatus()) ?? status
         let due = SyncPolicy.isScheduledSyncDue(
             intervalMinutes: intervalMinutes,
@@ -285,7 +298,7 @@ final class SyncManager: ObservableObject {
             lastSyncStatus: currentStatus.lastSyncStatus,
             consecutiveFailures: currentStatus.consecutiveFailures,
             authExpired: currentStatus.authExpired,
-            nowSec: nowSec,
+            nowSec: ts,
             minGapSec: Self.minAutoSyncGapSec
         )
         if !due { return false }

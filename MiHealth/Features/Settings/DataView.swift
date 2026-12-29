@@ -71,7 +71,7 @@ struct DataView: View {
             } header: {
                 Text("清理数据")
             } footer: {
-                Text("清空健康指标会删除本地 8 张指标表（保留个人资料与登录状态）；清空全部数据会同时退出小米账号并删除本地同步状态。")
+                Text("清空健康指标会删除本地 8 张指标表并重置同步游标（保留个人资料与登录状态），下次同步将重新拉取历史数据（按同步间隔/手动同步触发）；清空全部数据会同时退出小米账号并删除本地同步状态。")
             }
 
             if let actionMessage = actionMessage {
@@ -89,12 +89,14 @@ struct DataView: View {
         .alert("清空健康指标？", isPresented: $showClearMetricsConfirm) {
             Button("取消", role: .cancel) {}
             Button("清空", role: .destructive) {
-                vm.clearHealthMetrics(container: container)
+                let ok = vm.clearHealthMetrics(container: container)
                 reloadCounts()
-                actionMessage = "已清空本地健康指标。"
+                actionMessage = ok
+                    ? "已清空本地健康指标，下次同步将重新拉取历史数据。"
+                    : "清空失败，请稍后重试。"
             }
         } message: {
-            Text("将删除本地心率、睡眠、步数等全部健康数据，且无法恢复。个人资料与登录状态会保留。")
+            Text("将删除本地心率、睡眠、步数等全部健康数据并重置同步游标，且无法恢复。个人资料与登录状态会保留，清空后下次同步会重新拉取历史数据（按同步间隔/手动同步触发）。")
         }
         .alert("清空全部数据并退出登录？", isPresented: $showClearAllConfirm) {
             Button("取消", role: .cancel) {}

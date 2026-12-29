@@ -1,12 +1,68 @@
 import Foundation
+import Combine
 import HealthKit
+import BackgroundTasks
 import XCTest
 @testable import MiHealth
+
+/// 可变时钟盒（引用类型，供 `@escaping () -> Int` 闭包读取并在测试中调整）。
+private final class MutableClock {
+    var now: Int
+
+    init(_ now: Int) {
+        self.now = now
+    }
+}
+
+/// 线程计数盒：后台线程测试跨线程记录计数（避免在并发闭包中直接捕获 var）。
+private final class ThreadRecorder: @unchecked Sendable {
+    private let lock = NSLock()
+    private var entries: [(isMainThread: Bool, label: String)] = []
+
+    func record(_ label: String) {
+        let isMain = Thread.isMainThread
+        lock.lock()
+        entries.append((isMain, label))
+        lock.unlock()
+    }
+
+    var snapshot: [(isMainThread: Bool, label: String)] {
+        lock.lock(); defer { lock.unlock() }
+        return entries
+    }
+}
+
+/// `PulseDataReader` 记录器：在 `getUserProfile()`（以及其它读取方法）记录调用线程，用于验证异步分析确实离开主线程。
+private final class ThreadRecordingReader: PulseDataReader, @unchecked Sendable {
+    let recorder = ThreadRecorder()
+    private let profile: UserProfileSettings
+
+    init(profile: UserProfileSettings = .defaultProfile) {
+        self.profile = profile
+    }
+
+    func getUserProfile() -> UserProfileSettings {
+        recorder.record("getUserProfile")
+        return profile
+    }
+    func getSleepSessionsByDateRange(_ startDate: String, _ endDate: String) -> [StoredSleepRow] { [] }
+    func getRestingHrRange(_ startDate: String, _ endDate: String) -> [String: Int] { [:] }
+    func getHeartRateByDateRange(_ startDate: String, _ endDate: String) -> [String: [HeartRateSample]] { [:] }
+    func getSpO2ByDateRange(_ startDate: String, _ endDate: String) -> [String: [Int]] { [:] }
+    func getSpO2SamplesWithTimestampsByDateRange(_ startDate: String, _ endDate: String) -> [SpO2Sample] { [] }
+    func getStressByDateRange(_ startDate: String, _ endDate: String) -> [String: [StressSample]] { [:] }
+    func getStepsByDateRange(_ startDate: String, _ endDate: String) -> [String: Int] { [:] }
+    func getHourlyStepsByDateRange(_ startDate: String, _ endDate: String) -> [String: [HourlyStep]] { [:] }
+    func getCaloriesByDateRange(_ startDate: String, _ endDate: String) -> [String: Int] { [:] }
+    func getWorkoutsByDateRange(_ startDate: String, _ endDate: String) -> [StoredWorkoutRow] { [] }
+}
 
 /// 任务 14：AppContainer 依赖注入、分析缓存与同步完成串联测试。
 @MainActor
 final class AppContainerTests: XCTestCase {
     private let tz = "Asia/Taipei"
+    /// 2026-06-15 10:30:00 UTC = 2026-06-15 18:30 Asia/Taipei（固定时钟，避免跨小时/午夜偶发）。
+    private let fixedNow = 1_781_519_400
 
     private func makeDefaults() -> UserDefaults {
         let name = "AppContainerTests.\(UUID().uuidString)"
@@ -18,6 +74,39 @@ final class AppContainerTests: XCTestCase {
     private nonisolated static func makeTransport() -> MiDataMockTransport {
         MiDataMockTransport { _ in
             MiHttpResponse(status: 200, ok: true, headers: [:], setCookies: [], text: "{}", bytes: nil)
+        }
+    }
+
+    /// 加密空数据 mock 传输（与 `SyncManagerTests.successTransport` 同构，供前台到期同步测试使用）。
+    private nonisolated static func makeEncryptedEmptyTransport() -> MiDataMockTransport {
+        MiDataMockTransport { req in
+            let form = MiDataTestSupport.parseForm(req.body ?? "")
+            let signed = MiCrypto.computeSignedNonce(
+                ssecurityBase64: MiDataTestSupport.ssecurity, nonceBase64: form["_nonce"] ?? ""
+            )
+            let url = URL(string: req.url)
+            let host = url?.host ?? ""
+            let path = url?.path ?? ""
+            let result: [String: Any]
+            switch path {
+            case "/app/v1/data/get_fitness_data_by_time":
+                result = ["data_list": [] as [Any], "has_more": false]
+            case "/app/v1/data/get_sport_records_by_time":
+                result = ["sport_records": [] as [Any], "has_more": false]
+            case "/app/v1/source/get_source_list":
+                result = ["list": [] as [Any]]
+            default:
+                result = ["data_list": [] as [Any]]
+            }
+            // 天气 GET（Open-Meteo）等非小米数据域名直接返回普通 JSON 文本，避免被当作加密响应。
+            if !host.contains("xiaomi") && !path.hasPrefix("/app/") {
+                return MiHttpResponse(
+                    status: 200, ok: true, headers: [:], setCookies: [], text: "{}", bytes: nil
+                )
+            }
+            return MiDataTestSupport.encryptedResponse(
+                signedNonce: signed, json: ["code": 0, "result": result]
+            )
         }
     }
 
@@ -33,7 +122,9 @@ final class AppContainerTests: XCTestCase {
         db: HealthDatabase? = nil,
         store: MetricStore? = nil,
         creds: CredentialStoring = InMemoryCredentialStore(),
-        timeZone: String = "Asia/Taipei"
+        transport: MiHttpTransport? = nil,
+        timeZone: String = "Asia/Taipei",
+        now: @escaping () -> Int = { Int(Date().timeIntervalSince1970) }
     ) throws -> Harness {
         // 都未注入时显式使用内存库，避免测试触碰磁盘上的默认数据库。
         var resolvedDatabase = db
@@ -48,11 +139,12 @@ final class AppContainerTests: XCTestCase {
             database: resolvedDatabase,
             store: store,
             credentials: creds,
-            transport: Self.makeTransport(),
+            transport: transport ?? Self.makeTransport(),
             notifications: NotificationService(client: notifClient, defaults: defaults),
             healthKit: HealthKitService(client: hkClient, defaults: defaults),
             backgroundSyncScheduler: scheduler,
-            timeZone: { timeZone }
+            timeZone: { timeZone },
+            now: now
         )
         return Harness(container: container, scheduler: scheduler, notifClient: notifClient, hkClient: hkClient)
     }
@@ -82,9 +174,12 @@ final class AppContainerTests: XCTestCase {
     // MARK: - 2. 分析缓存命中与 dataVersion 失效
 
     func test_analyticsCache_hits_and_invalidatesOnDataVersion() async throws {
-        let h = try makeHarness()
-        let now = Int(Date().timeIntervalSince1970)
+        // 固定时钟：today 与缓存小时桶稳定在同一小时，避免真实时钟跨小时 / 午夜偶发。
+        let fixed = fixedNow
+        let h = try makeHarness(now: { fixed })
+        let now = fixed
         let today = TimeUtil.formatDateInTz(now, timeZone: tz)
+        XCTAssertEqual(today, "2026-06-15")
 
         // 第一次：空库 → steps 0，未命中并写入缓存。
         let first = await h.container.buildDailyOverview(for: today)
@@ -123,11 +218,75 @@ final class AppContainerTests: XCTestCase {
         XCTAssertEqual(h.container.analyticsCache.count, 1)
     }
 
+    // MARK: - 2b. 今日缓存键含小时桶；历史日期不含
+
+    func test_analyticsCache_todayKeyIncludesHourBucket_historyDoesNot() async throws {
+        // 2026-06-15 08:00 Asia/Taipei = 2026-06-15 00:00 UTC
+        let clock = MutableClock(1_781_481_600)
+        let h = try makeHarness(now: { clock.now })
+        let today = TimeUtil.formatDateInTz(clock.now, timeZone: tz)
+        XCTAssertEqual(today, "2026-06-15")
+        let history = "2026-06-10"
+
+        // 08:00 今日首次：miss 1。
+        _ = await h.container.buildDailyOverview(for: today)
+        XCTAssertEqual(h.container.analyticsCache.missCount, 1)
+        XCTAssertEqual(h.container.analyticsCache.hitCount, 0)
+        // 同小时再次：hit 1。
+        _ = await h.container.buildDailyOverview(for: today)
+        XCTAssertEqual(h.container.analyticsCache.hitCount, 1)
+        XCTAssertEqual(h.container.analyticsCache.missCount, 1)
+        // 10:00 今日：小时桶不同 → miss 2，缓存 2 项。
+        clock.now += 2 * 3600
+        _ = await h.container.buildDailyOverview(for: today)
+        XCTAssertEqual(h.container.analyticsCache.missCount, 2)
+        XCTAssertEqual(h.container.analyticsCache.count, 2)
+        // 10:00 同小时再次：hit 2。
+        _ = await h.container.buildDailyOverview(for: today)
+        XCTAssertEqual(h.container.analyticsCache.hitCount, 2)
+
+        // 历史日期：不同小时仍命中同一键（键不含小时）。
+        _ = await h.container.buildDailyOverview(for: history)
+        XCTAssertEqual(h.container.analyticsCache.missCount, 3)
+        _ = await h.container.buildDailyOverview(for: history)
+        XCTAssertEqual(h.container.analyticsCache.hitCount, 3)
+        clock.now += 3 * 3600
+        _ = await h.container.buildDailyOverview(for: history)
+        XCTAssertEqual(h.container.analyticsCache.hitCount, 4)
+        XCTAssertEqual(h.container.analyticsCache.missCount, 3)
+    }
+
+    func test_buildTrends_todayKeyIncludesHourBucket_historyDoesNot() async throws {
+        let clock = MutableClock(1_781_481_600) // 2026-06-15 08:00 Asia/Taipei
+        let h = try makeHarness(now: { clock.now })
+        let today = TimeUtil.formatDateInTz(clock.now, timeZone: tz)
+        let history = "2026-06-10"
+
+        _ = await h.container.buildTrends(days: 7, endDate: today)
+        XCTAssertEqual(h.container.analyticsCache.missCount, 1)
+        _ = await h.container.buildTrends(days: 7, endDate: today)
+        XCTAssertEqual(h.container.analyticsCache.hitCount, 1)
+        // 跨小时：今日趋势键变化 → miss 2。
+        clock.now += 2 * 3600
+        _ = await h.container.buildTrends(days: 7, endDate: today)
+        XCTAssertEqual(h.container.analyticsCache.missCount, 2)
+        XCTAssertEqual(h.container.analyticsCache.count, 2)
+
+        // 历史日期结束：键不含小时，跨小时仍命中。
+        _ = await h.container.buildTrends(days: 7, endDate: history)
+        XCTAssertEqual(h.container.analyticsCache.missCount, 3)
+        clock.now += 3 * 3600
+        _ = await h.container.buildTrends(days: 7, endDate: history)
+        XCTAssertEqual(h.container.analyticsCache.hitCount, 2)
+        XCTAssertEqual(h.container.analyticsCache.missCount, 3)
+    }
+
     // MARK: - 3. 趋势查询
 
     func test_buildTrends_returnsResponse() async throws {
-        let h = try makeHarness()
-        let now = Int(Date().timeIntervalSince1970)
+        let fixed = fixedNow
+        let h = try makeHarness(now: { fixed })
+        let now = fixed
         let today = TimeUtil.formatDateInTz(now, timeZone: tz)
 
         let response = await h.container.buildTrends(days: 7, endDate: today)
@@ -155,10 +314,38 @@ final class AppContainerTests: XCTestCase {
         XCTAssertEqual(h.container.analyticsCache.count, 1)
     }
 
+    // MARK: - 3b. 异步分析确实离开主线程（I6）
+
+    func test_buildDailyOverviewAsync_runsOnBackgroundThread() async throws {
+        let reader = ThreadRecordingReader()
+        let result = await buildDailyOverviewAsync(
+            db: reader, targetDate: "2026-06-15", timeZone: tz, nowSec: fixedNow
+        )
+        XCTAssertEqual(result.date, "2026-06-15")
+        let entries = reader.recorder.snapshot
+        XCTAssertFalse(entries.isEmpty, "应至少调用 getUserProfile 一次")
+        XCTAssertTrue(entries.allSatisfy { !$0.isMainThread }, "buildDailyOverviewAsync 应在后台线程执行，实际记录：\(entries.map { $0.isMainThread })")
+    }
+
+    func test_buildTrendsAsync_runsOnBackgroundThread() async throws {
+        let reader = ThreadRecordingReader()
+        let result = await buildTrendsAsync(
+            db: reader, days: 7, endDate: "2026-06-15", timeZone: tz, nowSec: fixedNow
+        )
+        XCTAssertEqual(result.days, 7)
+        XCTAssertEqual(result.points.count, 7)
+        let entries = reader.recorder.snapshot
+        XCTAssertFalse(entries.isEmpty)
+        XCTAssertTrue(entries.allSatisfy { !$0.isMainThread }, "buildTrendsAsync 应在后台线程执行，实际记录：\(entries.map { $0.isMainThread })")
+    }
+
     // MARK: - 4. 同步完成回调串联通知 / HealthKit / 后台调度
 
     func test_syncFinished_wiresNotificationHealthKitAndBackgroundSchedule() async throws {
         let h = try makeHarness()
+        // init 末尾已按当前间隔提交 1 次后台刷新请求；后续同步完成应再提交 1 次。
+        let baseline = h.scheduler.submittedRequests.count
+        XCTAssertEqual(baseline, 1)
         h.container.notifications.isEnabled = true
         h.container.healthKit.isEnabled = true
         h.hkClient.availability = true
@@ -192,7 +379,7 @@ final class AppContainerTests: XCTestCase {
         for _ in 0..<200 {
             if h.notifClient.snapshotAdded().count >= 1,
                h.hkClient.samples().count >= 1,
-               h.scheduler.submittedRequests.count >= 1 {
+               h.scheduler.submittedRequests.count >= baseline + 1 {
                 break
             }
             try? await Task.sleep(nanoseconds: 5_000_000)
@@ -201,11 +388,11 @@ final class AppContainerTests: XCTestCase {
         XCTAssertEqual(h.notifClient.snapshotAdded().count, 1)
         XCTAssertEqual(h.notifClient.snapshotAdded().first?.content.title, "同步失败")
         XCTAssertEqual(h.hkClient.samples().count, 1)
-        XCTAssertEqual(h.scheduler.submittedRequests.count, 1)
-        XCTAssertEqual(h.scheduler.submittedRequests.first?.identifier, BackgroundSync.taskIdentifier)
+        XCTAssertEqual(h.scheduler.submittedRequests.count, baseline + 1)
+        XCTAssertEqual(h.scheduler.submittedRequests.last?.identifier, BackgroundSync.taskIdentifier)
     }
 
-    // MARK: - 5. 初始化：store 优先 / 复用数据库 / 注册后台任务 / 恢复残留同步状态
+    // MARK: - 5. 初始化：store 优先 / 复用数据库 / 注册后台任务 / 首次提交后台刷新 / 恢复残留同步状态
 
     func test_init_resolvesStoreDatabase_registersBackgroundTask_andRecoversStaleStatus() throws {
         let db = try HealthDatabase(path: ":memory:")
@@ -216,11 +403,19 @@ final class AppContainerTests: XCTestCase {
         try store.saveSyncStatus(stale)
 
         // 只注入 store（不传 database）：复用 store 的底层数据库连接。
+        let before = Date()
         let h = try makeHarness(store: store)
         XCTAssertTrue(h.container.store === store)
         XCTAssertTrue(h.container.database === db)
         // 后台任务注册一次。
         XCTAssertEqual(h.scheduler.registeredIdentifiers, [BackgroundSync.taskIdentifier])
+        // init 末尾按默认同步间隔（60 分钟）提交 1 次后台刷新请求。
+        XCTAssertEqual(h.scheduler.submittedRequests.count, 1)
+        let request = try XCTUnwrap(h.scheduler.submittedRequests.first as? BGAppRefreshTaskRequest)
+        XCTAssertEqual(request.identifier, BackgroundSync.taskIdentifier)
+        let expected = before.addingTimeInterval(60 * 60)
+        let earliest = try XCTUnwrap(request.earliestBeginDate)
+        XCTAssertEqual(earliest.timeIntervalSince1970, expected.timeIntervalSince1970, accuracy: 120.0)
         // recoverOnLaunch：残留 syncing（有 lastSyncAt）恢复为 ok 并写回磁盘。
         XCTAssertEqual(h.container.syncManager.status.lastSyncStatus, .ok)
         XCTAssertEqual(try store.getSyncStatus().lastSyncStatus, .ok)
@@ -289,5 +484,125 @@ final class AppContainerTests: XCTestCase {
         XCTAssertEqual(cache.count, 0)
         let aAfter: Int? = cache.get("a")
         XCTAssertNil(aAfter)
+    }
+
+    // MARK: - 7. 前台回到活跃：到期执行一次增量同步；未到期不重复触发（I1）
+
+    private func makeCreds() -> MiCredentials {
+        MiCredentials(
+            userId: "A", ssecurity: MiDataTestSupport.ssecurity, serviceToken: "svc",
+            passToken: "pt", deviceId: "dev", region: "sg", cUserId: nil
+        )
+    }
+
+    func test_foregroundDidBecomeActive_runsDueIncrementalSync_once() async throws {
+        let store = try MetricStore(path: ":memory:")
+        // 默认同步间隔 60 分钟；上次成功同步在固定时钟 2 小时前 → 到期。
+        var old = SyncStatusInfo.empty
+        old.lastSyncAt = fixedNow - 2 * 3600
+        old.lastAttemptAt = old.lastSyncAt
+        old.lastSyncStatus = .ok
+        try store.saveSyncStatus(old)
+
+        let credsStore = InMemoryCredentialStore(creds: makeCreds(), deviceId: "dev")
+        let fixed = fixedNow
+        let h = try makeHarness(
+            store: store,
+            creds: credsStore,
+            transport: Self.makeEncryptedEmptyTransport(),
+            now: { fixed }
+        )
+        h.container.syncManager.now = { fixed }
+        // init 已提交 1 次后台刷新；前台活跃重排 1 次；同步完成回调（handleSyncFinished）再重排 1 次。
+        let submitsBefore = h.scheduler.submittedRequests.count
+        XCTAssertEqual(submitsBefore, 1)
+        let versionBefore = h.container.syncManager.dataVersion
+
+        await h.container.foregroundDidBecomeActive()
+        // 同步完成时异步触发 onSyncFinished（通知 / HealthKit / 再重排后台刷新）；等该回调落地后再断言。
+        await waitForMainActorAsync { h.scheduler.submittedRequests.count >= submitsBefore + 2 }
+
+        // 到期：执行 auto 增量同步，状态推进到固定时钟对应结果。
+        XCTAssertEqual(h.container.syncManager.status.lastSyncStatus, .ok)
+        XCTAssertEqual(h.container.syncManager.status.lastSyncAt, fixedNow)
+        XCTAssertEqual(h.container.syncManager.status.lastAttemptAt, fixedNow)
+        XCTAssertGreaterThan(h.container.syncManager.dataVersion, versionBefore)
+        XCTAssertEqual(h.scheduler.submittedRequests.count, submitsBefore + 2)
+        XCTAssertEqual(h.scheduler.submittedRequests.last?.identifier, BackgroundSync.taskIdentifier)
+        let requestCountAfterFirst = try XCTUnwrap(store.getSyncStatus().lastSyncAt)
+        XCTAssertEqual(requestCountAfterFirst, fixedNow)
+
+        // 再次回到活跃：刚同步未到期，不重复同步、不再递增 dataVersion。
+        let versionAfterFirst = h.container.syncManager.dataVersion
+        let submitsAfterFirst = h.scheduler.submittedRequests.count
+        await h.container.foregroundDidBecomeActive()
+        await waitForMainActorAsync { h.scheduler.submittedRequests.count >= submitsAfterFirst + 1 }
+        XCTAssertEqual(h.container.syncManager.dataVersion, versionAfterFirst)
+        XCTAssertEqual(h.container.syncManager.status.lastSyncAt, fixedNow)
+        XCTAssertEqual(h.scheduler.submittedRequests.count, submitsAfterFirst + 1)
+    }
+
+    func test_foregroundDidBecomeActive_withoutCredentials_orNotDue_isNoopSync() async throws {
+        let fixed = fixedNow
+        let h = try makeHarness(now: { fixed })
+        let submitsBefore = h.scheduler.submittedRequests.count
+        let versionBefore = h.container.syncManager.dataVersion
+        await h.container.foregroundDidBecomeActive()
+        XCTAssertEqual(h.container.syncManager.dataVersion, versionBefore)
+        XCTAssertEqual(h.container.syncManager.status.lastSyncStatus, .idle)
+        // 仅重排后台刷新 1 次（不触发同步）。
+        XCTAssertEqual(h.scheduler.submittedRequests.count, submitsBefore + 1)
+        XCTAssertEqual(h.scheduler.submittedRequests.last?.identifier, BackgroundSync.taskIdentifier)
+    }
+
+    /// 在 MainActor 上轮询等待异步回调完成（有界，约 1s），避免固定 sleep 的不稳定。
+    private func waitForMainActorAsync(_ condition: () -> Bool) async {
+        for _ in 0..<200 {
+            if condition() { return }
+            try? await Task.sleep(nanoseconds: 5_000_000)
+        }
+    }
+
+    // MARK: - 8. rescheduleBackgroundRefresh：间隔 0 取消 / 非 0 重新提交（I2）
+
+    func test_rescheduleBackgroundRefresh_zeroIntervalCancels_andNonZeroSubmits() async throws {
+        let store = try MetricStore(path: ":memory:")
+        let h = try makeHarness(store: store)
+        XCTAssertEqual(h.scheduler.submittedRequests.count, 1)
+        XCTAssertTrue(h.scheduler.cancelledIdentifiers.isEmpty)
+
+        // 间隔设为 0 → 重排时取消请求且不新增 submit。
+        _ = try store.saveUserProfile(UserProfilePatch(syncIntervalMinutes: 0))
+        h.container.rescheduleBackgroundRefresh()
+        XCTAssertEqual(h.scheduler.submittedRequests.count, 1)
+        XCTAssertEqual(h.scheduler.cancelledIdentifiers, [BackgroundSync.taskIdentifier])
+
+        // 间隔改为 90 → 重排新增一次 submit。
+        _ = try store.saveUserProfile(UserProfilePatch(syncIntervalMinutes: 90))
+        h.container.rescheduleBackgroundRefresh()
+        XCTAssertEqual(h.scheduler.submittedRequests.count, 2)
+        XCTAssertEqual(h.scheduler.submittedRequests.last?.identifier, BackgroundSync.taskIdentifier)
+        let request = try XCTUnwrap(h.scheduler.submittedRequests.last as? BGAppRefreshTaskRequest)
+        let earliest = try XCTUnwrap(request.earliestBeginDate)
+        let expected = Date().addingTimeInterval(90 * 60)
+        XCTAssertEqual(earliest.timeIntervalSince1970, expected.timeIntervalSince1970, accuracy: 120.0)
+    }
+
+    // MARK: - 9. dataVersion 变化传播到容器 objectWillChange（I7）
+
+    private final class IntCounter {
+        var value = 0
+    }
+
+    func test_dataVersionBump_forwardsObjectWillChange() async throws {
+        let h = try makeHarness()
+        let counter = IntCounter()
+        let cancellable = h.container.objectWillChange.sink { _ in
+            counter.value += 1
+        }
+        defer { cancellable.cancel() }
+
+        h.container.syncManager.bumpDataVersion()
+        XCTAssertGreaterThanOrEqual(counter.value, 1)
     }
 }

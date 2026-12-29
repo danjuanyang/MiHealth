@@ -115,8 +115,7 @@ final class BackgroundSync {
         task.expirationHandler = { [weak self] in
             Task { @MainActor [weak self] in
                 coordinator.finish(success: false)
-                self?.activeTask?.cancel()
-                self?.syncManager.cancelPending()
+                self?.handleExpiration()
             }
         }
         let work = Task { @MainActor [weak self] in
@@ -131,6 +130,14 @@ final class BackgroundSync {
             }
         }
         activeTask = work
+    }
+
+    /// 后台任务过期处理（可单测，无需构造 `BGTask`）：取消进行中的任务与同步，并按当前间隔重新调度下一次刷新
+    /// （间隔为 0 时 `scheduleNext` 会取消请求）。
+    func handleExpiration() {
+        activeTask?.cancel()
+        syncManager.cancelPending()
+        scheduleNext(earliest: nil)
     }
 
     /// 核心后台逻辑（可单测）：若计划同步到期则执行 auto 同步并返回是否成功。

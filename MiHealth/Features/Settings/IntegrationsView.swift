@@ -78,10 +78,17 @@ struct IntegrationsView: View {
                 Spacer()
                 Text(healthKitStatusText).foregroundStyle(.secondary)
             }
+            if vm.healthKitEnabled && vm.healthDataAvailable && !vm.healthKitAuthorized {
+                Button {
+                    openSystemSettings()
+                } label: {
+                    Label("去系统设置", systemImage: "gear")
+                }
+            }
         } header: {
             Text("Apple 健康")
         } footer: {
-            Text("写入睡眠、心率、HRV、静息心率、步数、活动能量等；未授权或无权限的类型会自动跳过。")
+            Text("写入睡眠、心率、HRV、静息心率、步数、活动能量等；未授权或无权限的类型会自动跳过。若系统未授权，请前往系统设置开启写入权限。")
         }
     }
 

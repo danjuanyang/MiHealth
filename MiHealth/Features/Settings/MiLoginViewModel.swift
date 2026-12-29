@@ -225,6 +225,8 @@ final class MiLoginViewModel: ObservableObject {
 
     private func completeLogin(_ creds: MiCredentials, container: AppContainer) async throws {
         _ = try await container.syncManager.completeLogin(creds)
+        // 登录成功：按当前同步间隔提交后台刷新请求（间隔为 0 时取消）。
+        container.rescheduleBackgroundRefresh()
         captchaChallenge = nil
         otpStage = .idle
         didLogin = true

@@ -4,6 +4,7 @@ import SwiftUI
 @MainActor
 struct MiHealthApp: App {
     @StateObject private var container: AppContainer
+    @Environment(\.scenePhase) private var scenePhase
 
     init() {
         // 先立即求值再包入 StateObject：`StateObject(wrappedValue:)` 的参数是 @autoclosure，
@@ -17,6 +18,12 @@ struct MiHealthApp: App {
         WindowGroup {
             RootTabView()
                 .environmentObject(container)
+                .onChange(of: scenePhase) { _, newPhase in
+                    // 前台回到活跃：重排后台刷新，并在自动同步到期时执行一次增量同步。
+                    if newPhase == .active {
+                        Task { await container.foregroundDidBecomeActive() }
+                    }
+                }
         }
     }
 }

@@ -38,7 +38,7 @@ struct SyncSettingsView: View {
                     Task { await saveInterval(newValue) }
                 }
             } footer: {
-                Text("设为 0 可关闭前台自动同步；登录后的初始同步与手动同步不受影响。最短自动同步间隔为 5 分钟。")
+                Text("设为 0 可关闭自动同步（后台刷新与回到前台后的自动同步）；登录后的初始同步与手动同步不受影响。最短自动同步间隔为 5 分钟。")
             }
 
             Section("操作") {
@@ -111,8 +111,15 @@ struct SyncSettingsView: View {
     }
 
     private func saveInterval(_ value: Int) async {
-        await vm.saveProfile(UserProfilePatch(syncIntervalMinutes: value), container: container)
-        lastPersistedInterval = vm.profile.syncIntervalMinutes
-        savedMessage = value == 0 ? "已关闭自动同步" : "同步间隔已设为 \(value) 分钟"
+        let ok = await vm.saveProfile(UserProfilePatch(syncIntervalMinutes: value), container: container)
+        if ok {
+            let persisted = vm.profile.syncIntervalMinutes
+            lastPersistedInterval = persisted
+            container.rescheduleBackgroundRefresh()
+            savedMessage = persisted == 0 ? "已关闭自动同步" : "同步间隔已设为 \(persisted) 分钟"
+        } else {
+            interval = lastPersistedInterval
+            savedMessage = "保存失败，请稍后重试"
+        }
     }
 }

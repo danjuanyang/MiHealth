@@ -24,19 +24,32 @@ final class SettingsViewModelTests: XCTestCase {
     private func makeContainer(
         notifClient: MockNotificationCenterClient = MockNotificationCenterClient(),
         hkClient: MockHealthKitClient = MockHealthKitClient(),
-        defaults: UserDefaults? = nil
+        defaults: UserDefaults? = nil,
+        credentials: CredentialStoring = InMemoryCredentialStore()
     ) throws -> AppContainer {
         let db = try HealthDatabase(path: ":memory:")
         let suite = defaults ?? makeDefaults()
         return AppContainer(
             database: db,
-            credentials: InMemoryCredentialStore(),
+            credentials: credentials,
             transport: Self.makeTransport(),
             notifications: NotificationService(client: notifClient, defaults: suite),
             healthKit: HealthKitService(client: hkClient, defaults: suite),
             backgroundSyncScheduler: MockBGTaskScheduler(),
             timeZone: { "Asia/Taipei" }
         )
+    }
+
+    /// 旧同步状态样例（已成功同步过，带游标 / 次数），用于验证清空健康指标重置游标。
+    private func makeSyncedStatus(ts: Int) -> SyncStatusInfo {
+        var status = SyncStatusInfo.empty
+        status.lastSyncAt = ts - 3600
+        status.lastAttemptAt = ts
+        status.lastSyncStatus = .error
+        status.lastSyncError = "网络连接失败，请检查网络后重试"
+        status.consecutiveFailures = 2
+        status.authExpired = false
+        return status
     }
 
     private func sampleBatch(ts: Int, date: String) -> ParsedSyncBatch {
@@ -220,17 +233,32 @@ final class SettingsViewModelTests: XCTestCase {
         _ = try container.store.saveUserProfile(patch)
         let ts = 1_781_519_400
         _ = try container.store.upsertBatch(sampleBatch(ts: ts, date: "2026-06-15"), timeZone: tz)
+        // 预置旧同步游标 / 失败计数 / 上次账号，清空后应一并重置。
+        let oldStatus = makeSyncedStatus(ts: ts)
+        try container.store.saveSyncStatus(oldStatus)
+        try container.store.setLastMiUserId("1234567890")
+        container.syncManager.recoverOnLaunch()
+        XCTAssertNotEqual(try container.store.getSyncStatus(), .empty)
 
         let vm = SettingsViewModel()
         await vm.refresh(container: container)
         let before = container.syncManager.dataVersion
 
-        vm.clearHealthMetrics(container: container)
+        let ok = vm.clearHealthMetrics(container: container)
+        XCTAssertTrue(ok)
 
         XCTAssertEqual(container.store.getStepsByDateRange("2026-06-15", "2026-06-15"), [:])
         XCTAssertNotNil(container.credentials.loadCredentials())
+        XCTAssertEqual(container.credentials.loadCredentials()?.userId, "1234567890")
         XCTAssertEqual(container.store.getUserProfile().stepGoal, 10000)
         XCTAssertGreaterThan(container.syncManager.dataVersion, before)
+        // 同步游标 / 状态 / 上次账号重置为「未同步」，下次同步会重新拉取历史数据。
+        let cleared = try container.store.getSyncStatus()
+        XCTAssertEqual(cleared, SyncStatusInfo.empty)
+        XCTAssertNil(cleared.lastSyncAt)
+        XCTAssertEqual(cleared.lastSyncStatus, .idle)
+        XCTAssertEqual(container.syncManager.status, .empty)
+        XCTAssertNil(try container.store.getLastMiUserId())
     }
 
     // MARK: - 6. 通知 / HealthKit 开关持久化
@@ -274,8 +302,8 @@ final class SettingsViewModelTests: XCTestCase {
         XCTAssertFalse(vm.healthKitAuthorized)
         XCTAssertTrue(vm.healthDataAvailable)
 
-        // 授权后开启开关：请求授权并刷新授权状态
-        hkClient.authorizedTypes = [HealthKitService.heartRateType.identifier]
+        // 授权后开启开关：请求授权并刷新授权状态（全部 8 个类型授权才算已授权）。
+        hkClient.authorizedTypes = Set(HealthKitService.shareTypes.map { $0.identifier })
         await vm.setHealthKitEnabled(true, container: container)
         XCTAssertTrue(container.healthKit.isEnabled)
         XCTAssertTrue(vm.healthKitEnabled)
@@ -309,6 +337,25 @@ final class SettingsViewModelTests: XCTestCase {
         XCTAssertFalse(vm.healthKitAuthorized)
         // 不可用时不请求授权
         XCTAssertNil(hkClient.authRequestedTypes)
+    }
+
+    func test_healthKitAuthorized_requiresAllShareTypes() async throws {
+        let hkClient = MockHealthKitClient()
+        let container = try makeContainer(hkClient: hkClient)
+        let vm = SettingsViewModel()
+
+        // 仅授权心率 1 个类型：不视为已授权（授权状态显示未授权）。
+        hkClient.authorizedTypes = [HealthKitService.heartRateType.identifier]
+        await vm.setHealthKitEnabled(true, container: container)
+        XCTAssertTrue(vm.healthKitEnabled)
+        XCTAssertFalse(vm.healthKitAuthorized)
+        XCTAssertFalse(container.healthKit.isAuthorized)
+
+        // 全部 8 个类型授权后刷新：已授权。
+        hkClient.authorizedTypes = Set(HealthKitService.shareTypes.map { $0.identifier })
+        await vm.refresh(container: container)
+        XCTAssertTrue(vm.healthKitAuthorized)
+        XCTAssertTrue(container.healthKit.isAuthorized)
     }
 
     // MARK: - 7. 错误消息映射

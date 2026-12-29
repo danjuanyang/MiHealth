@@ -43,13 +43,18 @@ final class SettingsViewModel: ObservableObject {
     // MARK: - 个人资料
 
     /// 保存部分档案更新：越界字段由 `MetricStore.saveUserProfile` 归一化回退并回显。
-    func saveProfile(_ patch: UserProfilePatch, container: AppContainer) async {
-        if let saved = try? container.store.saveUserProfile(patch) {
+    /// 返回是否保存成功；成功时递增 `dataVersion` 触发分析缓存失效与界面刷新。
+    @discardableResult
+    func saveProfile(_ patch: UserProfilePatch, container: AppContainer) async -> Bool {
+        do {
+            let saved = try container.store.saveUserProfile(patch)
             profile = saved
-        } else {
+            container.syncManager.bumpDataVersion()
+            return true
+        } catch {
             profile = container.store.getUserProfile()
+            return false
         }
-        container.syncManager.bumpDataVersion()
     }
 
     // MARK: - 集成开关
@@ -98,9 +103,16 @@ final class SettingsViewModel: ObservableObject {
 
     // MARK: - 数据清理
 
-    func clearHealthMetrics(container: AppContainer) {
-        try? container.store.clearHealthMetrics()
-        container.syncManager.bumpDataVersion()
+    /// 清空本地健康指标并重置同步游标（保留个人资料与登录凭据），下次同步会重新拉取历史数据。
+    /// 返回是否清理成功。
+    @discardableResult
+    func clearHealthMetrics(container: AppContainer) -> Bool {
+        do {
+            try container.syncManager.clearHealthMetricsAndResetCursor()
+            return true
+        } catch {
+            return false
+        }
     }
 
     // MARK: - 错误映射
