@@ -93,17 +93,21 @@ final class AppContainer: ObservableObject {
         backgroundSyncScheduler: BGTaskScheduling? = nil,
         timeZone: @escaping () -> String = { TimeZone.current.identifier }
     ) {
-        // database 字段：优先使用注入的 database；仅注入 store 时复用其底层数据库连接；
-        // 都未注入时打开默认磁盘库（失败回退内存库）。store 优先于 database 构造的默认 store。
+        // 保持不变量 container.database === container.store.database：
+        // 注入 store 时一律取 store 底层连接（database 参数仅在未注入 store 时生效）；
+        // 都未注入时打开默认磁盘库（失败回退内存库）。store 优先于 database。
         let resolvedDatabase: HealthDatabase
-        if let db = database {
-            resolvedDatabase = db
-        } else if let injectedStore = store {
+        let resolvedStore: MetricStore
+        if let injectedStore = store {
+            resolvedStore = injectedStore
             resolvedDatabase = injectedStore.database
+        } else if let db = database {
+            resolvedDatabase = db
+            resolvedStore = MetricStore(db)
         } else {
             resolvedDatabase = Self.openDefaultDatabase()
+            resolvedStore = MetricStore(resolvedDatabase)
         }
-        let resolvedStore = store ?? MetricStore(resolvedDatabase)
         let resolvedCredentials = credentials ?? KeychainCredentialStore()
         let resolvedTransport = transport ?? URLSessionHttpTransport()
         let resolvedNotifications = notifications ?? NotificationService()

@@ -231,9 +231,11 @@ final class AppContainerTests: XCTestCase {
         let otherDb = try HealthDatabase(path: ":memory:")
         let store = MetricStore(db)
         let h = try makeHarness(db: otherDb, store: store)
-        // store 优先：注入的 store 不被 database 重新构造的 store 覆盖。
+        // store 优先：注入的 store 不被 database 重新构造的 store 覆盖；
+        // 且保持不变量 container.database === container.store.database。
         XCTAssertTrue(h.container.store === store)
-        XCTAssertTrue(h.container.database === otherDb)
+        XCTAssertTrue(h.container.database === store.database)
+        XCTAssertFalse(h.container.database === otherDb)
     }
 
     func test_init_databaseOnly_buildsStoreOnSameDatabase() async throws {
