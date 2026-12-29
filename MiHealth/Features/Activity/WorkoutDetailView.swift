@@ -72,7 +72,7 @@ struct WorkoutDetailView: View {
             }
             if let temp = w.weatherTempC {
                 Text("运动时环境温度 \(TodayFormat.double(temp))°C"
-                     + (w.weatherHumidityPct.map { " · 湿度 \($0)%" } ?? ""))
+                     + (w.weatherHumidityPct.map { " · 湿度 \(TodayFormat.intPercent($0))" } ?? ""))
                     .font(.caption2)
                     .foregroundStyle(.secondary)
             }
@@ -121,7 +121,7 @@ struct WorkoutDetailView: View {
             Text(WorkoutFormat.duration(item.sec))
                 .font(.caption2.monospacedDigit())
                 .frame(width: 52, alignment: .trailing)
-            Text("\(Int((Double(safe) / Double(max(1, total)) * 100).rounded()))%")
+            Text(TodayFormat.progressPercent(Double(safe) / Double(max(1, total))))
                 .font(.caption2.monospacedDigit())
                 .foregroundStyle(.secondary)
                 .frame(width: 36, alignment: .trailing)
@@ -156,7 +156,7 @@ struct WorkoutDetailView: View {
             }
             HStack(spacing: 12) {
                 bigStat("温度", w.weatherTempC.map { TodayFormat.double($0) + "°C" } ?? "—")
-                bigStat("湿度", w.weatherHumidityPct.map { "\($0)%" } ?? "—")
+                bigStat("湿度", w.weatherHumidityPct.map { TodayFormat.intPercent($0) } ?? "—")
                 bigStat("露点", w.weatherDewPointC.map { TodayFormat.double($0) + "°C" } ?? "—")
             }
             HStack(spacing: 12) {
@@ -174,7 +174,7 @@ struct WorkoutDetailView: View {
             CardTitle(title: "恢复指标与估算", systemImage: "lungs.fill")
             HStack(spacing: 12) {
                 bigStat("单次 VO₂ 估算", summary.vo2MaxEstimate.map { TodayFormat.double($0) } ?? "—")
-                bigStat("血氧均值", summary.spo2Avg.map { TodayFormat.double($0) + "%" } ?? "—")
+                bigStat("血氧均值", summary.spo2Avg.map { TodayFormat.percent($0, decimals: 1) } ?? "—")
                 bigStat("血氧范围", spo2RangeText)
             }
             if summary.vo2ExcludedByElevation == true {
@@ -206,7 +206,11 @@ struct WorkoutDetailView: View {
 
     private func bigStat(_ label: String, _ value: String) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            Text(label).font(.caption2).foregroundStyle(.secondary)
+            Text(label)
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
             Text(value)
                 .font(.subheadline.weight(.semibold).monospacedDigit())
                 .lineLimit(1)

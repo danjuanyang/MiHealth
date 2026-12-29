@@ -61,6 +61,8 @@ struct StressCard: View {
                     Text("高压 \(stress.highStressMin) 分 · 放松 \(stress.relaxedMin) 分")
                         .font(.caption2)
                         .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
                 }
 
                 if !series.isEmpty {
@@ -88,8 +90,9 @@ struct StressCard: View {
                 .font(.caption2)
                 .frame(width: 32, alignment: .leading)
             MetricBar(value: Double(pct) / 100.0, color: color)
-            Text("\(pct)%")
+            Text(TodayFormat.intPercent(pct))
                 .font(.caption2.monospacedDigit())
+                .lineLimit(1)
                 .frame(width: 36, alignment: .trailing)
         }
     }

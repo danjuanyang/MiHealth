@@ -78,9 +78,12 @@ struct HealthRadarCard: View {
                 .frame(width: 8, height: 8)
             Text(signalLabel(key))
                 .font(.caption)
+                .lineLimit(1)
                 .frame(width: 72, alignment: .leading)
             Text(signalValueText(key, s))
                 .font(.caption.monospacedDigit())
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
                 .frame(maxWidth: .infinity, alignment: .leading)
             if let z = s?.zScore {
                 Text("Z \(TodayFormat.signedDouble(z, decimals: 1))")
@@ -109,7 +112,7 @@ struct HealthRadarCard: View {
         switch key {
         case .rhr: return "\(Int(value.rounded())) bpm"
         case .hrv: return "\(TodayFormat.double(value)) ms"
-        case .spo2: return "\(TodayFormat.double(value))%"
+        case .spo2: return TodayFormat.percent(value, decimals: 1)
         case .breathRate: return "\(TodayFormat.double(value)) 次/分"
         }
     }

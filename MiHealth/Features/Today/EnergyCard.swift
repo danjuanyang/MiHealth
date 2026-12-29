@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// 能量卡片：基础代谢 + 活动热量 + 总消耗 + 热量来源 + 步数/目标进度。
+/// 能量卡片：总消耗主数字 + 基础代谢 / 活动热量两列指标 + 热量来源 + 步数/目标进度。
 struct EnergyCard: View {
     let bmrCalories: Double?
     let activeCalories: Int
@@ -15,14 +15,19 @@ struct EnergyCard: View {
 
             HStack(alignment: .firstTextBaseline, spacing: 6) {
                 Text(totalCalories.map { "\(Int($0.rounded()))" } ?? "—")
-                    .font(.system(size: 30, weight: .bold, design: .rounded))
-                Text("千卡 总消耗").font(.caption).foregroundStyle(.secondary)
+                    .font(.system(size: 30, weight: .bold, design: .rounded).monospacedDigit())
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.75)
+                Text("千卡 · 总消耗")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(1)
+                Spacer(minLength: 0)
             }
 
-            HStack(spacing: 12) {
-                energyItem("基础代谢", bmrCalories.map { "\(Int($0.rounded())) kcal" } ?? "—")
-                energyItem("活动热量", "\(activeCalories) kcal")
-                energyItem("总消耗", totalCalories.map { "\(Int($0.rounded())) kcal" } ?? "—")
+            MetricGrid(columns: 2) {
+                MetricTile(label: "基础代谢", value: kcalText(bmrCalories))
+                MetricTile(label: "活动热量", value: "\(activeCalories) kcal")
             }
 
             Divider()
@@ -34,20 +39,20 @@ struct EnergyCard: View {
                 Spacer(minLength: 0)
                 Text("\(steps) / \(stepGoal) 步")
                     .font(.subheadline.monospacedDigit())
-                Text("\(Int(min(999.0, (frac * 100).rounded())))%")
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+                Text(TodayFormat.progressPercent(frac))
                     .font(.caption.monospacedDigit())
                     .foregroundStyle(frac >= 1 ? .green : .secondary)
+                    .lineLimit(1)
             }
             MetricBar(value: frac, color: frac >= 1 ? .green : .blue)
         }
     }
 
-    private func energyItem(_ label: String, _ value: String) -> some View {
-        VStack(alignment: .leading, spacing: 1) {
-            Text(label).font(.caption2).foregroundStyle(.secondary)
-            Text(value).font(.caption.monospacedDigit())
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
+    private func kcalText(_ v: Double?) -> String {
+        guard let v = v, v.isFinite else { return "—" }
+        return "\(Int(v.rounded())) kcal"
     }
 
     private func sourceLabel(_ source: CaloriesSource) -> String {

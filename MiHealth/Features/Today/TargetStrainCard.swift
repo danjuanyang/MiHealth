@@ -16,15 +16,19 @@ struct TargetStrainCard: View {
             }
 
             HStack(alignment: .firstTextBaseline, spacing: 6) {
-                Text("\(TodayFormat.double(target.minPct, decimals: 0))%–\(TodayFormat.double(target.maxPct, decimals: 0))%")
-                    .font(.title3.weight(.semibold))
+                Text("\(TodayFormat.percent(target.minPct, decimals: 0))–\(TodayFormat.percent(target.maxPct, decimals: 0))")
+                    .font(.title3.weight(.semibold).monospacedDigit())
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
                 Text("指数 \(TodayFormat.double(target.minIndex))–\(TodayFormat.double(target.maxIndex))")
                     .font(.caption)
                     .foregroundStyle(.secondary)
+                    .lineLimit(1)
                 Spacer(minLength: 0)
-                Text("当前 \(TodayFormat.double(target.currentPct))%")
+                Text("当前 \(TodayFormat.percent(target.currentPct, decimals: 1))")
                     .font(.subheadline.monospacedDigit())
                     .foregroundStyle(TodayStyle.progressColor(target.progressStatus))
+                    .lineLimit(1)
             }
 
             targetBar
@@ -33,10 +37,13 @@ struct TargetStrainCard: View {
                 Text(progressLabel(target.progressStatus))
                     .font(.caption.weight(.semibold))
                     .foregroundStyle(TodayStyle.progressColor(target.progressStatus))
+                    .lineLimit(1)
                 Text("·")
                     .foregroundStyle(.secondary)
                 Text(adviceLabel(target.adviceCode))
                     .font(.subheadline)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.85)
             }
         }
     }

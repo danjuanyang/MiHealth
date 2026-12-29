@@ -40,18 +40,18 @@ struct CardioFitnessCard: View {
             // 常模范围条
             Vo2NormBar(vo2Max: cardioFitness.vo2Max, range: cardioFitness.normRange)
 
-            // 体能年龄
-            HStack(spacing: 12) {
-                statItem("体能年龄", cardioFitness.fitnessAge.map { "\($0) 岁" } ?? "—")
-                statItem("实际年龄", "\(cardioFitness.actualAge) 岁")
-                statItem(
-                    "年龄差",
-                    cardioFitness.ageDelta.map { (v: Int) -> String in
+            // 体能年龄（2×2 网格，避免四列挤压换行）
+            MetricGrid(columns: 2) {
+                MetricTile(label: "体能年龄", value: cardioFitness.fitnessAge.map { "\($0) 岁" } ?? "—")
+                MetricTile(label: "实际年龄", value: "\(cardioFitness.actualAge) 岁")
+                MetricTile(
+                    label: "年龄差",
+                    value: cardioFitness.ageDelta.map { (v: Int) -> String in
                         if v == 0 { return "0 岁" }
                         return v < 0 ? "年轻 \(abs(v)) 岁" : "年长 \(v) 岁"
                     } ?? "—"
                 )
-                statItem("校准次数", "\(cardioFitness.calibratedRunsCount) 次")
+                MetricTile(label: "校准次数", value: "\(cardioFitness.calibratedRunsCount) 次")
             }
 
             // 校准细节
@@ -82,14 +82,6 @@ struct CardioFitnessCard: View {
                     .foregroundStyle(.secondary)
             }
         }
-    }
-
-    private func statItem(_ label: String, _ value: String) -> some View {
-        VStack(alignment: .leading, spacing: 1) {
-            Text(label).font(.caption2).foregroundStyle(.secondary)
-            Text(value).font(.caption.monospacedDigit())
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private func ratingLabel(_ rating: CardioFitnessRating) -> String {

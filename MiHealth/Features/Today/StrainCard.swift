@@ -16,22 +16,25 @@ struct StrainCard: View {
             CardTitle(title: "负荷", systemImage: "flame", trailing: "指数 \(TodayFormat.double(strain.strainIndex)) / 21")
 
             HStack(alignment: .firstTextBaseline, spacing: 6) {
-                Text(TodayFormat.double(strain.strainPct, decimals: 0) + "%")
-                    .font(.title.weight(.bold))
-                Text("TRIMP \(TodayFormat.double(strain.rawTrimp))")
+                Text(TodayFormat.percent(strain.strainPct, decimals: 0))
+                    .font(.title.weight(.bold).monospacedDigit())
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
+                Text("TRIMP \(TodayFormat.double(strain.rawTrimp, decimals: 0))")
                     .font(.caption)
                     .foregroundStyle(.secondary)
+                    .lineLimit(1)
                 Spacer(minLength: 0)
             }
 
             MetricBar(value: strain.strainPct / 100.0, color: .orange)
 
-            // 心率参数
-            HStack(spacing: 12) {
-                statItem("峰值心率", strain.peakBpm.map { "\(Int($0.rounded())) bpm" } ?? "—")
-                statItem("平均心率", strain.avgBpm.map { "\(Int($0.rounded())) bpm" } ?? "—")
-                statItem("最大心率", "\(Int(strain.maxHrUsed.rounded())) bpm")
-                statItem("静息心率", "\(Int(strain.restingHrUsed.rounded())) bpm")
+            // 心率参数（2×2 网格，避免四列挤压换行）
+            MetricGrid(columns: 2) {
+                MetricTile(label: "峰值心率", value: strain.peakBpm.map { "\(Int($0.rounded())) bpm" } ?? "—")
+                MetricTile(label: "平均心率", value: strain.avgBpm.map { "\(Int($0.rounded())) bpm" } ?? "—")
+                MetricTile(label: "最大心率", value: "\(Int(strain.maxHrUsed.rounded())) bpm")
+                MetricTile(label: "静息心率", value: "\(Int(strain.restingHrUsed.rounded())) bpm")
             }
 
             Divider()
@@ -44,10 +47,13 @@ struct StrainCard: View {
                     HStack(spacing: 8) {
                         Text(zones[idx].label)
                             .font(.caption2)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.8)
                             .frame(width: 56, alignment: .leading)
                         MetricBar(value: zones[idx].minutes / maxZone, color: zones[idx].color)
                         Text("\(TodayFormat.double(zones[idx].minutes, decimals: 0)) 分")
                             .font(.caption2.monospacedDigit())
+                            .lineLimit(1)
                             .frame(width: 44, alignment: .trailing)
                     }
                 }
@@ -64,7 +70,7 @@ struct StrainCard: View {
                 hourlyStepsChart(steps)
             }
 
-            Text("离腕 15 分钟以上不计入负荷。")
+            Text("离腕超过 15 分钟不计入负荷")
                 .font(.caption2)
                 .foregroundStyle(.secondary)
         }
@@ -82,14 +88,6 @@ struct StrainCard: View {
         return mins.enumerated().map { item in
             ZoneRow(label: Self.zoneLabels[item.offset], minutes: item.element, color: Self.zoneColors[item.offset])
         }
-    }
-
-    private func statItem(_ label: String, _ value: String) -> some View {
-        VStack(alignment: .leading, spacing: 1) {
-            Text(label).font(.caption2).foregroundStyle(.secondary)
-            Text(value).font(.caption.monospacedDigit())
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private var heartRateChart: some View {

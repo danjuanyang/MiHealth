@@ -33,19 +33,23 @@ struct SleepCard: View {
                     .init(id: 2, value: Double(sleep.lightMin), color: .blue.opacity(0.55)),
                     .init(id: 5, value: Double(sleep.awakeMin), color: .orange.opacity(0.8)),
                 ])
-                HStack(spacing: 10) {
+                HStack(spacing: 8) {
                     LegendDot(color: .indigo, label: "深睡", value: "\(sleep.deepMin) 分")
+                        .frame(maxWidth: .infinity, alignment: .leading)
                     LegendDot(color: .purple, label: "REM", value: "\(sleep.remMin) 分")
+                        .frame(maxWidth: .infinity, alignment: .leading)
                     LegendDot(color: .blue.opacity(0.55), label: "浅睡", value: "\(sleep.lightMin) 分")
+                        .frame(maxWidth: .infinity, alignment: .leading)
                     LegendDot(color: .orange.opacity(0.8), label: "清醒", value: "\(sleep.awakeMin) 分")
+                        .frame(maxWidth: .infinity, alignment: .leading)
                 }
             }
 
             // 核心指标网格
-            LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], alignment: .leading, spacing: 6) {
+            LazyVGrid(columns: [GridItem(.flexible(), alignment: .leading), GridItem(.flexible(), alignment: .leading)], alignment: .leading, spacing: 8) {
                 infoItem("主夜间时长", TodayFormat.minutes(sleep.primaryDurationMin))
-                infoItem("睡眠效率", "\(sleep.efficiency)%")
-                infoItem("恢复性睡眠", "\(sleep.restorativePct)%")
+                infoItem("睡眠效率", TodayFormat.intPercent(sleep.efficiency))
+                infoItem("恢复性睡眠", TodayFormat.intPercent(sleep.restorativePct))
                 infoItem("睡眠债", sleep.debtMin > 0 ? TodayFormat.minutes(sleep.debtMin) : "无")
                 infoItem("入睡", TodayFormat.clock(sleep.bedtimeTs, tzOffsetMin: sleep.tzOffsetMin))
                 infoItem("醒来", TodayFormat.clock(sleep.wakeTimeTs, tzOffsetMin: sleep.tzOffsetMin))
@@ -54,9 +58,11 @@ struct SleepCard: View {
             }
 
             if sleep.napMin > 0 || sleep.napCreditMin > 0 {
-                Text("日间午睡 \(sleep.napMin) 分（折抵睡眠债 \(sleep.napCreditMin) 分）")
-                    .font(.caption)
+                Text("日间午睡 \(sleep.napMin) 分 · 折抵睡眠债 \(sleep.napCreditMin) 分")
+                    .font(.caption2)
                     .foregroundStyle(.secondary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
             }
 
             if !stages.isEmpty {
@@ -98,9 +104,11 @@ struct SleepCard: View {
                         .background(Color.teal.opacity(0.15), in: Capsule())
                         .foregroundStyle(.teal)
                     Spacer(minLength: 0)
-                    Text("最低 \(dip.nadirBpm) bpm · 位于睡眠 \(dip.nadirPct)%")
+                    Text("最低 \(dip.nadirBpm) bpm · 睡眠 \(TodayFormat.intPercent(dip.nadirPct)) 处")
                         .font(.caption)
                         .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
                 }
             }
 
@@ -120,6 +128,8 @@ struct SleepCard: View {
                     Text(breathDetail)
                         .font(.caption)
                         .foregroundStyle(.secondary)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
                 }
             }
         }
@@ -140,11 +150,18 @@ struct SleepCard: View {
     }
 
     private func infoItem(_ label: String, _ value: String) -> some View {
-        HStack(spacing: 4) {
-            Text(label).font(.caption).foregroundStyle(.secondary)
-            Spacer(minLength: 2)
-            Text(value).font(.caption.monospacedDigit())
+        VStack(alignment: .leading, spacing: 1) {
+            Text(label)
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+            Text(value)
+                .font(.caption.monospacedDigit())
+                .lineLimit(1)
+                .minimumScaleFactor(0.75)
         }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private func regularityLabel(_ s: SleepRegularityStatus) -> String {

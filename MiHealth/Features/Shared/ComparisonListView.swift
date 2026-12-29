@@ -79,10 +79,10 @@ struct ComparisonListView: View {
         case .hrv: return TodayFormat.double(value) + " ms"
         case .rhr: return TodayFormat.double(value) + " bpm"
         case .sleep: return TodayFormat.compactMinutes(value)
-        case .spo2: return TodayFormat.double(value) + "%"
+        case .spo2: return TodayFormat.percent(value, decimals: 1)
         case .steps: return "\(Int(value.rounded()))"
         case .activeCalories: return "\(Int(value.rounded())) kcal"
-        case .strain: return TodayFormat.double(value, decimals: 0) + "%"
+        case .strain: return TodayFormat.percent(value, decimals: 0)
         case .stress: return "\(Int(value.rounded()))"
         }
     }
@@ -93,10 +93,10 @@ struct ComparisonListView: View {
         case .hrv: return TodayFormat.signedDouble(delta) + " ms"
         case .rhr: return TodayFormat.signedDouble(delta) + " bpm"
         case .sleep: return TodayFormat.signedDouble(delta, decimals: 0) + " 分"
-        case .spo2: return TodayFormat.signedDouble(delta) + "%"
+        case .spo2: return TodayFormat.signedPct(delta, decimals: 1)
         case .steps: return TodayFormat.signedDouble(delta, decimals: 0)
         case .activeCalories: return TodayFormat.signedDouble(delta, decimals: 0)
-        case .strain: return TodayFormat.signedDouble(delta, decimals: 0) + "%"
+        case .strain: return TodayFormat.signedPct(delta, decimals: 0)
         case .stress: return TodayFormat.signedDouble(delta, decimals: 0)
         }
     }

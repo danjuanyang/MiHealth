@@ -31,6 +31,25 @@ enum TodayFormat {
         return String(format: "%.\(decimals)f%%", v)
     }
 
+    /// 进度比例（0…1，1 表示 100%）→ 取整百分比文本；超过上限时封顶，避免出现多位小数。
+    static func progressPercent(_ fraction: Double, cap: Double = 999, decimals: Int = 0) -> String {
+        guard fraction.isFinite else { return "—" }
+        let pct = max(0, min(cap, (fraction * 100).rounded()))
+        return percent(pct, decimals: decimals)
+    }
+
+    /// 整数百分比（`Int` 字段直接取整显示，如 `36%`）。
+    static func intPercent(_ v: Int) -> String {
+        "\(v)%"
+    }
+
+    /// 保留一位小数并去掉多余的 `.0`（如步数 `5000` → `5`、`5500` → `5.5`），用于目标步数摘要。
+    static func compactNumber(_ v: Int) -> String {
+        let k = Double(v) / 1000.0
+        if abs(k - k.rounded()) < 0.001 { return "\(Int(k.rounded()))" }
+        return String(format: "%.1f", k)
+    }
+
     /// 分钟转「X 小时 Y 分」（用于睡眠时长/睡眠债）。
     static func minutes(_ min: Int?) -> String {
         guard let min = min else { return "—" }
@@ -220,6 +239,55 @@ struct LegendDot: View {
                 .font(.caption2)
                 .foregroundStyle(.secondary)
                 .lineLimit(1)
+                .minimumScaleFactor(0.75)
         }
+    }
+}
+
+/// 卡片内指标格：标签与数值均单行显示，窄屏自动缩放，避免换行挤压。
+struct MetricTile: View {
+    let label: String
+    let value: String
+    var valueColor: Color? = nil
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 2) {
+            Text(label)
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.8)
+            Text(value)
+                .font(.subheadline.weight(.semibold).monospacedDigit())
+                .foregroundStyle(valueColor ?? Color.primary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+}
+
+/// 多列指标网格（常见 2 列），用于卡片内并排展示 `MetricTile`。
+struct MetricGrid<Content: View>: View {
+    let columns: Int
+    let content: Content
+
+    init(columns: Int = 2, @ViewBuilder content: () -> Content) {
+        self.columns = max(1, columns)
+        self.content = content()
+    }
+
+    var body: some View {
+        LazyVGrid(
+            columns: Array(
+                repeating: GridItem(.flexible(), spacing: 12, alignment: .leading),
+                count: columns
+            ),
+            alignment: .leading,
+            spacing: 10
+        ) {
+            content
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
     }
 }

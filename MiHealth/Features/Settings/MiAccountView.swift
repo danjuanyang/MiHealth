@@ -1,7 +1,7 @@
 import SwiftUI
 import Combine
 
-/// 小米账号页：登录状态、脱敏账号、区域、设备型号、同步状态与立即同步 / 重新登录 / 退出登录。
+/// 小米账号页：登录状态、脱敏账号与设备、精简同步状态、立即同步 / 退出登录。
 struct MiAccountView: View {
     @EnvironmentObject private var container: AppContainer
     @StateObject private var vm = SettingsViewModel()
@@ -25,7 +25,6 @@ struct MiAccountView: View {
         Form {
             if vm.miConnected {
                 accountSection
-                deviceSection
                 syncSection
                 actionSection
             } else {
@@ -41,8 +40,15 @@ struct MiAccountView: View {
                         actionError = nil
                         showLoginSheet = true
                     } label: {
-                        Label("登录小米账号", systemImage: "person.crop.circle.badge.plus")
+                        HStack {
+                            Spacer()
+                            Label("登录小米账号", systemImage: "person.crop.circle.badge.plus")
+                                .fontWeight(.semibold)
+                            Spacer()
+                        }
                     }
+                    .buttonStyle(.borderedProminent)
+                    .controlSize(.large)
                 }
             }
 
@@ -86,18 +92,13 @@ struct MiAccountView: View {
 
     // MARK: - 已登录区段
 
+    /// 账号、区域与设备型号合并为一节，减少已登录后的页面占用。
     @ViewBuilder
     private var accountSection: some View {
-        Section("账号") {
+        Section("账号与设备") {
             labeledRow("账号", SettingsViewModel.maskedAccount(vm.miUserId))
-            labeledRow("区域", "\(SettingsViewModel.regionDisplayName(vm.miRegion))（\(vm.miRegion.isEmpty ? "—" : vm.miRegion)）")
-        }
-    }
-
-    @ViewBuilder
-    private var deviceSection: some View {
-        Section("设备") {
-            labeledRow("型号", deviceModelText)
+            labeledRow("区域", SettingsViewModel.regionDisplayName(vm.miRegion))
+            labeledRow("设备", deviceModelText)
         }
     }
 
@@ -108,6 +109,7 @@ struct MiAccountView: View {
         return "—"
     }
 
+    /// 默认仅展示状态与上次成功时间；阶段 / 失败次数 / 过期 / 错误按条件出现。
     @ViewBuilder
     private var syncSection: some View {
         Section("同步") {
@@ -116,10 +118,10 @@ struct MiAccountView: View {
                 SettingsViewModel.syncStatusLabel(vm.syncStatus.lastSyncStatus),
                 valueColor: syncStatusColor
             )
+            labeledRow("上次成功时间", SettingsViewModel.formatDateTime(vm.syncStatus.lastSyncAt, timeZone: container.timeZone()))
             if let phaseText = SettingsViewModel.syncPhaseDescription(vm.syncState) {
                 labeledRow("当前阶段", phaseText)
             }
-            labeledRow("上次成功时间", SettingsViewModel.formatDateTime(vm.syncStatus.lastSyncAt, timeZone: container.timeZone()))
             if vm.syncStatus.consecutiveFailures > 0 {
                 labeledRow("连续失败次数", "\(vm.syncStatus.consecutiveFailures)", valueColor: .orange)
             }
@@ -127,11 +129,14 @@ struct MiAccountView: View {
                 labeledRow("登录状态", "登录已过期，请重新登录", valueColor: .red)
             }
             if let error = vm.lastSyncError ?? vm.syncStatus.lastSyncError, !error.isEmpty {
-                VStack(alignment: .leading, spacing: 4) {
-                    Text("上次错误").font(.subheadline).foregroundStyle(.secondary)
+                HStack(alignment: .top, spacing: 8) {
+                    Text("上次错误").foregroundStyle(.secondary)
+                    Spacer(minLength: 8)
                     Text(error)
                         .font(.footnote)
                         .foregroundStyle(.red)
+                        .multilineTextAlignment(.trailing)
+                        .lineLimit(2)
                 }
             }
         }
@@ -146,6 +151,7 @@ struct MiAccountView: View {
         }
     }
 
+    /// 操作区：主按钮「立即同步」+ 退出登录；重新登录仅在登录过期时作为次级入口出现。
     @ViewBuilder
     private var actionSection: some View {
         Section {
@@ -154,25 +160,33 @@ struct MiAccountView: View {
                 Task { await vm.syncNow(container: container) }
             } label: {
                 HStack {
+                    Spacer()
                     if isSyncing {
                         ProgressView().padding(.trailing, 6)
                     }
-                    Text(syncButtonTitle)
+                    Text(syncButtonTitle).fontWeight(.semibold)
+                    Spacer()
                 }
             }
             .disabled(isSyncing)
 
-            Button {
-                actionError = nil
-                showLoginSheet = true
-            } label: {
-                Label("重新登录", systemImage: "arrow.triangle.2.circlepath.circle")
+            if vm.syncStatus.authExpired {
+                Button {
+                    actionError = nil
+                    showLoginSheet = true
+                } label: {
+                    Label("重新登录", systemImage: "person.crop.circle.badge.plus")
+                }
             }
 
             Button(role: .destructive) {
                 showLogoutConfirm = true
             } label: {
                 Label("退出登录", systemImage: "rectangle.portrait.and.arrow.right")
+            }
+        } footer: {
+            if vm.syncStatus.authExpired {
+                Text("登录已过期，请先重新登录后再同步。")
             }
         }
     }
@@ -181,7 +195,10 @@ struct MiAccountView: View {
         HStack {
             Text(title)
             Spacer()
-            Text(value).foregroundStyle(valueColor)
+            Text(value)
+                .foregroundStyle(valueColor)
+                .multilineTextAlignment(.trailing)
+                .lineLimit(2)
         }
     }
 }

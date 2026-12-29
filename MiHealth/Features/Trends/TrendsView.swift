@@ -99,33 +99,25 @@ struct TrendsView: View {
                     .font(.caption.monospacedDigit())
                     .foregroundStyle(.secondary)
             }
-            HStack(spacing: 12) {
-                headerStat(
-                    "HRV 基线",
-                    response.hrvBaselineMean.map { TodayFormat.double($0) + " ms" } ?? "—"
+            HStack(alignment: .top, spacing: 12) {
+                MetricTile(
+                    label: "HRV 基线",
+                    value: response.hrvBaselineMean.map { TodayFormat.double($0) + " ms" } ?? "—"
                 )
-                headerStat(
-                    "静息心率基线",
-                    response.rhrBaselineMean.map { TodayFormat.double($0, decimals: 0) + " bpm" } ?? "—"
+                MetricTile(
+                    label: "静息心率基线",
+                    value: response.rhrBaselineMean.map { TodayFormat.double($0, decimals: 0) + " bpm" } ?? "—"
                 )
-                headerStat(
-                    "日均活动热量",
-                    response.avgActiveCalories.map { "\($0) kcal" } ?? "—"
+                MetricTile(
+                    label: "日均活动热量",
+                    value: response.avgActiveCalories.map { "\($0) kcal" } ?? "—"
                 )
-                headerStat(
-                    "日均压力",
-                    response.avgStress.map { "\($0)" } ?? "—"
+                MetricTile(
+                    label: "日均压力",
+                    value: response.avgStress.map { "\($0)" } ?? "—"
                 )
             }
         }
-    }
-
-    private func headerStat(_ label: String, _ value: String) -> some View {
-        VStack(alignment: .leading, spacing: 1) {
-            Text(label).font(.caption2).foregroundStyle(.secondary)
-            Text(value).font(.caption.monospacedDigit())
-        }
-        .frame(maxWidth: .infinity, alignment: .leading)
     }
 
     private func metricGrid(_ response: TrendsResponse) -> some View {

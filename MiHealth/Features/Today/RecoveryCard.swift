@@ -25,14 +25,18 @@ struct RecoveryCard: View {
                             .foregroundStyle(.secondary)
                     }
                     if let delta = recovery.hrvDeltaPct {
-                        Text("HRV \(TodayFormat.signedPct(delta))（相对基线）")
+                        Text("较基线 HRV \(TodayFormat.signedPct(delta))")
                             .font(.caption)
                             .foregroundStyle(.secondary)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.85)
                     }
                     if let rhrDelta = recovery.rhrDeltaBpm {
-                        Text("静息心率 \(TodayFormat.signedDouble(rhrDelta)) bpm（相对基线）")
+                        Text("较基线静息心率 \(TodayFormat.signedDouble(rhrDelta)) bpm")
                             .font(.caption)
                             .foregroundStyle(.secondary)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.85)
                     }
                 }
                 Spacer(minLength: 0)
@@ -96,10 +100,12 @@ struct RecoveryCard: View {
         HStack(spacing: 8) {
             Text(label)
                 .font(.caption)
+                .lineLimit(1)
                 .frame(width: 56, alignment: .leading)
             MetricBar(value: (value ?? 0) / 100.0, color: componentColor(value))
             Text(value.map { "\(Int($0.rounded()))" } ?? "—")
                 .font(.caption.monospacedDigit())
+                .lineLimit(1)
                 .frame(width: 30, alignment: .trailing)
         }
     }
@@ -135,17 +141,20 @@ struct RecoveryCard: View {
             }
             if let mean = status.rolling7dGeoMean {
                 Text("7 日均值 \(TodayFormat.double(mean)) ms"
-                     + (status.deltaPct.map { "（\(TodayFormat.signedPct($0))）" } ?? ""))
+                     + (status.deltaPct.map { " · \(TodayFormat.signedPct($0))" } ?? ""))
                     .font(.caption)
                     .foregroundStyle(.secondary)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.85)
             }
             if let z = status.zScore {
-                Text("Z 分数 \(TodayFormat.signedDouble(z, decimals: 2))")
+                Text("Z 分数 \(TodayFormat.signedDouble(z, decimals: 1))")
                     .font(.caption)
                     .foregroundStyle(.secondary)
+                    .lineLimit(1)
             }
             if status.status == .calibrating {
-                Text("需要 7 天内 ≥ 3 晚且 60 天基线 ≥ 14 晚夜间 HRV 才能评估。")
+                Text("需 7 天内 ≥ 3 晚且 60 天基线 ≥ 14 晚 HRV")
                     .font(.caption2)
                     .foregroundStyle(.secondary)
             }

@@ -67,8 +67,8 @@ struct TrendMetricSpec: Identifiable {
             systemImage: "lungs.fill",
             color: .blue,
             value: { $0.spo2Avg },
-            format: { TodayFormat.double($0) + "%" },
-            formatDelta: { TodayFormat.signedDouble($0) + "%" }
+            format: { TodayFormat.percent($0, decimals: 1) },
+            formatDelta: { TodayFormat.signedPct($0, decimals: 1) }
         ),
         TrendMetricSpec(
             id: "steps",
@@ -94,8 +94,8 @@ struct TrendMetricSpec: Identifiable {
             systemImage: "bolt.fill",
             color: .yellow,
             value: { $0.strainPct },
-            format: { TodayFormat.double($0, decimals: 0) + "%" },
-            formatDelta: { TodayFormat.signedDouble($0, decimals: 0) + "%" }
+            format: { TodayFormat.percent($0, decimals: 0) },
+            formatDelta: { TodayFormat.signedPct($0, decimals: 0) }
         ),
         TrendMetricSpec(
             id: "stress",
