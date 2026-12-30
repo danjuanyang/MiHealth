@@ -11,9 +11,15 @@ struct SendOtpOptions: Equatable {
     var channel: OtpChannel? = nil
     var captchaCode: String? = nil
     var allowChannelFallback: Bool = false
-    /// 仅无密码「验证码登录」路径可设为 true：会话缺失时新建无密码 OTP 会话。
+    /// 仅无密码「验证码登录」路径可设为 true：会话缺失时通过 Passport 无密码登录
+    /// （`PassportAuth.loginWithOtp`）获取服务端下发的真实 `notificationUrl` 并新建会话。
     /// 默认 false，与参考一致：会话缺失/过期直接抛 `MiAuthError.expired`。
     var createIfMissing: Bool = false
+    /// 新建会话时沿用的稳定设备指纹（可选）。
+    var existingDeviceId: String? = nil
+    /// 无密码登录本身被小米要求图形验证码（87001）时的挑战 ID 与用户填写的验证码。
+    var loginCaptchaChallengeId: String? = nil
+    var loginCaptchaCode: String? = nil
 }
 
 struct SendOtpResult: Equatable {
@@ -24,6 +30,8 @@ struct SendOtpResult: Equatable {
     var captchaImageBase64: String? = nil
     var otpSendNeedsCaptcha: Bool? = nil
     var message: String? = nil
+    /// 无密码登录被要求图形验证码时返回的挑战（图片 + challengeId）。
+    var loginCaptcha: PendingLoginChallenge? = nil
 }
 
 /// 小米 Passport 邮箱/手机短信 OTP 登录流程（移植自参考 `auth/otp.ts`）。
@@ -104,30 +112,50 @@ enum OtpFlow {
             guard options.createIfMissing, !identifier.isEmpty else {
                 throw MiAuthError.expired("Verification session expired. Please sign in again.")
             }
-            sessionId = MiCrypto.generateDeviceId()
-            let deviceId = MiCrypto.generateDeviceId()
-            let jar = SimpleCookieJar()
-            // 先获取 Passport meta（_sign/qs/callback）与 deviceId Cookie，再构造一致的 identity 入口。
-            let meta = try await PassportAuth.fetchMetaLoginData(
-                transport: transport, jar: jar, deviceId: deviceId
+            // 无密码验证码登录：走 Passport 无密码登录获取服务端真实的 notificationUrl
+            // （带 context 的 identity/authStart）。不可本地拼接：缺少 context 会被小米
+            // 以 10012（非法请求）拒绝。
+            var loginCaptcha: (challengeId: String, code: String)? = nil
+            if let cid = options.loginCaptchaChallengeId,
+               let ccode = options.loginCaptchaCode,
+               !ccode.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+                loginCaptcha = (challengeId: cid, code: ccode)
+            }
+            let knownIds = Set(store.allIds())
+            let outcome = try await PassportAuth.loginWithOtp(
+                email: identifier,
+                existingDeviceId: options.existingDeviceId,
+                captcha: loginCaptcha,
+                transport: transport,
+                store: store,
+                ownerId: ownerId,
+                autoSendOtp: false
             )
-            let flag = looksLikePhoneIdentifier(identifier) ? 4 : 8
-            var comps = URLComponents(string: "\(ACCOUNT_DOMAIN)/identity/authStart")
-            comps?.queryItems = [
-                URLQueryItem(name: "sid", value: DEFAULT_SID),
-                URLQueryItem(name: "flag", value: String(flag)),
-                URLQueryItem(name: "locale", value: "en_US"),
-            ]
-            let notif = comps?.url?.absoluteString
-                ?? "\(ACCOUNT_DOMAIN)/identity/authStart?sid=\(DEFAULT_SID)&flag=\(flag)&locale=en_US"
-            var fresh = PendingAuthSession(
-                jar: jar, email: identifier, passwordHash: "",
-                deviceId: deviceId, meta: meta, notificationUrl: notif
-            )
-            fresh.ownerId = ownerId
-            fresh.createdAt = Date().timeIntervalSince1970
-            store.put(fresh, id: sessionId)
-            session = fresh
+            guard case .challenge(let challenge) = outcome else {
+                throw MiAuthError.api(code: -1, message: "Unexpected login outcome for verification code login.")
+            }
+            if challenge.type == "captcha" {
+                // 无密码登录被要求图形验证码：把图片挑战交回界面；用户提交后带
+                // loginCaptchaChallengeId/loginCaptchaCode 重试。
+                let fallbackChannel = looksLikePhoneIdentifier(identifier) ? OtpChannel.phone : .email
+                return SendOtpResult(
+                    channel: fallbackChannel,
+                    availableChannels: [fallbackChannel],
+                    maskedTarget: "",
+                    sent: false,
+                    captchaImageBase64: challenge.captchaImageBase64,
+                    otpSendNeedsCaptcha: true,
+                    message: "Xiaomi requires a captcha verification.",
+                    loginCaptcha: challenge
+                )
+            }
+            guard let created = store.allIds().first(where: { !knownIds.contains($0) }),
+                  let createdSession = store.get(created),
+                  let notif = createdSession.notificationUrl, !notif.isEmpty else {
+                throw MiAuthError.api(code: -1, message: challenge.message)
+            }
+            sessionId = created
+            session = createdSession
         }
 
         let result: SendOtpResult
@@ -342,7 +370,8 @@ enum OtpFlow {
             )
         }
 
-        throw MiAuthError.api(code: lastErrorCode, message: lastError)
+        let reportedCode = lastErrorCode == 0 ? -1 : lastErrorCode
+        throw MiAuthError.api(code: reportedCode, message: lastError)
     }
 
     // MARK: - 会话预热
@@ -935,6 +964,13 @@ enum OtpFlow {
             )
         }
         let finalDesc = jsonStringOrNil(authObj, "desc") ?? jsonStringOrNil(authObj, "description") ?? ""
+        if authCode == 0 {
+            // 最终 authObj 返回 code 0 但缺少 location/ssecurity：属于流程未完成，
+            // 不把 0 当作服务端错误码抛给界面（旧版显示“错误码 0”的来源）。
+            throw MiAuthError.expired(
+                "OTP verified, but final login did not complete. Please try signing in again."
+            )
+        }
         throw MiAuthError.api(
             code: authCode,
             message: "OTP verified, but final login returned code \(authCode) (\(finalDesc)). Please try signing in again."

@@ -18,13 +18,15 @@ final class OtpFlowTests: XCTestCase {
     }
 
     /// 启动一个待完成的 OTP 会话（通过 password login 的 notificationUrl 分支），返回 challengeId。
+    /// 默认关闭自动发码，便于各用例按脚本精确控制 send/verify 请求序列。
     private func startOtpSession(
         email: String,
         notificationUrl: String,
         transport: PassportScriptedTransport,
         store: AuthChallengeStore,
         deviceId: String = "wb_otp_test",
-        ownerId: String? = nil
+        ownerId: String? = nil,
+        autoSendOtp: Bool = false
     ) async throws -> PendingLoginChallenge {
         transport.setHandler { req in
             if req.url.contains("/pass/serviceLogin?sid=miothealth") {
@@ -45,7 +47,8 @@ final class OtpFlowTests: XCTestCase {
         }
         let outcome = try await PassportAuth.loginWithPassword(
             email: email, password: "secret", existingDeviceId: deviceId,
-            transport: transport, store: store, ownerId: ownerId
+            transport: transport, store: store, ownerId: ownerId,
+            autoSendOtp: autoSendOtp
         )
         guard case .challenge(let challenge) = outcome else {
             throw NSError(domain: "OtpFlowTests", code: 1, userInfo: [NSLocalizedDescriptionKey: "expected otp challenge"])
@@ -366,6 +369,13 @@ final class OtpFlowTests: XCTestCase {
                     "callback": "https://sts-hlth.io.mi.com/healthapp/sts",
                 ])
             }
+            if req.url.contains("/pass/serviceLoginAuth2") {
+                return self.jsonResponse([
+                    "code": 0,
+                    "userId": "777001",
+                    "notificationUrl": "https://account.xiaomi.com/fe/service/identity/authStart?context=ctx_wl&sid=miothealth&flag=8",
+                ])
+            }
             if req.url.contains("/identity/authStart") {
                 return MiHttpResponse(status: 200, ok: true, headers: [:], setCookies: [], text: "ok")
             }
@@ -393,6 +403,12 @@ final class OtpFlowTests: XCTestCase {
         XCTAssertEqual(result.maskedTarget, "wl***@example.com")
         XCTAssertEqual(store.count, 1)
         XCTAssertNotNil(store.findLatestChallengeId(forEmail: "wl@example.com"))
+        // 无密码登录必须走 PassportAuth 获取服务端下发的 notificationUrl（含 context）。
+        let auth2 = try XCTUnwrap(transport.requests.first { $0.url.contains("/pass/serviceLoginAuth2") })
+        XCTAssertTrue(auth2.body?.contains("hash=&") ?? false, "验证码登录应提交空密码 hash")
+        XCTAssertTrue(auth2.body?.contains("user=wl%40example.com") ?? false)
+        let authStart = try XCTUnwrap(transport.requests.first { $0.url.contains("/identity/authStart") })
+        XCTAssertTrue(authStart.url.contains("context=ctx_wl"))
     }
 
     // MARK: - 用例 10: 仅手机渠道（flag=4）端到端
@@ -998,6 +1014,13 @@ final class OtpFlowTests: XCTestCase {
                     "callback": "https://sts-hlth.io.mi.com/healthapp/sts",
                 ])
             }
+            if req.url.contains("/pass/serviceLoginAuth2") {
+                return self.jsonResponse([
+                    "code": 0,
+                    "userId": "777001",
+                    "notificationUrl": "https://account.xiaomi.com/identity/authStart?context=ctx_meta&sid=miothealth&flag=8",
+                ])
+            }
             return self.jsonResponse(["code": -1, "desc": "Unexpected \(req.url)"])
         }
         do {
@@ -1007,7 +1030,7 @@ final class OtpFlowTests: XCTestCase {
             )
             XCTFail("expected error after meta fetch")
         } catch {
-            // meta 已成功拉取并保存会话，随后 /identity/list 走 fallback 响应（非 JSON 也容忍）。
+            // meta 与 Passport 无密码登录成功并保存会话，随后 /identity/list 走 fallback 响应（非 JSON 也容忍）。
         }
         let session = try XCTUnwrap(
             store.findLatestChallengeId(forEmail: "meta@example.com").flatMap { store.get($0) }
@@ -1017,6 +1040,7 @@ final class OtpFlowTests: XCTestCase {
         XCTAssertFalse(session.deviceId.isEmpty)
         XCTAssertTrue(session.notificationUrl?.contains("/identity/authStart") ?? false)
         XCTAssertTrue(transport.requests.contains { $0.url.contains("/pass/serviceLogin?sid=miothealth&_json=true") })
+        XCTAssertTrue(transport.requests.contains { $0.url.contains("/pass/serviceLoginAuth2") })
     }
 
     // MARK: - 用例 19: 同 email 多会话时取最新
@@ -1058,6 +1082,13 @@ final class OtpFlowTests: XCTestCase {
                     "_sign": "sign_cap_wl",
                     "qs": "?sid=miothealth&_json=true",
                     "callback": "https://sts-hlth.io.mi.com/healthapp/sts",
+                ])
+            }
+            if req.url.contains("/pass/serviceLoginAuth2") {
+                return self.jsonResponse([
+                    "code": 0,
+                    "userId": "777001",
+                    "notificationUrl": "https://account.xiaomi.com/identity/authStart?context=ctx_cap_wl&sid=miothealth&flag=8",
                 ])
             }
             if req.url.contains("/identity/authStart") {
@@ -1160,5 +1191,139 @@ final class OtpFlowTests: XCTestCase {
         let listReq = try XCTUnwrap(transport.requests.first { $0.url.contains("/identity/list") })
         XCTAssertTrue(listReq.url.hasPrefix("https://account.xiaomi.com/identity/list"))
         XCTAssertTrue(listReq.url.contains("context=ctx_evil"))
+    }
+
+    // MARK: - 用例 21: 无密码登录被要求图形验证码时返回登录挑战并可带 code 重试
+
+    func test_sendEmailOtp_createIfMissing_loginCaptchaRetry() async throws {
+        let store = AuthChallengeStore()
+        var auth2Calls = 0
+        let transport = PassportScriptedTransport { req in
+            if req.url.contains("/pass/serviceLogin?sid=miothealth&_json=true") {
+                return self.jsonResponse([
+                    "_sign": "sign_lc",
+                    "qs": "?sid=miothealth&_json=true",
+                    "callback": "https://sts-hlth.io.mi.com/healthapp/sts",
+                ])
+            }
+            if req.url.contains("/pass/getCode") {
+                return MiHttpResponse(
+                    status: 200, ok: true, headers: ["ick": "ick_login_cap"],
+                    setCookies: ["ick=ick_login_cap; Domain=.xiaomi.com"],
+                    text: "", bytes: Data([9, 8, 7])
+                )
+            }
+            if req.url.contains("/pass/serviceLoginAuth2") {
+                auth2Calls += 1
+                if auth2Calls == 1 {
+                    return self.jsonResponse(["code": 87001, "captchaUrl": "/pass/getCode?icodeType=login"])
+                }
+                XCTAssertTrue(req.body?.contains("captCode=AB12") ?? false)
+                return self.jsonResponse([
+                    "code": 0,
+                    "userId": "777001",
+                    "notificationUrl": "https://account.xiaomi.com/fe/service/identity/authStart?context=ctx_lc&sid=miothealth&flag=8",
+                ])
+            }
+            if req.url.contains("/identity/authStart") {
+                return MiHttpResponse(status: 200, ok: true, headers: [:], setCookies: [], text: "ok")
+            }
+            if req.url.contains("/identity/list") {
+                return self.jsonResponse(
+                    ["flag": 8, "options": [8]],
+                    setCookies: ["identity_session=sess_lc; Domain=.xiaomi.com"]
+                )
+            }
+            if req.method == "GET" && req.url.contains("/identity/auth/verifyEmail?_flag=8") {
+                return self.jsonResponse(["code": 0, "maskedEmail": "lc***@example.com"])
+            }
+            if req.url.contains("/identity/auth/sendEmailTicket") {
+                return self.jsonResponse(["code": 0])
+            }
+            return self.jsonResponse(["code": -1, "desc": "Unexpected \(req.url)"])
+        }
+
+        let first = try await OtpFlow.sendEmailOtp(
+            email: "lc@example.com", transport: transport, store: store,
+            options: SendOtpOptions(createIfMissing: true, existingDeviceId: "wb_lc")
+        )
+        XCTAssertFalse(first.sent)
+        XCTAssertEqual(first.otpSendNeedsCaptcha, true)
+        let challenge = try XCTUnwrap(first.loginCaptcha)
+        XCTAssertEqual(challenge.type, "captcha")
+        XCTAssertTrue(challenge.captchaImageBase64?.hasPrefix("data:image/jpeg;base64,") ?? false)
+        // 仅保存图形验证码挑战会话（无 notificationUrl），尚未创建 OTP 会话。
+        XCTAssertEqual(store.count, 1)
+        XCTAssertNil(store.findLatestChallengeId(forEmail: "lc@example.com"))
+
+        let retried = try await OtpFlow.sendEmailOtp(
+            email: "lc@example.com", transport: transport, store: store,
+            options: SendOtpOptions(
+                createIfMissing: true,
+                existingDeviceId: "wb_lc",
+                loginCaptchaChallengeId: challenge.challengeId,
+                loginCaptchaCode: "AB12"
+            )
+        )
+        XCTAssertTrue(retried.sent)
+        XCTAssertEqual(retried.maskedTarget, "lc***@example.com")
+        XCTAssertNil(retried.loginCaptcha)
+        XCTAssertEqual(store.count, 1)
+    }
+
+    // MARK: - 用例 22: 最终 authObj 返回 code 0 但缺 location/ssecurity → expired 而非错误码 0
+
+    func test_verifyEmailOtp_finalAuthObjCodeZero_throwsExpired() async throws {
+        let store = AuthChallengeStore()
+        let transport = PassportScriptedTransport { _ in self.jsonResponse(["code": -1]) }
+        _ = try await startOtpSession(
+            email: "zero@example.com",
+            notificationUrl: "https://account.xiaomi.com/identity/authStart?context=ctx_zero",
+            transport: transport, store: store, deviceId: "wb_zero"
+        )
+        transport.setHandler { req in
+            if req.url.contains("/identity/authStart") {
+                return MiHttpResponse(status: 200, ok: true, headers: [:], setCookies: [], text: "ok")
+            }
+            if req.url.contains("/identity/list") {
+                return self.jsonResponse(["flag": 8, "options": [8]])
+            }
+            if req.method == "GET" && req.url.contains("/identity/auth/verifyEmail?_flag=8") {
+                return self.jsonResponse(["code": 0, "maskedEmail": "ze***@example.com"])
+            }
+            if req.url.contains("/identity/auth/sendEmailTicket") {
+                return self.jsonResponse(["code": 0])
+            }
+            if req.method == "POST" && req.url.contains("/identity/auth/verifyEmail") {
+                return self.jsonResponse(["code": 0])
+            }
+            if req.url.contains("/identity/result/check") {
+                return MiHttpResponse(status: 200, ok: true, headers: [:], setCookies: [], text: "ok")
+            }
+            if req.url.contains("/pass/serviceLogin?") && req.url.contains("&d=") {
+                return self.jsonResponse([
+                    "code": 70016, "_sign": "s_zero", "qs": "?sid=miothealth",
+                    "callback": "https://sts-hlth.io.mi.com/healthapp/sts",
+                ])
+            }
+            if req.url.contains("/pass/serviceLoginAuth2") {
+                return self.jsonResponse(["code": 0, "desc": "not finished"])
+            }
+            return self.jsonResponse(["code": -1, "desc": "Unexpected \(req.method) \(req.url)"])
+        }
+
+        _ = try await OtpFlow.sendEmailOtp(
+            email: "zero@example.com", transport: transport, store: store
+        )
+        do {
+            _ = try await OtpFlow.verifyEmailOtp(
+                email: "zero@example.com", code: "123456", transport: transport, store: store
+            )
+            XCTFail("expected expired")
+        } catch let error as MiAuthError {
+            guard case .expired = error else {
+                return XCTFail("unexpected error: \(error)")
+            }
+        }
     }
 }

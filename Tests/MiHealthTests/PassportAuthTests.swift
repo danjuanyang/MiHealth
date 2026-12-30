@@ -333,7 +333,7 @@ final class PassportAuthTests: XCTestCase {
         ]))
         let outcome = try await PassportAuth.loginWithPassword(
             email: "phone@example.com", password: "secret", existingDeviceId: "wb_otp",
-            transport: transport, store: store
+            transport: transport, store: store, autoSendOtp: false
         )
         guard case .challenge(let ch) = outcome else {
             return XCTFail("expected challenge")
@@ -345,6 +345,97 @@ final class PassportAuthTests: XCTestCase {
         let session = try XCTUnwrap(store.get(ch.challengeId))
         XCTAssertEqual(session.userId, "999")
         XCTAssertEqual(session.deviceId, "wb_otp")
+    }
+
+    // MARK: 附加：OTP 挑战自动发码与无密码验证码登录
+
+    func test_login_otp_challenge_autoSendsWithFallback() async throws {
+        let store = AuthChallengeStore()
+        let baseHandler = makeLoginHandler(auth2Override: [
+            "code": 0,
+            "userId": "999",
+            "notificationUrl": "https://account.xiaomi.com/fe/service/identity/authStart?context=ctx_auto&sid=miothealth&flag=4",
+        ])
+        let transport = PassportScriptedTransport { req in
+            if req.url.contains("/identity/authStart") {
+                return MiHttpResponse(status: 200, ok: true, headers: [:], setCookies: [], text: "ok")
+            }
+            if req.url.contains("/identity/list") {
+                return self.jsonResponse(
+                    ["flag": 4, "options": [4, 8]],
+                    setCookies: ["identity_session=sess_auto; Domain=.xiaomi.com"]
+                )
+            }
+            if req.method == "GET" && req.url.contains("/identity/auth/verifyPhone?_flag=4") {
+                return self.jsonResponse(["code": 0, "phone": "+86 138****8888"])
+            }
+            if req.method == "GET" && req.url.contains("/identity/auth/verifyEmail?_flag=8") {
+                return self.jsonResponse(["code": 0, "maskedEmail": "au***@example.com"])
+            }
+            if req.url.contains("/identity/auth/sendPhoneTicket") {
+                return self.jsonResponse(["code": 87001, "captchaUrl": "/pass/getCode?icodeType=identity"])
+            }
+            if req.url.contains("/identity/auth/sendEmailTicket") {
+                return self.jsonResponse(["code": 0])
+            }
+            return try baseHandler(req)
+        }
+        let outcome = try await PassportAuth.loginWithPassword(
+            email: "phone@example.com", password: "secret", existingDeviceId: "wb_otp_auto",
+            transport: transport, store: store
+        )
+        guard case .challenge(let ch) = outcome else {
+            return XCTFail("expected challenge")
+        }
+        // 默认自动发码：SMS 走 87001 → 回退 email 发送成功（延迟取图，不消耗 ick）。
+        XCTAssertEqual(ch.type, "otp")
+        XCTAssertEqual(ch.channel, "email")
+        XCTAssertEqual(ch.availableChannels, ["phone", "email"])
+        XCTAssertEqual(ch.maskedTarget, "au***@example.com")
+        XCTAssertTrue(ch.message.contains("au***@example.com"))
+        XCTAssertNil(ch.otpSendNeedsCaptcha)
+        XCTAssertNotNil(store.get(ch.challengeId)?.sentFlag)
+    }
+
+    func test_loginWithOtp_submitsEmptyHashAndUsesServerNotificationUrl() async throws {
+        let store = AuthChallengeStore()
+        let transport = PassportScriptedTransport(handler: makeLoginHandler(auth2Override: [
+            "code": 0,
+            "userId": "888",
+            "notificationUrl": "https://account.xiaomi.com/fe/service/identity/authStart?context=ctx_pwdless&sid=miothealth&flag=8",
+        ]))
+        let outcome = try await PassportAuth.loginWithOtp(
+            email: "user@example.com", existingDeviceId: "wb_pwdless",
+            transport: transport, store: store, autoSendOtp: false
+        )
+        guard case .challenge(let ch) = outcome else {
+            return XCTFail("expected challenge")
+        }
+        XCTAssertEqual(ch.type, "otp")
+        XCTAssertEqual(ch.channel, "email")
+        XCTAssertTrue(ch.notificationUrl?.contains("context=ctx_pwdless") ?? false)
+        let auth2Req = try XCTUnwrap(transport.requests.first { $0.url.contains("/pass/serviceLoginAuth2") })
+        XCTAssertTrue(auth2Req.body?.contains("hash=&") ?? false)
+        XCTAssertTrue(auth2Req.body?.contains("user=user%40example.com") ?? false)
+    }
+
+    func test_login_codeZeroWithoutLocation_throwsExpiredNotApiZero() async throws {
+        let store = AuthChallengeStore()
+        let transport = PassportScriptedTransport(handler: makeLoginHandler(auth2Override: [
+            "code": 0,
+            "desc": "",
+        ]))
+        do {
+            _ = try await PassportAuth.loginWithPassword(
+                email: "zero@example.com", password: "secret", existingDeviceId: "wb_zero",
+                transport: transport, store: store
+            )
+            XCTFail("expected expired")
+        } catch let error as MiAuthError {
+            guard case .expired = error else {
+                return XCTFail("unexpected error: \(error)")
+            }
+        }
     }
 
     func test_sts_blocks_non_xiaomi_redirect() async throws {

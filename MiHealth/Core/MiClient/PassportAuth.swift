@@ -128,6 +128,12 @@ final class AuthChallengeStore {
         pruneLocked(now: Date().timeIntervalSince1970)
     }
 
+    /// 返回当前所有会话 ID（按写入顺序）。供 `OtpFlow` 在无密码登录后定位新建会话。
+    func allIds() -> [String] {
+        lock.lock(); defer { lock.unlock() }
+        return order
+    }
+
     /// 按邮箱/手机标识查找最近的、带 `notificationUrl` 的待完成会话（供 `OtpFlow` 按 email 调用）。
     func findLatestChallengeId(forEmail email: String, ownerId: String? = nil) -> String? {
         lock.lock(); defer { lock.unlock() }
@@ -281,14 +287,61 @@ enum PassportAuth {
         captcha: (challengeId: String, code: String)? = nil,
         transport: MiHttpTransport,
         store: AuthChallengeStore,
-        ownerId: String? = nil
+        ownerId: String? = nil,
+        autoSendOtp: Bool = true
+    ) async throws -> PasswordLoginOutcome {
+        try await performLogin(
+            email: email,
+            passwordHash: MiCrypto.md5HexUpper(password),
+            existingDeviceId: existingDeviceId,
+            captcha: captcha,
+            transport: transport,
+            store: store,
+            ownerId: ownerId,
+            autoSendOtp: autoSendOtp
+        )
+    }
+
+    /// 无密码「验证码登录」入口：向 Passport 提交空密码 hash 获取真实的 `notificationUrl`
+    /// （由小米服务端下发带 `context` 的 `identity/authStart`），再进入 OTP 发送/校验流程。
+    /// 不再本地拼接 `identity/authStart`：缺少服务端 `context` 会被小米以 10012（非法请求）拒绝。
+    static func loginWithOtp(
+        email: String,
+        existingDeviceId: String? = nil,
+        captcha: (challengeId: String, code: String)? = nil,
+        transport: MiHttpTransport,
+        store: AuthChallengeStore,
+        ownerId: String? = nil,
+        autoSendOtp: Bool = true
+    ) async throws -> PasswordLoginOutcome {
+        try await performLogin(
+            email: email,
+            passwordHash: "",
+            existingDeviceId: existingDeviceId,
+            captcha: captcha,
+            transport: transport,
+            store: store,
+            ownerId: ownerId,
+            autoSendOtp: autoSendOtp
+        )
+    }
+
+    private static func performLogin(
+        email: String,
+        passwordHash: String,
+        existingDeviceId: String?,
+        captcha: (challengeId: String, code: String)?,
+        transport: MiHttpTransport,
+        store: AuthChallengeStore,
+        ownerId: String?,
+        autoSendOtp: Bool
     ) async throws -> PasswordLoginOutcome {
         store.prune()
 
         var deviceId: String
         var meta: (sign: String, qs: String, callback: String)
         var effectiveEmail = email.trimmingCharacters(in: .whitespacesAndNewlines)
-        var effectivePasswordHash = MiCrypto.md5HexUpper(password)
+        var effectivePasswordHash = passwordHash
         var effectiveOwnerId = ownerId
         let jar: SimpleCookieJar
 
@@ -406,25 +459,70 @@ enum PassportAuth {
             store.put(session, id: challengeId)
 
             let flag = extractFlagFromUrl(notificationUrl)
-            let channel: String = flag == 4 ? "phone" : "email"
-            let channels = flag == 4 ? ["phone"] : ["email"]
-            let message = flag == 4
+            var channel: String = flag == 4 ? "phone" : "email"
+            var availableChannels: [String] = flag == 4 ? ["phone"] : ["email"]
+            var maskedTarget = ""
+            var captchaImageBase64: String? = nil
+            var otpSendNeedsCaptcha: Bool? = nil
+            var message = flag == 4
                 ? "SMS verification code required. Please request a verification code."
                 : "Email verification code required. Please request a verification code."
+
+            if autoSendOtp {
+                // 与旧版 / 参考实现一致：密码或验证码登录进入 OTP 挑战后自动发送验证码，
+                // 并开启通道回退（短信失败可尝试邮箱，反之亦然）。
+                do {
+                    let sent = try await OtpFlow.sendEmailOtp(
+                        email: effectiveEmail,
+                        transport: transport,
+                        store: store,
+                        options: SendOtpOptions(allowChannelFallback: true),
+                        ownerId: effectiveOwnerId
+                    )
+                    channel = sent.channel.rawValue
+                    availableChannels = sent.availableChannels.map(\.rawValue)
+                    maskedTarget = sent.maskedTarget
+                    captchaImageBase64 = sent.captchaImageBase64
+                    otpSendNeedsCaptcha = sent.otpSendNeedsCaptcha
+                    message = sent.message ?? (sent.otpSendNeedsCaptcha == true
+                        ? OtpFlow.formatOtpCaptchaMessage(channel: sent.channel, maskedTarget: maskedTarget)
+                        : OtpFlow.formatOtpSentMessage(channel: sent.channel, maskedTarget: maskedTarget))
+                } catch {
+                    if let updated = store.get(challengeId) {
+                        if let flags = updated.availableFlags, !flags.isEmpty {
+                            availableChannels = flags.map { OtpFlow.flagToChannel($0).rawValue }
+                            channel = OtpFlow.flagToChannel(updated.activeFlag ?? flags[0]).rawValue
+                        }
+                    }
+                    let reason: String
+                    if let authError = error as? MiAuthError {
+                        reason = authError.errorDescription ?? "\(authError)"
+                    } else {
+                        reason = error.localizedDescription
+                    }
+                    message = "Could not auto-send verification code (\(reason)). Please click Resend or try another verification method."
+                }
+            }
+
             let challenge = PendingLoginChallenge(
                 type: "otp",
                 message: message,
                 challengeId: challengeId,
                 channel: channel,
-                availableChannels: channels,
-                maskedTarget: "",
+                availableChannels: availableChannels,
+                maskedTarget: maskedTarget,
                 notificationUrl: notificationUrl,
-                captchaImageBase64: nil,
-                otpSendNeedsCaptcha: nil
+                captchaImageBase64: captchaImageBase64,
+                otpSendNeedsCaptcha: otpSendNeedsCaptcha
             )
             return .challenge(challenge)
         }
 
+        if code == 0 {
+            // 服务端返回 code 0 但缺少 location/ssecurity：登录流程未完成，
+            // 不应把 0 当作服务端错误码展示给用户。
+            throw MiAuthError.expired("Xiaomi login did not complete. Please sign in again.")
+        }
         let desc = nonEmpty(jsonString(obj, "desc"))
             ?? nonEmpty(jsonString(obj, "description"))
             ?? "Xiaomi login failed (code \(code))"

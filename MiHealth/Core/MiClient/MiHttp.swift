@@ -122,6 +122,8 @@ final class URLSessionHttpTransport: MiHttpTransport {
         config.httpCookieStorage = nil
         config.urlCache = nil
         config.requestCachePolicy = .reloadIgnoringLocalCacheData
+        // 小米登录优先直连：系统代理/VPN 可能被小米风控识别为异地登录（如 20024）。
+        config.connectionProxyDictionary = [:]
         self.session = URLSession(configuration: config)
     }
 

@@ -43,6 +43,8 @@ final class MiLoginViewModel: ObservableObject {
     @Published var didLogin: Bool = false
     /// 密码登录返回的图形验证码挑战（非 nil 时展示图片与验证码输入）。
     @Published var captchaChallenge: PendingLoginChallenge?
+    /// 无密码验证码登录被小米要求图形验证码时的登录挑战（提交后需回传 challengeId）。
+    @Published var pendingLoginCaptcha: PendingLoginChallenge?
     /// OTP 阶段状态。
     @Published var otpStage: MiLoginOtpStage = .idle
 
@@ -53,6 +55,7 @@ final class MiLoginViewModel: ObservableObject {
 
     func resetForModeSwitch() {
         captchaChallenge = nil
+        pendingLoginCaptcha = nil
         otpStage = .idle
         captchaCode = ""
         otpCode = ""
@@ -66,12 +69,14 @@ final class MiLoginViewModel: ObservableObject {
             captchaChallenge = nil
             captchaCode = ""
         }
+        pendingLoginCaptcha = nil
         otpStage = .idle
         infoMessage = nil
     }
 
     func cancelCaptcha() {
         captchaChallenge = nil
+        pendingLoginCaptcha = nil
         captchaCode = ""
         errorMessage = nil
         infoMessage = nil
@@ -135,8 +140,26 @@ final class MiLoginViewModel: ObservableObject {
         } else if challenge.type == "otp" {
             captchaChallenge = nil
             let masked = nonEmpty(challenge.maskedTarget) ?? fallbackTarget
-            otpStage = .passwordChallenge(maskedTarget: masked)
-            infoMessage = "小米要求验证码验证，请点击「发送验证码」发送至 \(masked)。"
+            if challenge.otpSendNeedsCaptcha == true || challenge.captchaImageBase64 != nil {
+                otpStage = .captcha(
+                    imageBase64: challenge.captchaImageBase64 ?? "",
+                    maskedTarget: masked
+                )
+                captchaCode = ""
+                infoMessage = "发送验证码需要图形验证码验证，请输入图片中的字符后重新发送。"
+            } else if challenge.message.contains("Could not auto-send") {
+                otpStage = .passwordChallenge(maskedTarget: masked)
+                infoMessage = "验证码自动发送未成功，请点击「发送验证码」重试。"
+            } else if challenge.message.lowercased().contains("required") {
+                otpStage = .passwordChallenge(maskedTarget: masked)
+                infoMessage = "小米要求验证码验证，请点击「发送验证码」发送至 \(masked)。"
+            } else {
+                otpStage = .codeEntry(maskedTarget: masked)
+                otpCode = ""
+                infoMessage = masked.isEmpty
+                    ? "验证码已发送，请输入 6 位验证码。"
+                    : "验证码已发送至 \(masked)，请输入 6 位验证码。"
+            }
         } else {
             errorMessage = "登录需要额外的验证步骤，请稍后重试。"
         }
@@ -144,7 +167,8 @@ final class MiLoginViewModel: ObservableObject {
 
     // MARK: - 验证码（OTP）
 
-    /// 发送验证码。密码登录挑战路径使用默认选项（不新建会话）；验证码登录路径显式 `createIfMissing: true`。
+    /// 发送验证码。密码登录挑战路径使用默认选项（不新建会话）；验证码登录路径显式 `createIfMissing: true`，
+    /// 会话缺失时通过 Passport 无密码登录获取服务端下发的真实 notificationUrl。
     /// `captchaInput` 非空时作为发送验证码的图形验证码一并提交。
     func sendOtp(container: AppContainer, captchaInput: String? = nil) async {
         guard !loading else { return }
@@ -154,9 +178,21 @@ final class MiLoginViewModel: ObservableObject {
             return
         }
 
-        var options = SendOtpOptions(createIfMissing: mode == .otp)
+        var options = SendOtpOptions(
+            createIfMissing: mode == .otp,
+            existingDeviceId: container.credentials.getStableDeviceId()
+        )
         if let code = captchaInput?.trimmingCharacters(in: .whitespacesAndNewlines), !code.isEmpty {
-            options.captchaCode = code
+            if let pending = pendingLoginCaptcha {
+                options.loginCaptchaChallengeId = pending.challengeId
+                options.loginCaptchaCode = code
+                options.allowChannelFallback = true
+            } else {
+                options.captchaCode = code
+            }
+        } else {
+            // 首次发送 / 重发时允许在短信与邮箱通道间回退（与旧版登录流程一致）。
+            options.allowChannelFallback = true
         }
 
         loading = true
@@ -171,7 +207,16 @@ final class MiLoginViewModel: ObservableObject {
                 store: challengeStore,
                 options: options
             )
-            if result.otpSendNeedsCaptcha == true || result.captchaImageBase64 != nil {
+            if let loginCaptcha = result.loginCaptcha {
+                pendingLoginCaptcha = loginCaptcha
+                otpStage = .captcha(
+                    imageBase64: loginCaptcha.captchaImageBase64 ?? result.captchaImageBase64 ?? "",
+                    maskedTarget: result.maskedTarget.isEmpty ? id : result.maskedTarget
+                )
+                captchaCode = ""
+                infoMessage = "登录需要图形验证码验证，请输入图片中的字符后继续。"
+            } else if result.otpSendNeedsCaptcha == true || result.captchaImageBase64 != nil {
+                pendingLoginCaptcha = nil
                 otpStage = .captcha(
                     imageBase64: result.captchaImageBase64 ?? "",
                     maskedTarget: result.maskedTarget
@@ -179,6 +224,7 @@ final class MiLoginViewModel: ObservableObject {
                 captchaCode = ""
                 infoMessage = "发送验证码需要图形验证码验证，请输入图片中的字符后重新发送。"
             } else {
+                pendingLoginCaptcha = nil
                 otpStage = .codeEntry(maskedTarget: result.maskedTarget)
                 otpCode = ""
                 infoMessage = result.maskedTarget.isEmpty
@@ -228,6 +274,7 @@ final class MiLoginViewModel: ObservableObject {
         // 登录成功：按当前同步间隔提交后台刷新请求（间隔为 0 时取消）。
         container.rescheduleBackgroundRefresh()
         captchaChallenge = nil
+        pendingLoginCaptcha = nil
         otpStage = .idle
         didLogin = true
     }
