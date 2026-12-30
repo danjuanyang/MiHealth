@@ -816,7 +816,22 @@ enum OtpFlow {
             finishUrl = ""
         }
 
+        // 小米在 2026 年为 OTP 登录新增了「确认手机号/邮箱仍在使用」步骤：
+        // verifyEmail / verifyPhone 返回的 location 会先落到一个带 `confirmUrl` 查询参数的
+        // 中间确认页，若不跟进该 confirmUrl，认证 Cookie 不完整，后续 serviceLogin 会返回
+        // 70016「登录验证失败」。此处参照 Yonsm/MiService PR #64 的做法：先 follow location
+        // 拿到最终落地 URL，若其 query 含 confirmUrl 则再请求一次，完成确认步骤。
         if !finishUrl.isEmpty {
+            let confirmFinalUrl = (try? await fetchFollowingRedirects(
+                transport: transport, jar: session.jar, startUrl: finishUrl, maxHops: 6
+            ))?.finalUrl ?? finishUrl
+            if let confirmUrl = extractConfirmUrl(from: confirmFinalUrl),
+               isAllowedXiaomiHost(confirmUrl), confirmUrl != finishUrl {
+                // 跟进「确认手机号仍在使用」页，补齐认证 Cookie（失败不阻断主流程）。
+                _ = try? await fetchWithJar(
+                    transport: transport, jar: session.jar, url: confirmUrl, method: "GET"
+                )
+            }
             finishSts = try? await PassportAuth.followStsRedirectsInternal(
                 transport: transport, jar: session.jar, startUrl: finishUrl,
                 maxHops: 12, stopOnServiceToken: false
@@ -1081,5 +1096,16 @@ enum OtpFlow {
     private static func queryItem(_ url: String, _ name: String) -> String? {
         guard let comps = URLComponents(string: url) else { return nil }
         return comps.queryItems?.first(where: { $0.name == name })?.value
+    }
+
+    /// 从「确认手机号仍在使用」中间页的落地 URL 中提取 `confirmUrl` 查询参数。
+    /// 返回的可能是相对路径，统一按 account 域拼成绝对地址；无法解析或为空时返回 nil。
+    private static func extractConfirmUrl(from finalUrl: String) -> String? {
+        guard let raw = queryItem(finalUrl, "confirmUrl"), !raw.isEmpty else { return nil }
+        let decoded = raw.removingPercentEncoding ?? raw
+        if decoded.hasPrefix("http://") || decoded.hasPrefix("https://") {
+            return decoded
+        }
+        return absAccountUrl(decoded)
     }
 }
