@@ -121,7 +121,12 @@ final class SettingsViewModel: ObservableObject {
     nonisolated static func mapErrorMessage(for error: Error) -> String {
         if let auth = error as? MiAuthError {
             switch auth {
-            case .api(let code, _):
+            case .api(let code, let message):
+                // 登录换凭据阶段抛出的诊断信息（如「failed at step STS(auth/end): missing
+                // serviceToken」）是本地构造的安全文案，透出以帮助定位；不含服务端原始敏感文本。
+                if message.hasPrefix("OTP verified, but final login failed at step ") {
+                    return "验证码已通过，但登录换取凭据失败：\(message)（错误码 \(code)）"
+                }
                 return "小米服务返回错误（错误码 \(code)），请稍后重试"
             case .expired:
                 return "登录已过期，请重新登录小米账号"

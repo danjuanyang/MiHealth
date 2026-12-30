@@ -734,6 +734,13 @@ enum OtpFlow {
         return url.range(of: pattern, options: [.regularExpression, .caseInsensitive]) != nil
     }
 
+    /// 换取凭据阶段某一步的失败诊断信息（验证码已通过后收集，用于最终抛错时暴露真实失败点）。
+    private struct VerifyFailureDiag {
+        var step: String
+        var code: Int
+        var desc: String
+    }
+
     private static func performVerifyOtp(
         session: inout PendingAuthSession,
         sessionId: String,
@@ -742,6 +749,8 @@ enum OtpFlow {
         store: AuthChallengeStore
     ) async throws -> MiCredentials {
         await warmOtpSession(&session, transport: transport)
+        // 验证码校验通过后，各换凭据 attempt 的首个非零错误码（用于最终抛错时暴露真实失败点）。
+        var collectedFailure: VerifyFailureDiag? = nil
 
         let explicitFlag: Int?
         if let sent = session.sentFlag {
@@ -846,6 +855,30 @@ enum OtpFlow {
                 )
             }
         }
+        // Attempt 0 未命中：记录 STS 结果，便于最终抛错时暴露「缺 ssecurity / 缺 serviceToken /
+        // 缺 userId」的具体卡点（真实大陆区账号的 STS 跳转链常在此处与 sg mock 不同）。
+        if collectedFailure == nil {
+            let fs = finishSts
+            if fs == nil {
+                collectedFailure = VerifyFailureDiag(
+                    step: "STS(auth/end)", code: 70001,
+                    desc: "no STS result (finishUrl=\(finishUrl.isEmpty ? "empty" : finishUrl))"
+                )
+            } else if (fs?.ssecurity.isEmpty) ?? true {
+                collectedFailure = VerifyFailureDiag(
+                    step: "STS(auth/end)", code: 70002, desc: "missing ssecurity"
+                )
+            } else if (fs?.serviceToken.isEmpty) ?? true {
+                collectedFailure = VerifyFailureDiag(
+                    step: "STS(auth/end)", code: 70003,
+                    desc: "missing serviceToken (region=\(fs?.region ?? ""))"
+                )
+            } else if (fs?.userId.isEmpty) ?? true {
+                collectedFailure = VerifyFailureDiag(
+                    step: "STS(auth/end)", code: 70004, desc: "missing userId"
+                )
+            }
+        }
 
         let step1Token = extractHeaderOrCookie(res, session.jar, "step1Token")
         let step2Meta: (sign: String, qs: String, callback: String)?
@@ -878,7 +911,17 @@ enum OtpFlow {
                     return creds
                 }
             } catch {
-                // 继续尝试后续回退路径
+                // 继续尝试后续回退路径；记录首个真实失败原因（含 MiAuthError 的错误码）。
+                if collectedFailure == nil {
+                    if let auth = error as? MiAuthError, case .api(let c, let m) = auth {
+                        collectedFailure = VerifyFailureDiag(step: "loginStep2", code: c, desc: m)
+                    } else {
+                        collectedFailure = VerifyFailureDiag(
+                            step: "loginStep2", code: 70010,
+                            desc: "\(error.localizedDescription)"
+                        )
+                    }
+                }
             }
         }
 
@@ -902,6 +945,12 @@ enum OtpFlow {
             )
             store.remove(sessionId)
             return creds
+        }
+        // Attempt 2 未命中：serviceLogin 返回明确非零码（如 70016「登录验证失败」）是服务端
+        // 最明确的拒绝信号，优先级高于 Attempt 0 的 STS 缺失诊断，故总是覆盖。
+        if slCode != 0 {
+            let slDesc = jsonStringOrNil(slObj, "desc") ?? jsonStringOrNil(slObj, "description") ?? ""
+            collectedFailure = VerifyFailureDiag(step: "serviceLogin", code: slCode, desc: slDesc)
         }
 
         // Attempt 3: 用 slObj 的新 triplet 重新请求 /pass/serviceLoginAuth2
@@ -939,6 +988,11 @@ enum OtpFlow {
             store.remove(sessionId)
             return creds
         }
+        // Attempt 3 未命中：serviceLoginAuth2 返回明确非零码同样是服务端拒绝信号，覆盖 STS 诊断。
+        if authCode != 0 {
+            let aDesc = jsonStringOrNil(authObj, "desc") ?? jsonStringOrNil(authObj, "description") ?? ""
+            collectedFailure = VerifyFailureDiag(step: "serviceLoginAuth2", code: authCode, desc: aDesc)
+        }
 
         // Attempt 4: 若存在有效的 passToken Cookie，直接刷新会话
         let passToken = session.jar.find("passToken") ?? ""
@@ -963,17 +1017,29 @@ enum OtpFlow {
                 message: "Xiaomi requires completing account security setup (such as binding a recovery email) before signing in. Please sign in once at account.xiaomi.com, finish the prompt, and then sign in here again."
             )
         }
-        let finalDesc = jsonStringOrNil(authObj, "desc") ?? jsonStringOrNil(authObj, "description") ?? ""
-        if authCode == 0 {
-            // 最终 authObj 返回 code 0 但缺少 location/ssecurity：属于流程未完成，
-            // 不把 0 当作服务端错误码抛给界面（旧版显示“错误码 0”的来源）。
-            throw MiAuthError.expired(
-                "OTP verified, but final login did not complete. Please try signing in again."
+        // 验证码已校验成功（code == 0），但换取凭据（STS / loginStep2 / serviceLogin /
+        // serviceLoginAuth2 / refresh）全部失败。这里绝不能吞掉真实原因：参考实现（otp.ts）
+        // 直接抛带 `authCode` 与 desc 的普通错误以暴露失败点；旧版把 `code == 0` 单列并映射成
+        // `.expired`，导致真实错误码被掩盖、界面一律显示「登录已过期」，无法定位。
+        // 因此改为：优先回传 STS/各 attempt 捕获到的首个非零错误码与描述；无任何有效错误码时才
+        // 回退为「验证通过但未完成」的过期提示。
+        if let diag = collectedFailure, diag.code > 0 {
+            throw MiAuthError.api(
+                code: diag.code,
+                message: "OTP verified, but final login failed at step \(diag.step) (code \(diag.code)\(diag.desc.isEmpty ? "" : ": \(diag.desc)")). Please try signing in again."
             )
         }
-        throw MiAuthError.api(
-            code: authCode,
-            message: "OTP verified, but final login returned code \(authCode) (\(finalDesc)). Please try signing in again."
+        let finalDesc = jsonStringOrNil(authObj, "desc") ?? jsonStringOrNil(authObj, "description") ?? ""
+        if authCode > 0 {
+            throw MiAuthError.api(
+                code: authCode,
+                message: "OTP verified, but final login returned code \(authCode) (\(finalDesc)). Please try signing in again."
+            )
+        }
+        // authCode == 0 且没有任何环节返回非零错误码：属于流程未完成（缺 location/ssecurity 或
+        // STS 未下发 serviceToken），确实无可用错误码可上报，此时才回退为过期提示。
+        throw MiAuthError.expired(
+            "OTP verified, but final login did not complete (no STS serviceToken obtained). Please try signing in again."
         )
     }
 

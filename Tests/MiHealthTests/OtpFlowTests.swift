@@ -1271,7 +1271,7 @@ final class OtpFlowTests: XCTestCase {
         XCTAssertEqual(store.count, 1)
     }
 
-    // MARK: - 用例 22: 最终 authObj 返回 code 0 但缺 location/ssecurity → expired 而非错误码 0
+    // MARK: - 用例 22: 最终 authObj 返回 code 0 但缺 location/ssecurity → 暴露真实拒绝码而非吞成 expired
 
     func test_verifyEmailOtp_finalAuthObjCodeZero_throwsExpired() async throws {
         let store = AuthChallengeStore()
@@ -1319,9 +1319,10 @@ final class OtpFlowTests: XCTestCase {
             _ = try await OtpFlow.verifyEmailOtp(
                 email: "zero@example.com", code: "123456", transport: transport, store: store
             )
-            XCTFail("expected expired")
+            XCTFail("expected api error exposing the real rejection code (70016)")
         } catch let error as MiAuthError {
-            guard case .expired = error else {
+            // serviceLogin 返回 70016 是服务端最明确的拒绝信号，必须暴露出来而非吞成 expired。
+            guard case .api(let code, _) = error, code == 70016 else {
                 return XCTFail("unexpected error: \(error)")
             }
         }
