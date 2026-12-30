@@ -751,6 +751,9 @@ enum OtpFlow {
         await warmOtpSession(&session, transport: transport)
         // 验证码校验通过后，各换凭据 attempt 的首个非零错误码（用于最终抛错时暴露真实失败点）。
         var collectedFailure: VerifyFailureDiag? = nil
+        // 调试跟踪：记录 verify 后 location / confirmUrl / serviceLogin 响应等关键信息，
+        // 最终失败时拼进错误 message，便于在真机界面直接看到真实跳转链（排查 70016 用）。
+        var debugTrace: [String] = []
 
         let explicitFlag: Int?
         if let sent = session.sentFlag {
@@ -825,12 +828,17 @@ enum OtpFlow {
             let confirmFinalUrl = (try? await fetchFollowingRedirects(
                 transport: transport, jar: session.jar, startUrl: finishUrl, maxHops: 6
             ))?.finalUrl ?? finishUrl
+            debugTrace.append("verify.location=\(finishUrl)")
+            debugTrace.append("verify.landing=\(confirmFinalUrl)")
             if let confirmUrl = extractConfirmUrl(from: confirmFinalUrl),
                isAllowedXiaomiHost(confirmUrl), confirmUrl != finishUrl {
+                debugTrace.append("confirmUrl=\(confirmUrl)")
                 // 跟进「确认手机号仍在使用」页，补齐认证 Cookie（失败不阻断主流程）。
                 _ = try? await fetchWithJar(
                     transport: transport, jar: session.jar, url: confirmUrl, method: "GET"
                 )
+            } else {
+                debugTrace.append("confirmUrl=NONE")
             }
             finishSts = try? await PassportAuth.followStsRedirectsInternal(
                 transport: transport, jar: session.jar, startUrl: finishUrl,
@@ -942,6 +950,9 @@ enum OtpFlow {
 
         // Attempt 2: 直接在受信任 CookieJar 上请求 /pass/serviceLogin
         session.jar.setOverride(name: "deviceId", value: session.deviceId, domain: ".xiaomi.com")
+        // 调试：记录本次 serviceLogin 携带的完整 Cookie 头，用于排查 70016（是否因整罐
+        // cookie 触发小米风控）。migpt-ultimate#1 指出 serviceLogin 可能要求「极简 cookie」。
+        debugTrace.append("serviceLogin.cookies=\(session.jar.headerForHost("account.xiaomi.com"))")
         let slUrl = "\(ACCOUNT_DOMAIN)/pass/serviceLogin?sid=\(encodeURIComponent(DEFAULT_SID))"
             + "&_json=true&callback=\(encodeURIComponent(DEFAULT_STS_CALLBACK))"
             + "&d=\(encodeURIComponent(session.deviceId))"
@@ -966,6 +977,7 @@ enum OtpFlow {
         if slCode != 0 {
             let slDesc = jsonStringOrNil(slObj, "desc") ?? jsonStringOrNil(slObj, "description") ?? ""
             collectedFailure = VerifyFailureDiag(step: "serviceLogin", code: slCode, desc: slDesc)
+            debugTrace.append("serviceLogin.code=\(slCode) location=\(slLocation) desc=\(slDesc)")
         }
 
         // Attempt 3: 用 slObj 的新 triplet 重新请求 /pass/serviceLoginAuth2
@@ -1039,9 +1051,10 @@ enum OtpFlow {
         // 因此改为：优先回传 STS/各 attempt 捕获到的首个非零错误码与描述；无任何有效错误码时才
         // 回退为「验证通过但未完成」的过期提示。
         if let diag = collectedFailure, diag.code > 0 {
+            let trace = debugTrace.isEmpty ? "" : " | " + debugTrace.joined(separator: " ; ")
             throw MiAuthError.api(
                 code: diag.code,
-                message: "OTP verified, but final login failed at step \(diag.step) (code \(diag.code)\(diag.desc.isEmpty ? "" : ": \(diag.desc)")). Please try signing in again."
+                message: "OTP verified, but final login failed at step \(diag.step) (code \(diag.code)\(diag.desc.isEmpty ? "" : ": \(diag.desc)")). Please try signing in again.\(trace)"
             )
         }
         let finalDesc = jsonStringOrNil(authObj, "desc") ?? jsonStringOrNil(authObj, "description") ?? ""
