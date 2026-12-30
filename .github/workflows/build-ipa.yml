@@ -1,38 +1,76 @@
-name: Build unsigned IPA
+name: Build Unsigned IPA
 
 on:
   push:
-    branches: [main]
-  workflow_dispatch:
+    branches: [V3]
   pull_request:
+    branches: [V3]
+  workflow_dispatch:
 
 jobs:
-  build:
-    runs-on: macos-26
+  ios:
+    runs-on: macos-latest
     steps:
-      - name: Checkout
+      - name: 检出代码
         uses: actions/checkout@v4
 
-      - name: Verify Xcode 26+ SDK
-        run: |
-          xcodebuild -version
-          major="$(xcodebuild -version | head -n 1 | awk '{print $2}' | cut -d. -f1)"
-          if [ "$major" -lt 26 ]; then
-            echo "Xcode 26+ is required for native Liquid Glass (iOS 26 SDK)" >&2
-            exit 1
-          fi
-          xcrun --sdk iphoneos --show-sdk-version
-
-      - name: Install XcodeGen
+      - name: 安装 XcodeGen
         run: brew install xcodegen
 
-      - name: Generate Xcode project
+      - name: 生成 Xcode 工程
         run: xcodegen generate
 
-      - name: Run core tests
-        run: swift test
+      - name: 选择可用的 iPhone 模拟器
+        id: simulator
+        run: |
+          SIM_NAME="$(xcrun simctl list devices available | awk '
+            /^-- iOS / {
+              v = $0
+              sub(/^-- iOS /, "", v)
+              sub(/[^0-9.].*$/, "", v)
+              split(v, p, ".")
+              on_ios26 = ((p[1] + 0) >= 26)
+              next
+            }
+            /^[[:space:]]+iPhone / {
+              name = $0
+              sub(/^[[:space:]]+/, "", name)
+              sub(/ \(.*$/, "", name)
+              if (name == "") next
+              if (first == "") first = name
+              if (on_ios26 && preferred == "") preferred = name
+            }
+            END {
+              if (preferred != "") print preferred
+              else if (first != "") print first
+            }')"
+          if [ -z "$SIM_NAME" ]; then
+            echo "::error::未找到可用的 iPhone 模拟器"
+            xcrun simctl list devices available
+            exit 1
+          fi
+          echo "使用模拟器: ${SIM_NAME}"
+          echo "name=${SIM_NAME}" >> "$GITHUB_OUTPUT"
 
-      - name: Build unsigned iOS app
+      - name: 运行单元测试
+        run: |
+          xcodebuild test \
+            -project MiHealth.xcodeproj \
+            -scheme MiHealth \
+            -destination "platform=iOS Simulator,name=${{ steps.simulator.outputs.name }}" \
+            -derivedDataPath build \
+            -resultBundlePath TestResults.xcresult \
+            CODE_SIGNING_ALLOWED=NO
+
+      - name: 上传测试结果
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mihealth-test-results
+          path: TestResults.xcresult
+          if-no-files-found: ignore
+
+      - name: 构建未签名 Release
         run: |
           xcodebuild \
             -project MiHealth.xcodeproj \
@@ -40,20 +78,23 @@ jobs:
             -configuration Release \
             -sdk iphoneos \
             -destination 'generic/platform=iOS' \
-            -derivedDataPath .build/ios \
+            -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            AD_HOC_CODE_SIGNING_ALLOWED=NO \
             build
 
-      - name: Package unsigned IPA
+      - name: 打包未签名 IPA
         run: |
-          mkdir -p Payload
-          cp -R .build/ios/Build/Products/Release-iphoneos/MiHealth.app Payload/
-          zip -qry MiHealth-unsigned.ipa Payload
+          rm -rf Payload artifacts
+          mkdir -p Payload artifacts
+          cp -R build/Build/Products/Release-iphoneos/MiHealth.app Payload/
+          zip -r -y artifacts/MiHealth-unsigned.ipa Payload
 
-      - name: Upload IPA
+      - name: 上传 IPA
         uses: actions/upload-artifact@v4
         with:
-          name: MiHealth-unsigned-IPA
-          path: MiHealth-unsigned.ipa
+          name: mihealth-ipa
+          path: artifacts/MiHealth-unsigned.ipa
           if-no-files-found: error

@@ -1,0 +1,2840 @@
+{
+  "dewPoint": {
+    "cases": [
+      {
+        "tempC": -40,
+        "humidityPct": 50,
+        "expected": -46.5
+      },
+      {
+        "tempC": -10,
+        "humidityPct": 80,
+        "expected": -12.8
+      },
+      {
+        "tempC": 0,
+        "humidityPct": 60,
+        "expected": -6.8
+      },
+      {
+        "tempC": 18,
+        "humidityPct": 55,
+        "expected": 8.8
+      },
+      {
+        "tempC": 18,
+        "humidityPct": 100,
+        "expected": 18
+      },
+      {
+        "tempC": 20,
+        "humidityPct": 100,
+        "expected": 20
+      },
+      {
+        "tempC": 25,
+        "humidityPct": 20,
+        "expected": 0.5
+      },
+      {
+        "tempC": 25,
+        "humidityPct": 50,
+        "expected": 13.9
+      },
+      {
+        "tempC": 30,
+        "humidityPct": 25,
+        "expected": 7.8
+      },
+      {
+        "tempC": 30,
+        "humidityPct": 80,
+        "expected": 26.2
+      },
+      {
+        "tempC": 30,
+        "humidityPct": 100,
+        "expected": 30
+      },
+      {
+        "tempC": 30,
+        "humidityPct": 0,
+        "expected": -13.8
+      },
+      {
+        "tempC": 30,
+        "humidityPct": 150,
+        "expected": 30
+      },
+      {
+        "tempC": 35,
+        "humidityPct": 28,
+        "expected": 13.8
+      },
+      {
+        "tempC": 40,
+        "humidityPct": 30,
+        "expected": 19.1
+      },
+      {
+        "tempC": 60,
+        "humidityPct": 90,
+        "expected": 57.8
+      }
+    ]
+  },
+  "heatStress": {
+    "cases": [
+      {
+        "tempC": -40,
+        "dewPointC": -40,
+        "humidityPct": null,
+        "expected": {
+          "level": "cool",
+          "speedFactor": 1,
+          "adjusted": false
+        }
+      },
+      {
+        "tempC": -40,
+        "dewPointC": null,
+        "humidityPct": 50,
+        "expected": {
+          "level": "cool",
+          "speedFactor": 1,
+          "adjusted": false
+        }
+      },
+      {
+        "tempC": -5,
+        "dewPointC": -10,
+        "humidityPct": null,
+        "expected": {
+          "level": "cool",
+          "speedFactor": 1,
+          "adjusted": false
+        }
+      },
+      {
+        "tempC": 10,
+        "dewPointC": 5,
+        "humidityPct": null,
+        "expected": {
+          "level": "cool",
+          "speedFactor": 1,
+          "adjusted": false
+        }
+      },
+      {
+        "tempC": 14,
+        "dewPointC": 9,
+        "humidityPct": null,
+        "expected": {
+          "level": "cool",
+          "speedFactor": 1,
+          "adjusted": false
+        }
+      },
+      {
+        "tempC": 17.9,
+        "dewPointC": 16,
+        "humidityPct": null,
+        "expected": {
+          "level": "cool",
+          "speedFactor": 1,
+          "adjusted": false
+        }
+      },
+      {
+        "tempC": 18,
+        "dewPointC": 7,
+        "humidityPct": null,
+        "expected": {
+          "level": "cool",
+          "speedFactor": 1,
+          "adjusted": false
+        }
+      },
+      {
+        "tempC": 18,
+        "dewPointC": 10,
+        "humidityPct": null,
+        "expected": {
+          "level": "cool",
+          "speedFactor": 1,
+          "adjusted": false
+        }
+      },
+      {
+        "tempC": 18,
+        "dewPointC": 10.5,
+        "humidityPct": null,
+        "expected": {
+          "level": "mild",
+          "speedFactor": 1.0003,
+          "adjusted": false
+        }
+      },
+      {
+        "tempC": 20,
+        "dewPointC": 10,
+        "humidityPct": null,
+        "expected": {
+          "level": "mild",
+          "speedFactor": 1.003,
+          "adjusted": false
+        }
+      },
+      {
+        "tempC": 20,
+        "dewPointC": 11,
+        "humidityPct": null,
+        "expected": {
+          "level": "mild",
+          "speedFactor": 1.0048,
+          "adjusted": false
+        }
+      },
+      {
+        "tempC": 20,
+        "dewPointC": 11.5,
+        "humidityPct": null,
+        "expected": {
+          "level": "mild",
+          "speedFactor": 1.0057,
+          "adjusted": true
+        }
+      },
+      {
+        "tempC": 20,
+        "dewPointC": 11.6,
+        "humidityPct": null,
+        "expected": {
+          "level": "mild",
+          "speedFactor": 1.0059,
+          "adjusted": true
+        }
+      },
+      {
+        "tempC": 22,
+        "dewPointC": 13,
+        "humidityPct": null,
+        "expected": {
+          "level": "mild",
+          "speedFactor": 1.012,
+          "adjusted": true
+        }
+      },
+      {
+        "tempC": 25,
+        "dewPointC": 20,
+        "humidityPct": null,
+        "expected": {
+          "level": "hot",
+          "speedFactor": 1.035,
+          "adjusted": true
+        }
+      },
+      {
+        "tempC": 24,
+        "dewPointC": 18,
+        "humidityPct": null,
+        "expected": {
+          "level": "warm",
+          "speedFactor": 1.0278,
+          "adjusted": true
+        }
+      },
+      {
+        "tempC": 22,
+        "dewPointC": 17,
+        "humidityPct": null,
+        "expected": {
+          "level": "warm",
+          "speedFactor": 1.0206,
+          "adjusted": true
+        }
+      },
+      {
+        "tempC": 24,
+        "dewPointC": 21,
+        "humidityPct": null,
+        "expected": {
+          "level": "hot",
+          "speedFactor": 1.035,
+          "adjusted": true
+        }
+      },
+      {
+        "tempC": 24,
+        "dewPointC": 20.9,
+        "humidityPct": null,
+        "expected": {
+          "level": "warm",
+          "speedFactor": 1.0348,
+          "adjusted": true
+        }
+      },
+      {
+        "tempC": 30,
+        "dewPointC": 25,
+        "humidityPct": null,
+        "expected": {
+          "level": "extreme",
+          "speedFactor": 1.064,
+          "adjusted": true
+        }
+      },
+      {
+        "tempC": 27,
+        "dewPointC": 21,
+        "humidityPct": null,
+        "expected": {
+          "level": "hot",
+          "speedFactor": 1.044,
+          "adjusted": true
+        }
+      },
+      {
+        "tempC": 28,
+        "dewPointC": 22,
+        "humidityPct": null,
+        "expected": {
+          "level": "hot",
+          "speedFactor": 1.05,
+          "adjusted": true
+        }
+      },
+      {
+        "tempC": 29,
+        "dewPointC": 23,
+        "humidityPct": null,
+        "expected": {
+          "level": "hot",
+          "speedFactor": 1.056,
+          "adjusted": true
+        }
+      },
+      {
+        "tempC": 30,
+        "dewPointC": 24,
+        "humidityPct": null,
+        "expected": {
+          "level": "extreme",
+          "speedFactor": 1.0616,
+          "adjusted": true
+        }
+      },
+      {
+        "tempC": 35,
+        "dewPointC": 28,
+        "humidityPct": null,
+        "expected": {
+          "level": "extreme",
+          "speedFactor": 1.08,
+          "adjusted": true
+        }
+      },
+      {
+        "tempC": 35,
+        "dewPointC": 28,
+        "humidityPct": 60,
+        "expected": {
+          "level": "extreme",
+          "speedFactor": 1.08,
+          "adjusted": true
+        }
+      },
+      {
+        "tempC": 42,
+        "dewPointC": 30,
+        "humidityPct": null,
+        "expected": {
+          "level": "extreme",
+          "speedFactor": 1.08,
+          "adjusted": true
+        }
+      },
+      {
+        "tempC": 50,
+        "dewPointC": 40,
+        "humidityPct": null,
+        "expected": {
+          "level": "extreme",
+          "speedFactor": 1.08,
+          "adjusted": true
+        }
+      },
+      {
+        "tempC": 25,
+        "dewPointC": null,
+        "humidityPct": 20,
+        "expected": {
+          "level": "cool",
+          "speedFactor": 1,
+          "adjusted": false
+        }
+      },
+      {
+        "tempC": 30,
+        "dewPointC": null,
+        "humidityPct": 25,
+        "expected": {
+          "level": "warm",
+          "speedFactor": 1.0177,
+          "adjusted": true
+        }
+      },
+      {
+        "tempC": 35,
+        "dewPointC": null,
+        "humidityPct": 28,
+        "expected": {
+          "level": "hot",
+          "speedFactor": 1.0464,
+          "adjusted": true
+        }
+      },
+      {
+        "tempC": 30,
+        "dewPointC": null,
+        "humidityPct": 80,
+        "expected": {
+          "level": "extreme",
+          "speedFactor": 1.0669,
+          "adjusted": true
+        }
+      },
+      {
+        "tempC": 30,
+        "dewPointC": null,
+        "humidityPct": 100,
+        "expected": {
+          "level": "extreme",
+          "speedFactor": 1.076,
+          "adjusted": true
+        }
+      },
+      {
+        "tempC": 30,
+        "dewPointC": null,
+        "humidityPct": null,
+        "expected": {
+          "level": "hot",
+          "speedFactor": 1.05,
+          "adjusted": true
+        }
+      },
+      {
+        "tempC": 25,
+        "dewPointC": null,
+        "humidityPct": null,
+        "expected": {
+          "level": "warm",
+          "speedFactor": 1.0237,
+          "adjusted": true
+        }
+      },
+      {
+        "tempC": 18,
+        "dewPointC": null,
+        "humidityPct": null,
+        "expected": {
+          "level": "cool",
+          "speedFactor": 1,
+          "adjusted": false
+        }
+      },
+      {
+        "tempC": 30,
+        "dewPointC": null,
+        "humidityPct": null,
+        "expected": {
+          "level": "hot",
+          "speedFactor": 1.05,
+          "adjusted": true
+        }
+      },
+      {
+        "tempC": -40.1,
+        "dewPointC": 10,
+        "humidityPct": null,
+        "expected": null
+      },
+      {
+        "tempC": -41,
+        "dewPointC": -40,
+        "humidityPct": null,
+        "expected": null
+      },
+      {
+        "tempC": 60.1,
+        "dewPointC": 30,
+        "humidityPct": null,
+        "expected": null
+      },
+      {
+        "tempC": 61,
+        "dewPointC": 40,
+        "humidityPct": null,
+        "expected": null
+      },
+      {
+        "tempC": null,
+        "dewPointC": 20,
+        "humidityPct": null,
+        "expected": null
+      },
+      {
+        "tempC": null,
+        "dewPointC": null,
+        "humidityPct": 50,
+        "expected": null
+      },
+      {
+        "tempC": null,
+        "dewPointC": null,
+        "humidityPct": null,
+        "expected": null
+      }
+    ]
+  },
+  "outdoor": {
+    "cases": [
+      {
+        "sportKey": "outdoor_running",
+        "category": "running",
+        "expected": true
+      },
+      {
+        "sportKey": "running",
+        "category": "running",
+        "expected": true
+      },
+      {
+        "sportKey": "outdoor_walking",
+        "category": "walking",
+        "expected": true
+      },
+      {
+        "sportKey": "walking",
+        "category": "walking",
+        "expected": true
+      },
+      {
+        "sportKey": "hiking",
+        "category": "hiking",
+        "expected": true
+      },
+      {
+        "sportKey": "outdoor_cycling",
+        "category": "cycling",
+        "expected": true
+      },
+      {
+        "sportKey": "cycling",
+        "category": "cycling",
+        "expected": true
+      },
+      {
+        "sportKey": "mountain_hiking",
+        "category": "hiking",
+        "expected": true
+      },
+      {
+        "sportKey": "trail_running",
+        "category": "running",
+        "expected": true
+      },
+      {
+        "sportKey": "climbing",
+        "category": "climbing",
+        "expected": true
+      },
+      {
+        "sportKey": "skiing",
+        "category": "skiing",
+        "expected": true
+      },
+      {
+        "sportKey": "rowing",
+        "category": "rowing",
+        "expected": true
+      },
+      {
+        "sportKey": "kayaking",
+        "category": "kayaking",
+        "expected": true
+      },
+      {
+        "sportKey": "indoor_running",
+        "category": "running",
+        "expected": false
+      },
+      {
+        "sportKey": "treadmill_running",
+        "category": "running",
+        "expected": false
+      },
+      {
+        "sportKey": "elliptical",
+        "category": "fitness",
+        "expected": false
+      },
+      {
+        "sportKey": "pool_swim",
+        "category": "swimming",
+        "expected": false
+      },
+      {
+        "sportKey": "swimming",
+        "category": "swimming",
+        "expected": false
+      },
+      {
+        "sportKey": "strength_training",
+        "category": "strength",
+        "expected": false
+      },
+      {
+        "sportKey": "yoga",
+        "category": "yoga",
+        "expected": false
+      },
+      {
+        "sportKey": "pilates",
+        "category": "fitness",
+        "expected": false
+      },
+      {
+        "sportKey": "badminton",
+        "category": "badminton",
+        "expected": false
+      },
+      {
+        "sportKey": "gym",
+        "category": "fitness",
+        "expected": false
+      },
+      {
+        "sportKey": "free_training",
+        "category": "fitness",
+        "expected": false
+      },
+      {
+        "sportKey": "jump_rope",
+        "category": "rope",
+        "expected": false
+      },
+      {
+        "sportKey": "boxing",
+        "category": "boxing",
+        "expected": false
+      },
+      {
+        "sportKey": "",
+        "category": "running",
+        "expected": true
+      },
+      {
+        "sportKey": "",
+        "category": "",
+        "expected": false
+      },
+      {
+        "sportKey": "UNKNOWN_SPORT",
+        "category": "other",
+        "expected": false
+      },
+      {
+        "sportKey": "Outdoor_Running",
+        "category": "Running",
+        "expected": true
+      },
+      {
+        "sportKey": "INDOOR_CYCLING",
+        "category": "cycling",
+        "expected": false
+      },
+      {
+        "sportKey": "walk_indoor",
+        "category": "walking",
+        "expected": false
+      }
+    ]
+  },
+  "location": {
+    "keys": [
+      {
+        "lat": 25.033964,
+        "lon": 121.564468,
+        "expected": "25.0,121.6"
+      },
+      {
+        "lat": 25,
+        "lon": 121.6,
+        "expected": "25.0,121.6"
+      },
+      {
+        "lat": -33.8688,
+        "lon": 151.2093,
+        "expected": "-33.9,151.2"
+      },
+      {
+        "lat": 40.7128,
+        "lon": -74.006,
+        "expected": "40.7,-74.0"
+      },
+      {
+        "lat": 51.5074,
+        "lon": -0.1278,
+        "expected": "51.5,-0.1"
+      },
+      {
+        "lat": 0,
+        "lon": 0,
+        "expected": "0.0,0.0"
+      },
+      {
+        "lat": -0.04,
+        "lon": 0.04,
+        "expected": "0.0,0.0"
+      },
+      {
+        "lat": -0.05,
+        "lon": 0.05,
+        "expected": "0.0,0.1"
+      },
+      {
+        "lat": -0.06,
+        "lon": 0.06,
+        "expected": "-0.1,0.1"
+      },
+      {
+        "lat": 48.85,
+        "lon": 2.35,
+        "expected": "48.9,2.4"
+      },
+      {
+        "lat": -22.9,
+        "lon": -43.2,
+        "expected": "-22.9,-43.2"
+      },
+      {
+        "lat": 89.96,
+        "lon": 179.96,
+        "expected": "90.0,180.0"
+      },
+      {
+        "lat": -89.96,
+        "lon": -179.96,
+        "expected": "-90.0,-180.0"
+      },
+      {
+        "lat": 10.05,
+        "lon": -10.05,
+        "expected": "10.1,-10.0"
+      }
+    ],
+    "valid": [
+      {
+        "lat": 25,
+        "lon": 121.6,
+        "expected": true
+      },
+      {
+        "lat": -90,
+        "lon": -180,
+        "expected": true
+      },
+      {
+        "lat": 90,
+        "lon": 180,
+        "expected": true
+      },
+      {
+        "lat": -90.0001,
+        "lon": 0,
+        "expected": false
+      },
+      {
+        "lat": 90.0001,
+        "lon": 0,
+        "expected": false
+      },
+      {
+        "lat": 0,
+        "lon": -180.0001,
+        "expected": false
+      },
+      {
+        "lat": 0,
+        "lon": 180.0001,
+        "expected": false
+      },
+      {
+        "lat": null,
+        "lon": 121.6,
+        "expected": false
+      },
+      {
+        "lat": 25,
+        "lon": null,
+        "expected": false
+      },
+      {
+        "lat": null,
+        "lon": null,
+        "expected": false
+      }
+    ],
+    "round": [
+      {
+        "deg": 25.033964,
+        "expected": 25
+      },
+      {
+        "deg": 121.564468,
+        "expected": 121.6
+      },
+      {
+        "deg": -0.04,
+        "expected": 0
+      },
+      {
+        "deg": -0.05,
+        "expected": 0
+      },
+      {
+        "deg": -0.06,
+        "expected": -0.1
+      },
+      {
+        "deg": 10.05,
+        "expected": 10.1
+      },
+      {
+        "deg": -10.05,
+        "expected": -10
+      },
+      {
+        "deg": 0,
+        "expected": 0
+      },
+      {
+        "deg": 89.96,
+        "expected": 90
+      },
+      {
+        "deg": -89.96,
+        "expected": -90
+      }
+    ],
+    "timezone": [
+      {
+        "workoutTz": 480,
+        "locationTz": 480,
+        "expected": true
+      },
+      {
+        "workoutTz": 540,
+        "locationTz": 480,
+        "expected": false
+      },
+      {
+        "workoutTz": -480,
+        "locationTz": 480,
+        "expected": false
+      },
+      {
+        "workoutTz": null,
+        "locationTz": 480,
+        "expected": true
+      },
+      {
+        "workoutTz": 480,
+        "locationTz": null,
+        "expected": true
+      },
+      {
+        "workoutTz": null,
+        "locationTz": null,
+        "expected": true
+      },
+      {
+        "workoutTz": 495,
+        "locationTz": 480,
+        "expected": true
+      },
+      {
+        "workoutTz": 496,
+        "locationTz": 480,
+        "expected": false
+      },
+      {
+        "workoutTz": 465,
+        "locationTz": 480,
+        "expected": true
+      },
+      {
+        "workoutTz": 464,
+        "locationTz": 480,
+        "expected": false
+      },
+      {
+        "workoutTz": 0,
+        "locationTz": 0,
+        "expected": true
+      },
+      {
+        "workoutTz": -300,
+        "locationTz": -315,
+        "expected": true
+      },
+      {
+        "workoutTz": -300,
+        "locationTz": -316,
+        "expected": false
+      }
+    ]
+  },
+  "fetch": {
+    "scenarios": [
+      {
+        "name": "location_null",
+        "location": null,
+        "workouts": [
+          {
+            "startTime": 1796119200,
+            "endTime": 1796121000,
+            "sportKey": "outdoor_running",
+            "category": "running",
+            "sportType": 1,
+            "durationSec": 1800,
+            "distanceM": null,
+            "calories": null,
+            "avgHr": null,
+            "maxHr": null,
+            "minHr": null,
+            "avgPaceSecPerKm": null,
+            "maxSpeedKmh": null,
+            "steps": null,
+            "avgCadence": null,
+            "zonesSec": {
+              "warmup": 0,
+              "fatBurn": 0,
+              "aerobic": 0,
+              "anaerobic": 0,
+              "extreme": 0
+            },
+            "elevationGainM": null,
+            "elevationLossM": null,
+            "aerobicEffect": null,
+            "anaerobicEffect": null,
+            "recoveryTimeHours": null,
+            "avgStrideCm": null,
+            "avgGroundContactMs": null,
+            "tzOffsetMin": 480,
+            "weatherTempC": null,
+            "weatherHumidityPct": null,
+            "weatherDewPointC": null,
+            "weatherCityId": null
+          }
+        ],
+        "nowSec": 1797768000,
+        "expected": [],
+        "expectedCalls": []
+      },
+      {
+        "name": "location_invalid",
+        "location": {
+          "lat": 95,
+          "lon": 121.6
+        },
+        "workouts": [
+          {
+            "startTime": 1796119200,
+            "endTime": 1796121000,
+            "sportKey": "outdoor_running",
+            "category": "running",
+            "sportType": 1,
+            "durationSec": 1800,
+            "distanceM": null,
+            "calories": null,
+            "avgHr": null,
+            "maxHr": null,
+            "minHr": null,
+            "avgPaceSecPerKm": null,
+            "maxSpeedKmh": null,
+            "steps": null,
+            "avgCadence": null,
+            "zonesSec": {
+              "warmup": 0,
+              "fatBurn": 0,
+              "aerobic": 0,
+              "anaerobic": 0,
+              "extreme": 0
+            },
+            "elevationGainM": null,
+            "elevationLossM": null,
+            "aerobicEffect": null,
+            "anaerobicEffect": null,
+            "recoveryTimeHours": null,
+            "avgStrideCm": null,
+            "avgGroundContactMs": null,
+            "tzOffsetMin": 480,
+            "weatherTempC": null,
+            "weatherHumidityPct": null,
+            "weatherDewPointC": null,
+            "weatherCityId": null
+          }
+        ],
+        "nowSec": 1797768000,
+        "expected": [],
+        "expectedCalls": []
+      },
+      {
+        "name": "mixed_archive_recent_filters",
+        "location": {
+          "lat": 25.033964,
+          "lon": 121.564468,
+          "tzOffsetMin": 480
+        },
+        "workouts": [
+          {
+            "startTime": 1796119200,
+            "endTime": 1796121000,
+            "sportKey": "outdoor_running",
+            "category": "running",
+            "sportType": 1,
+            "durationSec": 1800,
+            "distanceM": null,
+            "calories": null,
+            "avgHr": null,
+            "maxHr": null,
+            "minHr": null,
+            "avgPaceSecPerKm": null,
+            "maxSpeedKmh": null,
+            "steps": null,
+            "avgCadence": null,
+            "zonesSec": {
+              "warmup": 0,
+              "fatBurn": 0,
+              "aerobic": 0,
+              "anaerobic": 0,
+              "extreme": 0
+            },
+            "elevationGainM": null,
+            "elevationLossM": null,
+            "aerobicEffect": null,
+            "anaerobicEffect": null,
+            "recoveryTimeHours": null,
+            "avgStrideCm": null,
+            "avgGroundContactMs": null,
+            "tzOffsetMin": 480,
+            "weatherTempC": null,
+            "weatherHumidityPct": null,
+            "weatherDewPointC": null,
+            "weatherCityId": null
+          },
+          {
+            "startTime": 1797674400,
+            "endTime": 1797676200,
+            "sportKey": "outdoor_running",
+            "category": "running",
+            "sportType": 1,
+            "durationSec": 1800,
+            "distanceM": null,
+            "calories": null,
+            "avgHr": null,
+            "maxHr": null,
+            "minHr": null,
+            "avgPaceSecPerKm": null,
+            "maxSpeedKmh": null,
+            "steps": null,
+            "avgCadence": null,
+            "zonesSec": {
+              "warmup": 0,
+              "fatBurn": 0,
+              "aerobic": 0,
+              "anaerobic": 0,
+              "extreme": 0
+            },
+            "elevationGainM": null,
+            "elevationLossM": null,
+            "aerobicEffect": null,
+            "anaerobicEffect": null,
+            "recoveryTimeHours": null,
+            "avgStrideCm": null,
+            "avgGroundContactMs": null,
+            "tzOffsetMin": 480,
+            "weatherTempC": null,
+            "weatherHumidityPct": null,
+            "weatherDewPointC": null,
+            "weatherCityId": null
+          },
+          {
+            "startTime": 1797588000,
+            "endTime": 1797589800,
+            "sportKey": "indoor_running",
+            "category": "running",
+            "sportType": 1,
+            "durationSec": 1800,
+            "distanceM": null,
+            "calories": null,
+            "avgHr": null,
+            "maxHr": null,
+            "minHr": null,
+            "avgPaceSecPerKm": null,
+            "maxSpeedKmh": null,
+            "steps": null,
+            "avgCadence": null,
+            "zonesSec": {
+              "warmup": 0,
+              "fatBurn": 0,
+              "aerobic": 0,
+              "anaerobic": 0,
+              "extreme": 0
+            },
+            "elevationGainM": null,
+            "elevationLossM": null,
+            "aerobicEffect": null,
+            "anaerobicEffect": null,
+            "recoveryTimeHours": null,
+            "avgStrideCm": null,
+            "avgGroundContactMs": null,
+            "tzOffsetMin": 480,
+            "weatherTempC": null,
+            "weatherHumidityPct": null,
+            "weatherDewPointC": null,
+            "weatherCityId": null
+          },
+          {
+            "startTime": 1797501600,
+            "endTime": 1797503400,
+            "sportKey": "outdoor_running",
+            "category": "running",
+            "sportType": 1,
+            "durationSec": 1800,
+            "distanceM": null,
+            "calories": null,
+            "avgHr": null,
+            "maxHr": null,
+            "minHr": null,
+            "avgPaceSecPerKm": null,
+            "maxSpeedKmh": null,
+            "steps": null,
+            "avgCadence": null,
+            "zonesSec": {
+              "warmup": 0,
+              "fatBurn": 0,
+              "aerobic": 0,
+              "anaerobic": 0,
+              "extreme": 0
+            },
+            "elevationGainM": null,
+            "elevationLossM": null,
+            "aerobicEffect": null,
+            "anaerobicEffect": null,
+            "recoveryTimeHours": null,
+            "avgStrideCm": null,
+            "avgGroundContactMs": null,
+            "tzOffsetMin": 540,
+            "weatherTempC": null,
+            "weatherHumidityPct": null,
+            "weatherDewPointC": null,
+            "weatherCityId": null
+          },
+          {
+            "startTime": 1797415200,
+            "endTime": 1797417000,
+            "sportKey": "outdoor_running",
+            "category": "running",
+            "sportType": 1,
+            "durationSec": 1800,
+            "distanceM": null,
+            "calories": null,
+            "avgHr": null,
+            "maxHr": null,
+            "minHr": null,
+            "avgPaceSecPerKm": null,
+            "maxSpeedKmh": null,
+            "steps": null,
+            "avgCadence": null,
+            "zonesSec": {
+              "warmup": 0,
+              "fatBurn": 0,
+              "aerobic": 0,
+              "anaerobic": 0,
+              "extreme": 0
+            },
+            "elevationGainM": null,
+            "elevationLossM": null,
+            "aerobicEffect": null,
+            "anaerobicEffect": null,
+            "recoveryTimeHours": null,
+            "avgStrideCm": null,
+            "avgGroundContactMs": null,
+            "tzOffsetMin": 480,
+            "weatherTempC": 18,
+            "weatherHumidityPct": null,
+            "weatherDewPointC": null,
+            "weatherCityId": "25.0,121.6"
+          }
+        ],
+        "nowSec": 1797768000,
+        "archive": {
+          "error": false,
+          "payload": {
+            "hourly": {
+              "time": [
+                1796119200
+              ],
+              "temperature_2m": [
+                25.4
+              ],
+              "relative_humidity_2m": [
+                78
+              ],
+              "dew_point_2m": [
+                21.3
+              ]
+            }
+          }
+        },
+        "forecast": {
+          "error": false,
+          "payload": {
+            "hourly": {
+              "time": [
+                1797588000,
+                1797674400
+              ],
+              "temperature_2m": [
+                21.26,
+                16.2
+              ],
+              "relative_humidity_2m": [
+                70.4,
+                64
+              ],
+              "dew_point_2m": [
+                15.55,
+                9.4
+              ]
+            }
+          }
+        },
+        "expected": [
+          {
+            "startTime": 1796119200,
+            "sportKey": "outdoor_running",
+            "weatherTempC": 25.4,
+            "weatherHumidityPct": 78,
+            "weatherDewPointC": 21.3,
+            "weatherCityId": "25.0,121.6"
+          },
+          {
+            "startTime": 1797674400,
+            "sportKey": "outdoor_running",
+            "weatherTempC": 16.2,
+            "weatherHumidityPct": 64,
+            "weatherDewPointC": 9.4,
+            "weatherCityId": "25.0,121.6"
+          }
+        ],
+        "expectedCalls": [
+          {
+            "kind": "archive",
+            "url": "https://archive-api.open-meteo.com/v1/archive?latitude=25&longitude=121.6&start_date=2026-11-30&end_date=2026-12-02&hourly=temperature_2m,relative_humidity_2m,dew_point_2m&timezone=GMT&timeformat=unixtime",
+            "timeoutMs": 7000
+          },
+          {
+            "kind": "forecast",
+            "url": "https://api.open-meteo.com/v1/forecast?latitude=25&longitude=121.6&past_days=7&forecast_days=1&hourly=temperature_2m,relative_humidity_2m,dew_point_2m&timezone=GMT&timeformat=unixtime",
+            "timeoutMs": 7000
+          }
+        ]
+      },
+      {
+        "name": "archive_only",
+        "location": {
+          "lat": 25.033964,
+          "lon": 121.564468,
+          "tzOffsetMin": 480
+        },
+        "workouts": [
+          {
+            "startTime": 1796119200,
+            "endTime": 1796121000,
+            "sportKey": "outdoor_running",
+            "category": "running",
+            "sportType": 1,
+            "durationSec": 1800,
+            "distanceM": null,
+            "calories": null,
+            "avgHr": null,
+            "maxHr": null,
+            "minHr": null,
+            "avgPaceSecPerKm": null,
+            "maxSpeedKmh": null,
+            "steps": null,
+            "avgCadence": null,
+            "zonesSec": {
+              "warmup": 0,
+              "fatBurn": 0,
+              "aerobic": 0,
+              "anaerobic": 0,
+              "extreme": 0
+            },
+            "elevationGainM": null,
+            "elevationLossM": null,
+            "aerobicEffect": null,
+            "anaerobicEffect": null,
+            "recoveryTimeHours": null,
+            "avgStrideCm": null,
+            "avgGroundContactMs": null,
+            "tzOffsetMin": 480,
+            "weatherTempC": null,
+            "weatherHumidityPct": null,
+            "weatherDewPointC": null,
+            "weatherCityId": null
+          },
+          {
+            "startTime": 1795161600,
+            "endTime": 1795163400,
+            "sportKey": "outdoor_running",
+            "category": "running",
+            "sportType": 1,
+            "durationSec": 1800,
+            "distanceM": null,
+            "calories": null,
+            "avgHr": null,
+            "maxHr": null,
+            "minHr": null,
+            "avgPaceSecPerKm": null,
+            "maxSpeedKmh": null,
+            "steps": null,
+            "avgCadence": null,
+            "zonesSec": {
+              "warmup": 0,
+              "fatBurn": 0,
+              "aerobic": 0,
+              "anaerobic": 0,
+              "extreme": 0
+            },
+            "elevationGainM": null,
+            "elevationLossM": null,
+            "aerobicEffect": null,
+            "anaerobicEffect": null,
+            "recoveryTimeHours": null,
+            "avgStrideCm": null,
+            "avgGroundContactMs": null,
+            "tzOffsetMin": 480,
+            "weatherTempC": null,
+            "weatherHumidityPct": null,
+            "weatherDewPointC": null,
+            "weatherCityId": null
+          }
+        ],
+        "nowSec": 1797768000,
+        "archive": {
+          "error": false,
+          "payload": {
+            "hourly": {
+              "time": [
+                1796119200
+              ],
+              "temperature_2m": [
+                25.4
+              ],
+              "relative_humidity_2m": [
+                78
+              ],
+              "dew_point_2m": [
+                21.3
+              ]
+            }
+          }
+        },
+        "expected": [
+          {
+            "startTime": 1796119200,
+            "sportKey": "outdoor_running",
+            "weatherTempC": 25.4,
+            "weatherHumidityPct": 78,
+            "weatherDewPointC": 21.3,
+            "weatherCityId": "25.0,121.6"
+          }
+        ],
+        "expectedCalls": [
+          {
+            "kind": "archive",
+            "url": "https://archive-api.open-meteo.com/v1/archive?latitude=25&longitude=121.6&start_date=2026-11-19&end_date=2026-12-02&hourly=temperature_2m,relative_humidity_2m,dew_point_2m&timezone=GMT&timeformat=unixtime",
+            "timeoutMs": 7000
+          }
+        ]
+      },
+      {
+        "name": "forecast_only_custom_timeout",
+        "location": {
+          "lat": 25,
+          "lon": 121.6,
+          "tzOffsetMin": 480
+        },
+        "workouts": [
+          {
+            "startTime": 1797674400,
+            "endTime": 1797676200,
+            "sportKey": "outdoor_running",
+            "category": "running",
+            "sportType": 1,
+            "durationSec": 1800,
+            "distanceM": null,
+            "calories": null,
+            "avgHr": null,
+            "maxHr": null,
+            "minHr": null,
+            "avgPaceSecPerKm": null,
+            "maxSpeedKmh": null,
+            "steps": null,
+            "avgCadence": null,
+            "zonesSec": {
+              "warmup": 0,
+              "fatBurn": 0,
+              "aerobic": 0,
+              "anaerobic": 0,
+              "extreme": 0
+            },
+            "elevationGainM": null,
+            "elevationLossM": null,
+            "aerobicEffect": null,
+            "anaerobicEffect": null,
+            "recoveryTimeHours": null,
+            "avgStrideCm": null,
+            "avgGroundContactMs": null,
+            "tzOffsetMin": 480,
+            "weatherTempC": null,
+            "weatherHumidityPct": null,
+            "weatherDewPointC": null,
+            "weatherCityId": null
+          }
+        ],
+        "nowSec": 1797768000,
+        "timeoutMs": 3500,
+        "forecast": {
+          "error": false,
+          "payload": {
+            "hourly": {
+              "time": [
+                1797588000,
+                1797674400
+              ],
+              "temperature_2m": [
+                21.26,
+                16.2
+              ],
+              "relative_humidity_2m": [
+                70.4,
+                64
+              ],
+              "dew_point_2m": [
+                15.55,
+                9.4
+              ]
+            }
+          }
+        },
+        "expected": [
+          {
+            "startTime": 1797674400,
+            "sportKey": "outdoor_running",
+            "weatherTempC": 16.2,
+            "weatherHumidityPct": 64,
+            "weatherDewPointC": 9.4,
+            "weatherCityId": "25.0,121.6"
+          }
+        ],
+        "expectedCalls": [
+          {
+            "kind": "forecast",
+            "url": "https://api.open-meteo.com/v1/forecast?latitude=25&longitude=121.6&past_days=7&forecast_days=1&hourly=temperature_2m,relative_humidity_2m,dew_point_2m&timezone=GMT&timeformat=unixtime",
+            "timeoutMs": 3500
+          }
+        ]
+      },
+      {
+        "name": "archive_fails_forecast_ok",
+        "location": {
+          "lat": 25.033964,
+          "lon": 121.564468,
+          "tzOffsetMin": 480
+        },
+        "workouts": [
+          {
+            "startTime": 1796119200,
+            "endTime": 1796121000,
+            "sportKey": "outdoor_running",
+            "category": "running",
+            "sportType": 1,
+            "durationSec": 1800,
+            "distanceM": null,
+            "calories": null,
+            "avgHr": null,
+            "maxHr": null,
+            "minHr": null,
+            "avgPaceSecPerKm": null,
+            "maxSpeedKmh": null,
+            "steps": null,
+            "avgCadence": null,
+            "zonesSec": {
+              "warmup": 0,
+              "fatBurn": 0,
+              "aerobic": 0,
+              "anaerobic": 0,
+              "extreme": 0
+            },
+            "elevationGainM": null,
+            "elevationLossM": null,
+            "aerobicEffect": null,
+            "anaerobicEffect": null,
+            "recoveryTimeHours": null,
+            "avgStrideCm": null,
+            "avgGroundContactMs": null,
+            "tzOffsetMin": 480,
+            "weatherTempC": null,
+            "weatherHumidityPct": null,
+            "weatherDewPointC": null,
+            "weatherCityId": null
+          },
+          {
+            "startTime": 1797674400,
+            "endTime": 1797676200,
+            "sportKey": "outdoor_running",
+            "category": "running",
+            "sportType": 1,
+            "durationSec": 1800,
+            "distanceM": null,
+            "calories": null,
+            "avgHr": null,
+            "maxHr": null,
+            "minHr": null,
+            "avgPaceSecPerKm": null,
+            "maxSpeedKmh": null,
+            "steps": null,
+            "avgCadence": null,
+            "zonesSec": {
+              "warmup": 0,
+              "fatBurn": 0,
+              "aerobic": 0,
+              "anaerobic": 0,
+              "extreme": 0
+            },
+            "elevationGainM": null,
+            "elevationLossM": null,
+            "aerobicEffect": null,
+            "anaerobicEffect": null,
+            "recoveryTimeHours": null,
+            "avgStrideCm": null,
+            "avgGroundContactMs": null,
+            "tzOffsetMin": 480,
+            "weatherTempC": null,
+            "weatherHumidityPct": null,
+            "weatherDewPointC": null,
+            "weatherCityId": null
+          }
+        ],
+        "nowSec": 1797768000,
+        "archive": {
+          "error": true
+        },
+        "forecast": {
+          "error": false,
+          "payload": {
+            "hourly": {
+              "time": [
+                1797588000,
+                1797674400
+              ],
+              "temperature_2m": [
+                21.26,
+                16.2
+              ],
+              "relative_humidity_2m": [
+                70.4,
+                64
+              ],
+              "dew_point_2m": [
+                15.55,
+                9.4
+              ]
+            }
+          }
+        },
+        "expected": [
+          {
+            "startTime": 1797674400,
+            "sportKey": "outdoor_running",
+            "weatherTempC": 16.2,
+            "weatherHumidityPct": 64,
+            "weatherDewPointC": 9.4,
+            "weatherCityId": "25.0,121.6"
+          }
+        ],
+        "expectedCalls": [
+          {
+            "kind": "archive",
+            "url": "https://archive-api.open-meteo.com/v1/archive?latitude=25&longitude=121.6&start_date=2026-11-30&end_date=2026-12-02&hourly=temperature_2m,relative_humidity_2m,dew_point_2m&timezone=GMT&timeformat=unixtime",
+            "timeoutMs": 7000
+          },
+          {
+            "kind": "forecast",
+            "url": "https://api.open-meteo.com/v1/forecast?latitude=25&longitude=121.6&past_days=7&forecast_days=1&hourly=temperature_2m,relative_humidity_2m,dew_point_2m&timezone=GMT&timeformat=unixtime",
+            "timeoutMs": 7000
+          }
+        ]
+      },
+      {
+        "name": "both_fail",
+        "location": {
+          "lat": 25.033964,
+          "lon": 121.564468,
+          "tzOffsetMin": 480
+        },
+        "workouts": [
+          {
+            "startTime": 1796119200,
+            "endTime": 1796121000,
+            "sportKey": "outdoor_running",
+            "category": "running",
+            "sportType": 1,
+            "durationSec": 1800,
+            "distanceM": null,
+            "calories": null,
+            "avgHr": null,
+            "maxHr": null,
+            "minHr": null,
+            "avgPaceSecPerKm": null,
+            "maxSpeedKmh": null,
+            "steps": null,
+            "avgCadence": null,
+            "zonesSec": {
+              "warmup": 0,
+              "fatBurn": 0,
+              "aerobic": 0,
+              "anaerobic": 0,
+              "extreme": 0
+            },
+            "elevationGainM": null,
+            "elevationLossM": null,
+            "aerobicEffect": null,
+            "anaerobicEffect": null,
+            "recoveryTimeHours": null,
+            "avgStrideCm": null,
+            "avgGroundContactMs": null,
+            "tzOffsetMin": 480,
+            "weatherTempC": null,
+            "weatherHumidityPct": null,
+            "weatherDewPointC": null,
+            "weatherCityId": null
+          },
+          {
+            "startTime": 1797674400,
+            "endTime": 1797676200,
+            "sportKey": "outdoor_running",
+            "category": "running",
+            "sportType": 1,
+            "durationSec": 1800,
+            "distanceM": null,
+            "calories": null,
+            "avgHr": null,
+            "maxHr": null,
+            "minHr": null,
+            "avgPaceSecPerKm": null,
+            "maxSpeedKmh": null,
+            "steps": null,
+            "avgCadence": null,
+            "zonesSec": {
+              "warmup": 0,
+              "fatBurn": 0,
+              "aerobic": 0,
+              "anaerobic": 0,
+              "extreme": 0
+            },
+            "elevationGainM": null,
+            "elevationLossM": null,
+            "aerobicEffect": null,
+            "anaerobicEffect": null,
+            "recoveryTimeHours": null,
+            "avgStrideCm": null,
+            "avgGroundContactMs": null,
+            "tzOffsetMin": 480,
+            "weatherTempC": null,
+            "weatherHumidityPct": null,
+            "weatherDewPointC": null,
+            "weatherCityId": null
+          }
+        ],
+        "nowSec": 1797768000,
+        "archive": {
+          "error": true
+        },
+        "forecast": {
+          "error": true
+        },
+        "expected": [],
+        "expectedCalls": [
+          {
+            "kind": "archive",
+            "url": "https://archive-api.open-meteo.com/v1/archive?latitude=25&longitude=121.6&start_date=2026-11-30&end_date=2026-12-02&hourly=temperature_2m,relative_humidity_2m,dew_point_2m&timezone=GMT&timeformat=unixtime",
+            "timeoutMs": 7000
+          },
+          {
+            "kind": "forecast",
+            "url": "https://api.open-meteo.com/v1/forecast?latitude=25&longitude=121.6&past_days=7&forecast_days=1&hourly=temperature_2m,relative_humidity_2m,dew_point_2m&timezone=GMT&timeformat=unixtime",
+            "timeoutMs": 7000
+          }
+        ]
+      },
+      {
+        "name": "empty_payload",
+        "location": {
+          "lat": 25,
+          "lon": 121.6,
+          "tzOffsetMin": 480
+        },
+        "workouts": [
+          {
+            "startTime": 1796119200,
+            "endTime": 1796121000,
+            "sportKey": "outdoor_running",
+            "category": "running",
+            "sportType": 1,
+            "durationSec": 1800,
+            "distanceM": null,
+            "calories": null,
+            "avgHr": null,
+            "maxHr": null,
+            "minHr": null,
+            "avgPaceSecPerKm": null,
+            "maxSpeedKmh": null,
+            "steps": null,
+            "avgCadence": null,
+            "zonesSec": {
+              "warmup": 0,
+              "fatBurn": 0,
+              "aerobic": 0,
+              "anaerobic": 0,
+              "extreme": 0
+            },
+            "elevationGainM": null,
+            "elevationLossM": null,
+            "aerobicEffect": null,
+            "anaerobicEffect": null,
+            "recoveryTimeHours": null,
+            "avgStrideCm": null,
+            "avgGroundContactMs": null,
+            "tzOffsetMin": 480,
+            "weatherTempC": null,
+            "weatherHumidityPct": null,
+            "weatherDewPointC": null,
+            "weatherCityId": null
+          }
+        ],
+        "nowSec": 1797768000,
+        "archive": {
+          "error": false,
+          "payload": {}
+        },
+        "expected": [],
+        "expectedCalls": [
+          {
+            "kind": "archive",
+            "url": "https://archive-api.open-meteo.com/v1/archive?latitude=25&longitude=121.6&start_date=2026-11-30&end_date=2026-12-02&hourly=temperature_2m,relative_humidity_2m,dew_point_2m&timezone=GMT&timeformat=unixtime",
+            "timeoutMs": 7000
+          }
+        ]
+      },
+      {
+        "name": "time_window_and_cache_filters",
+        "location": {
+          "lat": 25,
+          "lon": 121.6,
+          "tzOffsetMin": 480
+        },
+        "workouts": [
+          {
+            "startTime": 1787400000,
+            "endTime": 1787401800,
+            "sportKey": "outdoor_running",
+            "category": "running",
+            "sportType": 1,
+            "durationSec": 1800,
+            "distanceM": null,
+            "calories": null,
+            "avgHr": null,
+            "maxHr": null,
+            "minHr": null,
+            "avgPaceSecPerKm": null,
+            "maxSpeedKmh": null,
+            "steps": null,
+            "avgCadence": null,
+            "zonesSec": {
+              "warmup": 0,
+              "fatBurn": 0,
+              "aerobic": 0,
+              "anaerobic": 0,
+              "extreme": 0
+            },
+            "elevationGainM": null,
+            "elevationLossM": null,
+            "aerobicEffect": null,
+            "anaerobicEffect": null,
+            "recoveryTimeHours": null,
+            "avgStrideCm": null,
+            "avgGroundContactMs": null,
+            "tzOffsetMin": 480,
+            "weatherTempC": null,
+            "weatherHumidityPct": null,
+            "weatherDewPointC": null,
+            "weatherCityId": null
+          },
+          {
+            "startTime": 1787399999,
+            "endTime": 1787401799,
+            "sportKey": "outdoor_running",
+            "category": "running",
+            "sportType": 1,
+            "durationSec": 1800,
+            "distanceM": null,
+            "calories": null,
+            "avgHr": null,
+            "maxHr": null,
+            "minHr": null,
+            "avgPaceSecPerKm": null,
+            "maxSpeedKmh": null,
+            "steps": null,
+            "avgCadence": null,
+            "zonesSec": {
+              "warmup": 0,
+              "fatBurn": 0,
+              "aerobic": 0,
+              "anaerobic": 0,
+              "extreme": 0
+            },
+            "elevationGainM": null,
+            "elevationLossM": null,
+            "aerobicEffect": null,
+            "anaerobicEffect": null,
+            "recoveryTimeHours": null,
+            "avgStrideCm": null,
+            "avgGroundContactMs": null,
+            "tzOffsetMin": 480,
+            "weatherTempC": null,
+            "weatherHumidityPct": null,
+            "weatherDewPointC": null,
+            "weatherCityId": null
+          },
+          {
+            "startTime": 1797768060,
+            "endTime": 1797769860,
+            "sportKey": "outdoor_running",
+            "category": "running",
+            "sportType": 1,
+            "durationSec": 1800,
+            "distanceM": null,
+            "calories": null,
+            "avgHr": null,
+            "maxHr": null,
+            "minHr": null,
+            "avgPaceSecPerKm": null,
+            "maxSpeedKmh": null,
+            "steps": null,
+            "avgCadence": null,
+            "zonesSec": {
+              "warmup": 0,
+              "fatBurn": 0,
+              "aerobic": 0,
+              "anaerobic": 0,
+              "extreme": 0
+            },
+            "elevationGainM": null,
+            "elevationLossM": null,
+            "aerobicEffect": null,
+            "anaerobicEffect": null,
+            "recoveryTimeHours": null,
+            "avgStrideCm": null,
+            "avgGroundContactMs": null,
+            "tzOffsetMin": 480,
+            "weatherTempC": null,
+            "weatherHumidityPct": null,
+            "weatherDewPointC": null,
+            "weatherCityId": null
+          },
+          {
+            "startTime": 0,
+            "endTime": 1800,
+            "sportKey": "outdoor_running",
+            "category": "running",
+            "sportType": 1,
+            "durationSec": 1800,
+            "distanceM": null,
+            "calories": null,
+            "avgHr": null,
+            "maxHr": null,
+            "minHr": null,
+            "avgPaceSecPerKm": null,
+            "maxSpeedKmh": null,
+            "steps": null,
+            "avgCadence": null,
+            "zonesSec": {
+              "warmup": 0,
+              "fatBurn": 0,
+              "aerobic": 0,
+              "anaerobic": 0,
+              "extreme": 0
+            },
+            "elevationGainM": null,
+            "elevationLossM": null,
+            "aerobicEffect": null,
+            "anaerobicEffect": null,
+            "recoveryTimeHours": null,
+            "avgStrideCm": null,
+            "avgGroundContactMs": null,
+            "tzOffsetMin": 480,
+            "weatherTempC": null,
+            "weatherHumidityPct": null,
+            "weatherDewPointC": null,
+            "weatherCityId": null
+          },
+          {
+            "startTime": 1797674400,
+            "endTime": 1797676200,
+            "sportKey": "outdoor_running",
+            "category": "running",
+            "sportType": 1,
+            "durationSec": 1800,
+            "distanceM": null,
+            "calories": null,
+            "avgHr": null,
+            "maxHr": null,
+            "minHr": null,
+            "avgPaceSecPerKm": null,
+            "maxSpeedKmh": null,
+            "steps": null,
+            "avgCadence": null,
+            "zonesSec": {
+              "warmup": 0,
+              "fatBurn": 0,
+              "aerobic": 0,
+              "anaerobic": 0,
+              "extreme": 0
+            },
+            "elevationGainM": null,
+            "elevationLossM": null,
+            "aerobicEffect": null,
+            "anaerobicEffect": null,
+            "recoveryTimeHours": null,
+            "avgStrideCm": null,
+            "avgGroundContactMs": null,
+            "tzOffsetMin": 480,
+            "weatherTempC": null,
+            "weatherHumidityPct": null,
+            "weatherDewPointC": null,
+            "weatherCityId": "25.0,121.6"
+          }
+        ],
+        "nowSec": 1797768000,
+        "archive": {
+          "error": false,
+          "payload": {
+            "hourly": {
+              "time": [
+                1787400000
+              ],
+              "temperature_2m": [
+                10
+              ],
+              "relative_humidity_2m": [
+                50
+              ],
+              "dew_point_2m": [
+                1
+              ]
+            }
+          }
+        },
+        "forecast": {
+          "error": false,
+          "payload": {
+            "hourly": {
+              "time": [
+                1797588000,
+                1797674400
+              ],
+              "temperature_2m": [
+                21.26,
+                16.2
+              ],
+              "relative_humidity_2m": [
+                70.4,
+                64
+              ],
+              "dew_point_2m": [
+                15.55,
+                9.4
+              ]
+            }
+          }
+        },
+        "expected": [
+          {
+            "startTime": 1787400000,
+            "sportKey": "outdoor_running",
+            "weatherTempC": 10,
+            "weatherHumidityPct": 50,
+            "weatherDewPointC": 1,
+            "weatherCityId": "25.0,121.6"
+          },
+          {
+            "startTime": 1797674400,
+            "sportKey": "outdoor_running",
+            "weatherTempC": 16.2,
+            "weatherHumidityPct": 64,
+            "weatherDewPointC": 9.4,
+            "weatherCityId": "25.0,121.6"
+          }
+        ],
+        "expectedCalls": [
+          {
+            "kind": "archive",
+            "url": "https://archive-api.open-meteo.com/v1/archive?latitude=25&longitude=121.6&start_date=2026-08-21&end_date=2026-08-23&hourly=temperature_2m,relative_humidity_2m,dew_point_2m&timezone=GMT&timeformat=unixtime",
+            "timeoutMs": 7000
+          },
+          {
+            "kind": "forecast",
+            "url": "https://api.open-meteo.com/v1/forecast?latitude=25&longitude=121.6&past_days=7&forecast_days=1&hourly=temperature_2m,relative_humidity_2m,dew_point_2m&timezone=GMT&timeformat=unixtime",
+            "timeoutMs": 7000
+          }
+        ]
+      },
+      {
+        "name": "sample_matching_and_parsing",
+        "location": {
+          "lat": 25,
+          "lon": 121.6,
+          "tzOffsetMin": null
+        },
+        "workouts": [
+          {
+            "startTime": 1797674400,
+            "endTime": 1797676200,
+            "sportKey": "outdoor_running",
+            "category": "running",
+            "sportType": 1,
+            "durationSec": 1800,
+            "distanceM": null,
+            "calories": null,
+            "avgHr": null,
+            "maxHr": null,
+            "minHr": null,
+            "avgPaceSecPerKm": null,
+            "maxSpeedKmh": null,
+            "steps": null,
+            "avgCadence": null,
+            "zonesSec": {
+              "warmup": 0,
+              "fatBurn": 0,
+              "aerobic": 0,
+              "anaerobic": 0,
+              "extreme": 0
+            },
+            "elevationGainM": null,
+            "elevationLossM": null,
+            "aerobicEffect": null,
+            "anaerobicEffect": null,
+            "recoveryTimeHours": null,
+            "avgStrideCm": null,
+            "avgGroundContactMs": null,
+            "tzOffsetMin": 480,
+            "weatherTempC": null,
+            "weatherHumidityPct": null,
+            "weatherDewPointC": null,
+            "weatherCityId": null
+          },
+          {
+            "startTime": 1797678000,
+            "endTime": 1797678000,
+            "sportKey": "outdoor_running",
+            "category": "running",
+            "sportType": 1,
+            "durationSec": 1800,
+            "distanceM": null,
+            "calories": null,
+            "avgHr": null,
+            "maxHr": null,
+            "minHr": null,
+            "avgPaceSecPerKm": null,
+            "maxSpeedKmh": null,
+            "steps": null,
+            "avgCadence": null,
+            "zonesSec": {
+              "warmup": 0,
+              "fatBurn": 0,
+              "aerobic": 0,
+              "anaerobic": 0,
+              "extreme": 0
+            },
+            "elevationGainM": null,
+            "elevationLossM": null,
+            "aerobicEffect": null,
+            "anaerobicEffect": null,
+            "recoveryTimeHours": null,
+            "avgStrideCm": null,
+            "avgGroundContactMs": null,
+            "tzOffsetMin": 480,
+            "weatherTempC": null,
+            "weatherHumidityPct": null,
+            "weatherDewPointC": null,
+            "weatherCityId": null
+          },
+          {
+            "startTime": 1797678300,
+            "endTime": 1797679500,
+            "sportKey": "outdoor_running",
+            "category": "running",
+            "sportType": 1,
+            "durationSec": 1800,
+            "distanceM": null,
+            "calories": null,
+            "avgHr": null,
+            "maxHr": null,
+            "minHr": null,
+            "avgPaceSecPerKm": null,
+            "maxSpeedKmh": null,
+            "steps": null,
+            "avgCadence": null,
+            "zonesSec": {
+              "warmup": 0,
+              "fatBurn": 0,
+              "aerobic": 0,
+              "anaerobic": 0,
+              "extreme": 0
+            },
+            "elevationGainM": null,
+            "elevationLossM": null,
+            "aerobicEffect": null,
+            "anaerobicEffect": null,
+            "recoveryTimeHours": null,
+            "avgStrideCm": null,
+            "avgGroundContactMs": null,
+            "tzOffsetMin": 480,
+            "weatherTempC": null,
+            "weatherHumidityPct": null,
+            "weatherDewPointC": null,
+            "weatherCityId": null
+          },
+          {
+            "startTime": 1797681600,
+            "endTime": 1797683400,
+            "sportKey": "outdoor_running",
+            "category": "running",
+            "sportType": 1,
+            "durationSec": 1800,
+            "distanceM": null,
+            "calories": null,
+            "avgHr": null,
+            "maxHr": null,
+            "minHr": null,
+            "avgPaceSecPerKm": null,
+            "maxSpeedKmh": null,
+            "steps": null,
+            "avgCadence": null,
+            "zonesSec": {
+              "warmup": 0,
+              "fatBurn": 0,
+              "aerobic": 0,
+              "anaerobic": 0,
+              "extreme": 0
+            },
+            "elevationGainM": null,
+            "elevationLossM": null,
+            "aerobicEffect": null,
+            "anaerobicEffect": null,
+            "recoveryTimeHours": null,
+            "avgStrideCm": null,
+            "avgGroundContactMs": null,
+            "tzOffsetMin": 480,
+            "weatherTempC": null,
+            "weatherHumidityPct": null,
+            "weatherDewPointC": null,
+            "weatherCityId": null
+          }
+        ],
+        "nowSec": 1797768000,
+        "forecast": {
+          "error": false,
+          "payload": {
+            "hourly": {
+              "time": [
+                1797681600,
+                1797674400,
+                1797685200,
+                1797679800,
+                1797678000,
+                null,
+                1797692400
+              ],
+              "temperature_2m": [
+                22.26,
+                31.04,
+                null,
+                27.2,
+                29,
+                20,
+                "not-a-number"
+              ],
+              "relative_humidity_2m": [
+                70,
+                85.4,
+                50,
+                null,
+                120.6,
+                60,
+                60
+              ],
+              "dew_point_2m": [
+                18.05,
+                25,
+                10,
+                null,
+                -0.06,
+                5,
+                5
+              ]
+            }
+          }
+        },
+        "expected": [
+          {
+            "startTime": 1797674400,
+            "sportKey": "outdoor_running",
+            "weatherTempC": 31,
+            "weatherHumidityPct": 85,
+            "weatherDewPointC": 25,
+            "weatherCityId": "25.0,121.6"
+          },
+          {
+            "startTime": 1797678000,
+            "sportKey": "outdoor_running",
+            "weatherTempC": 29,
+            "weatherHumidityPct": 100,
+            "weatherDewPointC": -0.1,
+            "weatherCityId": "25.0,121.6"
+          },
+          {
+            "startTime": 1797678300,
+            "sportKey": "outdoor_running",
+            "weatherTempC": 27.2,
+            "weatherHumidityPct": null,
+            "weatherDewPointC": null,
+            "weatherCityId": "25.0,121.6"
+          },
+          {
+            "startTime": 1797681600,
+            "sportKey": "outdoor_running",
+            "weatherTempC": 22.3,
+            "weatherHumidityPct": 70,
+            "weatherDewPointC": 18.1,
+            "weatherCityId": "25.0,121.6"
+          }
+        ],
+        "expectedCalls": [
+          {
+            "kind": "forecast",
+            "url": "https://api.open-meteo.com/v1/forecast?latitude=25&longitude=121.6&past_days=7&forecast_days=1&hourly=temperature_2m,relative_humidity_2m,dew_point_2m&timezone=GMT&timeformat=unixtime",
+            "timeoutMs": 7000
+          }
+        ]
+      },
+      {
+        "name": "midpoint_rounding_and_gap_boundary",
+        "location": {
+          "lat": 25,
+          "lon": 121.6,
+          "tzOffsetMin": null
+        },
+        "workouts": [
+          {
+            "startTime": 1797679200,
+            "endTime": 1797680400,
+            "sportKey": "outdoor_running",
+            "category": "running",
+            "sportType": 1,
+            "durationSec": 1800,
+            "distanceM": null,
+            "calories": null,
+            "avgHr": null,
+            "maxHr": null,
+            "minHr": null,
+            "avgPaceSecPerKm": null,
+            "maxSpeedKmh": null,
+            "steps": null,
+            "avgCadence": null,
+            "zonesSec": {
+              "warmup": 0,
+              "fatBurn": 0,
+              "aerobic": 0,
+              "anaerobic": 0,
+              "extreme": 0
+            },
+            "elevationGainM": null,
+            "elevationLossM": null,
+            "aerobicEffect": null,
+            "anaerobicEffect": null,
+            "recoveryTimeHours": null,
+            "avgStrideCm": null,
+            "avgGroundContactMs": null,
+            "tzOffsetMin": 480,
+            "weatherTempC": null,
+            "weatherHumidityPct": null,
+            "weatherDewPointC": null,
+            "weatherCityId": null
+          },
+          {
+            "startTime": 1797679201,
+            "endTime": 1797680401,
+            "sportKey": "outdoor_running",
+            "category": "running",
+            "sportType": 1,
+            "durationSec": 1800,
+            "distanceM": null,
+            "calories": null,
+            "avgHr": null,
+            "maxHr": null,
+            "minHr": null,
+            "avgPaceSecPerKm": null,
+            "maxSpeedKmh": null,
+            "steps": null,
+            "avgCadence": null,
+            "zonesSec": {
+              "warmup": 0,
+              "fatBurn": 0,
+              "aerobic": 0,
+              "anaerobic": 0,
+              "extreme": 0
+            },
+            "elevationGainM": null,
+            "elevationLossM": null,
+            "aerobicEffect": null,
+            "anaerobicEffect": null,
+            "recoveryTimeHours": null,
+            "avgStrideCm": null,
+            "avgGroundContactMs": null,
+            "tzOffsetMin": 480,
+            "weatherTempC": null,
+            "weatherHumidityPct": null,
+            "weatherDewPointC": null,
+            "weatherCityId": null
+          },
+          {
+            "startTime": 1797674500,
+            "endTime": 1797674500,
+            "sportKey": "outdoor_running",
+            "category": "running",
+            "sportType": 1,
+            "durationSec": 1800,
+            "distanceM": null,
+            "calories": null,
+            "avgHr": null,
+            "maxHr": null,
+            "minHr": null,
+            "avgPaceSecPerKm": null,
+            "maxSpeedKmh": null,
+            "steps": null,
+            "avgCadence": null,
+            "zonesSec": {
+              "warmup": 0,
+              "fatBurn": 0,
+              "aerobic": 0,
+              "anaerobic": 0,
+              "extreme": 0
+            },
+            "elevationGainM": null,
+            "elevationLossM": null,
+            "aerobicEffect": null,
+            "anaerobicEffect": null,
+            "recoveryTimeHours": null,
+            "avgStrideCm": null,
+            "avgGroundContactMs": null,
+            "tzOffsetMin": 480,
+            "weatherTempC": null,
+            "weatherHumidityPct": null,
+            "weatherDewPointC": null,
+            "weatherCityId": null
+          },
+          {
+            "startTime": 1797673398,
+            "endTime": 1797674401,
+            "sportKey": "outdoor_running",
+            "category": "running",
+            "sportType": 1,
+            "durationSec": 1800,
+            "distanceM": null,
+            "calories": null,
+            "avgHr": null,
+            "maxHr": null,
+            "minHr": null,
+            "avgPaceSecPerKm": null,
+            "maxSpeedKmh": null,
+            "steps": null,
+            "avgCadence": null,
+            "zonesSec": {
+              "warmup": 0,
+              "fatBurn": 0,
+              "aerobic": 0,
+              "anaerobic": 0,
+              "extreme": 0
+            },
+            "elevationGainM": null,
+            "elevationLossM": null,
+            "aerobicEffect": null,
+            "anaerobicEffect": null,
+            "recoveryTimeHours": null,
+            "avgStrideCm": null,
+            "avgGroundContactMs": null,
+            "tzOffsetMin": 480,
+            "weatherTempC": null,
+            "weatherHumidityPct": null,
+            "weatherDewPointC": null,
+            "weatherCityId": null
+          },
+          {
+            "startTime": 1797669000,
+            "endTime": 1797667200,
+            "sportKey": "outdoor_running",
+            "category": "running",
+            "sportType": 1,
+            "durationSec": 1800,
+            "distanceM": null,
+            "calories": null,
+            "avgHr": null,
+            "maxHr": null,
+            "minHr": null,
+            "avgPaceSecPerKm": null,
+            "maxSpeedKmh": null,
+            "steps": null,
+            "avgCadence": null,
+            "zonesSec": {
+              "warmup": 0,
+              "fatBurn": 0,
+              "aerobic": 0,
+              "anaerobic": 0,
+              "extreme": 0
+            },
+            "elevationGainM": null,
+            "elevationLossM": null,
+            "aerobicEffect": null,
+            "anaerobicEffect": null,
+            "recoveryTimeHours": null,
+            "avgStrideCm": null,
+            "avgGroundContactMs": null,
+            "tzOffsetMin": 480,
+            "weatherTempC": null,
+            "weatherHumidityPct": null,
+            "weatherDewPointC": null,
+            "weatherCityId": null
+          }
+        ],
+        "nowSec": 1797768000,
+        "forecast": {
+          "error": false,
+          "payload": {
+            "hourly": {
+              "time": [
+                1797674400
+              ],
+              "temperature_2m": [
+                28
+              ],
+              "relative_humidity_2m": [
+                80
+              ],
+              "dew_point_2m": [
+                25
+              ]
+            }
+          }
+        },
+        "expected": [
+          {
+            "startTime": 1797679200,
+            "sportKey": "outdoor_running",
+            "weatherTempC": 28,
+            "weatherHumidityPct": 80,
+            "weatherDewPointC": 25,
+            "weatherCityId": "25.0,121.6"
+          },
+          {
+            "startTime": 1797674500,
+            "sportKey": "outdoor_running",
+            "weatherTempC": 28,
+            "weatherHumidityPct": 80,
+            "weatherDewPointC": 25,
+            "weatherCityId": "25.0,121.6"
+          },
+          {
+            "startTime": 1797673398,
+            "sportKey": "outdoor_running",
+            "weatherTempC": 28,
+            "weatherHumidityPct": 80,
+            "weatherDewPointC": 25,
+            "weatherCityId": "25.0,121.6"
+          },
+          {
+            "startTime": 1797669000,
+            "sportKey": "outdoor_running",
+            "weatherTempC": 28,
+            "weatherHumidityPct": 80,
+            "weatherDewPointC": 25,
+            "weatherCityId": "25.0,121.6"
+          }
+        ],
+        "expectedCalls": [
+          {
+            "kind": "forecast",
+            "url": "https://api.open-meteo.com/v1/forecast?latitude=25&longitude=121.6&past_days=7&forecast_days=1&hourly=temperature_2m,relative_humidity_2m,dew_point_2m&timezone=GMT&timeformat=unixtime",
+            "timeoutMs": 7000
+          }
+        ]
+      },
+      {
+        "name": "missing_humidity_and_dew_arrays",
+        "location": {
+          "lat": 25,
+          "lon": 121.6,
+          "tzOffsetMin": 480
+        },
+        "workouts": [
+          {
+            "startTime": 1797674400,
+            "endTime": 1797676200,
+            "sportKey": "outdoor_running",
+            "category": "running",
+            "sportType": 1,
+            "durationSec": 1800,
+            "distanceM": null,
+            "calories": null,
+            "avgHr": null,
+            "maxHr": null,
+            "minHr": null,
+            "avgPaceSecPerKm": null,
+            "maxSpeedKmh": null,
+            "steps": null,
+            "avgCadence": null,
+            "zonesSec": {
+              "warmup": 0,
+              "fatBurn": 0,
+              "aerobic": 0,
+              "anaerobic": 0,
+              "extreme": 0
+            },
+            "elevationGainM": null,
+            "elevationLossM": null,
+            "aerobicEffect": null,
+            "anaerobicEffect": null,
+            "recoveryTimeHours": null,
+            "avgStrideCm": null,
+            "avgGroundContactMs": null,
+            "tzOffsetMin": 480,
+            "weatherTempC": null,
+            "weatherHumidityPct": null,
+            "weatherDewPointC": null,
+            "weatherCityId": null
+          }
+        ],
+        "nowSec": 1797768000,
+        "forecast": {
+          "error": false,
+          "payload": {
+            "hourly": {
+              "time": [
+                1797674400
+              ],
+              "temperature_2m": [
+                16.2
+              ]
+            }
+          }
+        },
+        "expected": [
+          {
+            "startTime": 1797674400,
+            "sportKey": "outdoor_running",
+            "weatherTempC": 16.2,
+            "weatherHumidityPct": null,
+            "weatherDewPointC": null,
+            "weatherCityId": "25.0,121.6"
+          }
+        ],
+        "expectedCalls": [
+          {
+            "kind": "forecast",
+            "url": "https://api.open-meteo.com/v1/forecast?latitude=25&longitude=121.6&past_days=7&forecast_days=1&hourly=temperature_2m,relative_humidity_2m,dew_point_2m&timezone=GMT&timeformat=unixtime",
+            "timeoutMs": 7000
+          }
+        ]
+      },
+      {
+        "name": "timezone_compatibility",
+        "location": {
+          "lat": 25,
+          "lon": 121.6,
+          "tzOffsetMin": 480
+        },
+        "workouts": [
+          {
+            "startTime": 1797670800,
+            "endTime": 1797672600,
+            "sportKey": "outdoor_running",
+            "category": "running",
+            "sportType": 1,
+            "durationSec": 1800,
+            "distanceM": null,
+            "calories": null,
+            "avgHr": null,
+            "maxHr": null,
+            "minHr": null,
+            "avgPaceSecPerKm": null,
+            "maxSpeedKmh": null,
+            "steps": null,
+            "avgCadence": null,
+            "zonesSec": {
+              "warmup": 0,
+              "fatBurn": 0,
+              "aerobic": 0,
+              "anaerobic": 0,
+              "extreme": 0
+            },
+            "elevationGainM": null,
+            "elevationLossM": null,
+            "aerobicEffect": null,
+            "anaerobicEffect": null,
+            "recoveryTimeHours": null,
+            "avgStrideCm": null,
+            "avgGroundContactMs": null,
+            "tzOffsetMin": null,
+            "weatherTempC": null,
+            "weatherHumidityPct": null,
+            "weatherDewPointC": null,
+            "weatherCityId": null
+          },
+          {
+            "startTime": 1797670800,
+            "endTime": 1797672600,
+            "sportKey": "outdoor_running",
+            "category": "running",
+            "sportType": 1,
+            "durationSec": 1800,
+            "distanceM": null,
+            "calories": null,
+            "avgHr": null,
+            "maxHr": null,
+            "minHr": null,
+            "avgPaceSecPerKm": null,
+            "maxSpeedKmh": null,
+            "steps": null,
+            "avgCadence": null,
+            "zonesSec": {
+              "warmup": 0,
+              "fatBurn": 0,
+              "aerobic": 0,
+              "anaerobic": 0,
+              "extreme": 0
+            },
+            "elevationGainM": null,
+            "elevationLossM": null,
+            "aerobicEffect": null,
+            "anaerobicEffect": null,
+            "recoveryTimeHours": null,
+            "avgStrideCm": null,
+            "avgGroundContactMs": null,
+            "tzOffsetMin": 495,
+            "weatherTempC": null,
+            "weatherHumidityPct": null,
+            "weatherDewPointC": null,
+            "weatherCityId": null
+          },
+          {
+            "startTime": 1797670800,
+            "endTime": 1797672600,
+            "sportKey": "outdoor_running",
+            "category": "running",
+            "sportType": 1,
+            "durationSec": 1800,
+            "distanceM": null,
+            "calories": null,
+            "avgHr": null,
+            "maxHr": null,
+            "minHr": null,
+            "avgPaceSecPerKm": null,
+            "maxSpeedKmh": null,
+            "steps": null,
+            "avgCadence": null,
+            "zonesSec": {
+              "warmup": 0,
+              "fatBurn": 0,
+              "aerobic": 0,
+              "anaerobic": 0,
+              "extreme": 0
+            },
+            "elevationGainM": null,
+            "elevationLossM": null,
+            "aerobicEffect": null,
+            "anaerobicEffect": null,
+            "recoveryTimeHours": null,
+            "avgStrideCm": null,
+            "avgGroundContactMs": null,
+            "tzOffsetMin": 496,
+            "weatherTempC": null,
+            "weatherHumidityPct": null,
+            "weatherDewPointC": null,
+            "weatherCityId": null
+          }
+        ],
+        "nowSec": 1797768000,
+        "forecast": {
+          "error": false,
+          "payload": {
+            "hourly": {
+              "time": [
+                1797588000,
+                1797674400
+              ],
+              "temperature_2m": [
+                21.26,
+                16.2
+              ],
+              "relative_humidity_2m": [
+                70.4,
+                64
+              ],
+              "dew_point_2m": [
+                15.55,
+                9.4
+              ]
+            }
+          }
+        },
+        "expected": [
+          {
+            "startTime": 1797670800,
+            "sportKey": "outdoor_running",
+            "weatherTempC": 16.2,
+            "weatherHumidityPct": 64,
+            "weatherDewPointC": 9.4,
+            "weatherCityId": "25.0,121.6"
+          },
+          {
+            "startTime": 1797670800,
+            "sportKey": "outdoor_running",
+            "weatherTempC": 16.2,
+            "weatherHumidityPct": 64,
+            "weatherDewPointC": 9.4,
+            "weatherCityId": "25.0,121.6"
+          }
+        ],
+        "expectedCalls": [
+          {
+            "kind": "forecast",
+            "url": "https://api.open-meteo.com/v1/forecast?latitude=25&longitude=121.6&past_days=7&forecast_days=1&hourly=temperature_2m,relative_humidity_2m,dew_point_2m&timezone=GMT&timeformat=unixtime",
+            "timeoutMs": 7000
+          }
+        ]
+      },
+      {
+        "name": "negative_coordinates",
+        "location": {
+          "lat": -33.8688,
+          "lon": -70.6693,
+          "tzOffsetMin": -240
+        },
+        "workouts": [
+          {
+            "startTime": 1797638400,
+            "endTime": 1797640200,
+            "sportKey": "outdoor_running",
+            "category": "running",
+            "sportType": 1,
+            "durationSec": 1800,
+            "distanceM": null,
+            "calories": null,
+            "avgHr": null,
+            "maxHr": null,
+            "minHr": null,
+            "avgPaceSecPerKm": null,
+            "maxSpeedKmh": null,
+            "steps": null,
+            "avgCadence": null,
+            "zonesSec": {
+              "warmup": 0,
+              "fatBurn": 0,
+              "aerobic": 0,
+              "anaerobic": 0,
+              "extreme": 0
+            },
+            "elevationGainM": null,
+            "elevationLossM": null,
+            "aerobicEffect": null,
+            "anaerobicEffect": null,
+            "recoveryTimeHours": null,
+            "avgStrideCm": null,
+            "avgGroundContactMs": null,
+            "tzOffsetMin": -240,
+            "weatherTempC": null,
+            "weatherHumidityPct": null,
+            "weatherDewPointC": null,
+            "weatherCityId": null
+          }
+        ],
+        "nowSec": 1797768000,
+        "forecast": {
+          "error": false,
+          "payload": {
+            "hourly": {
+              "time": [
+                1797638400
+              ],
+              "temperature_2m": [
+                23
+              ],
+              "relative_humidity_2m": [
+                65
+              ],
+              "dew_point_2m": [
+                16
+              ]
+            }
+          }
+        },
+        "expected": [
+          {
+            "startTime": 1797638400,
+            "sportKey": "outdoor_running",
+            "weatherTempC": 23,
+            "weatherHumidityPct": 65,
+            "weatherDewPointC": 16,
+            "weatherCityId": "-33.9,-70.7"
+          }
+        ],
+        "expectedCalls": [
+          {
+            "kind": "forecast",
+            "url": "https://api.open-meteo.com/v1/forecast?latitude=-33.9&longitude=-70.7&past_days=7&forecast_days=1&hourly=temperature_2m,relative_humidity_2m,dew_point_2m&timezone=GMT&timeformat=unixtime",
+            "timeoutMs": 7000
+          }
+        ]
+      }
+    ]
+  }
+}

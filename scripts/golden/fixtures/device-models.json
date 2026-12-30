@@ -1,0 +1,1378 @@
+{
+  "modelCount": 106,
+  "models": {
+    "hmpace.watch.v6": "Mi Smart Band 6",
+    "hmpace.watch.v6nfc": "Mi Smart Band 6 NFC",
+    "hmpace.watch.v7": "Xiaomi Smart Band 7",
+    "hmpace.watch.v7nfc": "Xiaomi Smart Band 7 NFC",
+    "miwear.watch.l66": "Xiaomi Smart Band 7",
+    "miwear.watch.l67": "Xiaomi Smart Band 7 Pro",
+    "miwear.watch.m66": "Xiaomi Smart Band 8",
+    "miwear.watch.m66gl": "Xiaomi Smart Band 8",
+    "miwear.watch.m66dsn": "Xiaomi Smart Band 8",
+    "miwear.watch.m66nfc": "Xiaomi Smart Band 8 NFC",
+    "miwear.watch.m66gln": "Xiaomi Smart Band 8 NFC",
+    "miwear.watch.m66tc": "Xiaomi Smart Band 8 Ceramic",
+    "lchz.watch.m67": "Xiaomi Smart Band 8 Pro",
+    "lchz.watch.m67gl": "Xiaomi Smart Band 8 Pro",
+    "lchz.watch.m67ys": "Xiaomi Smart Band 8 Pro",
+    "mijia.watch.m69": "Xiaomi Smart Band 8 Active",
+    "mijia.watch.m69gl": "Xiaomi Smart Band 8 Active",
+    "mijia.watch.m69as": "Xiaomi Smart Band 8 Active",
+    "mijia.watch.m69bas": "Xiaomi Smart Band 8 Active",
+    "mijia.watch.m69bgl": "Xiaomi Smart Band 8 Active",
+    "mijia.watch.n66": "Xiaomi Smart Band 9",
+    "miwear.watch.n66cn": "Xiaomi Smart Band 9",
+    "miwear.watch.n66gl": "Xiaomi Smart Band 9",
+    "miwear.watch.n66nfc": "Xiaomi Smart Band 9 NFC",
+    "miwear.watch.n66gln": "Xiaomi Smart Band 9 NFC",
+    "miwear.watch.n66tc": "Xiaomi Smart Band 9 Ceramic",
+    "miwear.watch.n67cn": "Xiaomi Smart Band 9 Pro",
+    "miwear.watch.n67gl": "Xiaomi Smart Band 9 Pro",
+    "miwear.watch.n69cn": "Xiaomi Smart Band 9 Active",
+    "miwear.watch.n69gl": "Xiaomi Smart Band 9 Active",
+    "miwear.watch.o66cn": "Xiaomi Smart Band 10",
+    "miwear.watch.o66gl": "Xiaomi Smart Band 10",
+    "miwear.watch.o66glp": "Xiaomi Smart Band 10",
+    "miwear.watch.o6610": "Xiaomi Smart Band 10",
+    "miwear.watch.o66lj": "Xiaomi Smart Band 10",
+    "miwear.watch.o66nfc": "Xiaomi Smart Band 10 NFC",
+    "miwear.watch.o66gln": "Xiaomi Smart Band 10 NFC",
+    "miwear.watch.o66tc": "Xiaomi Smart Band 10 Ceramic",
+    "miwear.watch.o66glt": "Xiaomi Smart Band 10 Ceramic",
+    "miwear.watch.p67cn": "Xiaomi Smart Band 10 Pro",
+    "miwear.watch.p67gl": "Xiaomi Smart Band 10 Pro",
+    "miwear.watch.p67gln": "Xiaomi Smart Band 10 Pro NFC",
+    "miwear.watch.p67tc": "Xiaomi Smart Band 10 Pro Ceramic",
+    "miwear.watch.q66cn": "Xiaomi Smart Band 11",
+    "miwear.watch.q66gl": "Xiaomi Smart Band 11",
+    "miwear.watch.q66ys": "Xiaomi Smart Band 11",
+    "miwear.watch.q66nfc": "Xiaomi Smart Band 11 NFC",
+    "miwear.watch.q66gln": "Xiaomi Smart Band 11 NFC",
+    "miwear.watch.q66tc": "Xiaomi Smart Band 11 Ceramic",
+    "miwear.watch.q66u": "Xiaomi Smart Band 11 Full Metal",
+    "lchz.watch.m65": "Redmi Watch 3",
+    "lchz.watch.m65s": "Redmi Watch 3",
+    "lchz.watch.m65sm": "Redmi Watch 3",
+    "lchz.watch.m65a": "Redmi Watch 3 Active",
+    "lchz.watch.m65ac": "Redmi Watch 3 Active",
+    "lchz.watch.m65ai": "Redmi Watch 3 Active",
+    "lchz.watch.m65sa": "Redmi Watch 3 Active",
+    "lchz.watch.n65": "Redmi Watch 4",
+    "lchz.watch.n65gl": "Redmi Watch 4",
+    "lchz.watch.n65acn": "Redmi Watch 5 Active",
+    "lchz.watch.n65agl": "Redmi Watch 5 Active",
+    "lchz.watch.n65ain": "Redmi Watch 5 Active",
+    "lchz.watch.n65bgl": "Redmi Watch 5 Lite",
+    "miwear.watch.o65": "Redmi Watch 5",
+    "miwear.watch.o65w": "Redmi Watch 5",
+    "miwear.watch.o65m": "Redmi Watch 5 eSIM",
+    "mijia.watch.o65": "Redmi Watch 5",
+    "mijia.watch.o65w": "Redmi Watch 5",
+    "mijia.watch.o65m": "Redmi Watch 5 eSIM",
+    "miwear.watch.p65": "Redmi Watch 6",
+    "miwear.watch.p65cn": "Redmi Watch 6",
+    "miwear.watch.p65gl": "Redmi Watch 6",
+    "miwear.watch.p65n": "Redmi Watch 6 NFC",
+    "miwear.watch.p65nfc": "Redmi Watch 6 NFC",
+    "miwear.watch.p65gln": "Redmi Watch 6 NFC",
+    "mijia.watch.l61": "Xiaomi Watch S1 Pro",
+    "mijia.watch.l61tw": "Xiaomi Watch S1 Pro",
+    "mijia.watch.l61w": "Xiaomi Watch S1 Pro",
+    "mijia.watch.m61": "Xiaomi Watch 2 Pro",
+    "mijia.watch.m61c": "Xiaomi Watch 2 Pro",
+    "mijia.watch.m61w": "Xiaomi Watch 2 Pro",
+    "mijia.watch.m61wl": "Xiaomi Watch 2 Pro",
+    "mijia.watch.m61twl": "Xiaomi Watch 2 Pro",
+    "lchz.watch.n62": "Xiaomi Watch S3",
+    "mijia.watch.n62": "Xiaomi Watch S3",
+    "mijia.watch.n62w": "Xiaomi Watch S3",
+    "mijia.watch.n62w2": "Xiaomi Watch S3",
+    "mijia.watch.n62lte": "Xiaomi Watch S3 eSIM",
+    "mijia.watch.n62car": "Xiaomi Watch S3 eSIM",
+    "mijia.watch.n62cg": "Xiaomi Watch S3 eSIM",
+    "mijia.watch.n62s": "Xiaomi Watch S4 Sport",
+    "mijia.watch.o62": "Xiaomi Watch S4",
+    "mijia.watch.o62gl": "Xiaomi Watch S4",
+    "mijia.watch.o62lte": "Xiaomi Watch S4 eSIM",
+    "mijia.watch.o62m": "Xiaomi Watch S4 eSIM",
+    "mijia.watch.lteo62": "Xiaomi Watch S4 eSIM",
+    "miwear.watch.o63": "Xiaomi Watch S4 41mm",
+    "miwear.watch.o63w": "Xiaomi Watch S4 41mm",
+    "miwear.watch.o61": "Xiaomi Watch 5",
+    "miwear.watch.o61w": "Xiaomi Watch 5",
+    "miwear.watch.o61lte": "Xiaomi Watch 5 eSIM",
+    "miwear.watch.p62": "Xiaomi Watch S5",
+    "miwear.watch.p62g": "Xiaomi Watch S5",
+    "miwear.watch.p62lte": "Xiaomi Watch S5 eSIM",
+    "miwear.watch.p62m": "Xiaomi Watch S5 eSIM",
+    "miwear.watch.q63": "Xiaomi Watch S5"
+  },
+  "sanitize": [
+    {
+      "input": "miwear.watch.q66gln",
+      "inputIsUndefined": false,
+      "expected": "miwear.watch.q66gln"
+    },
+    {
+      "input": "  MIWEAR.WATCH.M66NFC  ",
+      "inputIsUndefined": false,
+      "expected": "miwear.watch.m66nfc"
+    },
+    {
+      "input": "Mijia.Watch.O62",
+      "inputIsUndefined": false,
+      "expected": "mijia.watch.o62"
+    },
+    {
+      "input": "lchz.watch.n65bgl",
+      "inputIsUndefined": false,
+      "expected": "lchz.watch.n65bgl"
+    },
+    {
+      "input": "hmpace.watch.v7",
+      "inputIsUndefined": false,
+      "expected": "hmpace.watch.v7"
+    },
+    {
+      "input": "hmpace.watch.v6nfc",
+      "inputIsUndefined": false,
+      "expected": "hmpace.watch.v6nfc"
+    },
+    {
+      "input": "miwear.watch.r66gl",
+      "inputIsUndefined": false,
+      "expected": "miwear.watch.r66gl"
+    },
+    {
+      "input": "mihlth.xiaomi.fitness.phone",
+      "inputIsUndefined": false,
+      "expected": null
+    },
+    {
+      "input": "mihlth.xiaomi.fitness.app",
+      "inputIsUndefined": false,
+      "expected": null
+    },
+    {
+      "input": "mihlth.xiaomi.fitness.manually",
+      "inputIsUndefined": false,
+      "expected": null
+    },
+    {
+      "input": "hlth.gen_123456",
+      "inputIsUndefined": false,
+      "expected": null
+    },
+    {
+      "input": "9876543210",
+      "inputIsUndefined": false,
+      "expected": null
+    },
+    {
+      "input": "AA:BB:CC:DD:EE:FF",
+      "inputIsUndefined": false,
+      "expected": null
+    },
+    {
+      "input": "Chieh-Min's Band",
+      "inputIsUndefined": false,
+      "expected": null
+    },
+    {
+      "input": "miwear.watch.q66gl.extra",
+      "inputIsUndefined": false,
+      "expected": null
+    },
+    {
+      "input": "",
+      "inputIsUndefined": false,
+      "expected": null
+    },
+    {
+      "input": "   ",
+      "inputIsUndefined": false,
+      "expected": null
+    },
+    {
+      "input": null,
+      "inputIsUndefined": false,
+      "expected": null
+    },
+    {
+      "input": null,
+      "inputIsUndefined": true,
+      "expected": null
+    },
+    {
+      "input": 42,
+      "inputIsUndefined": false,
+      "expected": null
+    },
+    {
+      "input": true,
+      "inputIsUndefined": false,
+      "expected": null
+    },
+    {
+      "input": {
+        "model": "miwear.watch.q66gln"
+      },
+      "inputIsUndefined": false,
+      "expected": null
+    },
+    {
+      "input": "a.b.c",
+      "inputIsUndefined": false,
+      "expected": null
+    },
+    {
+      "input": "ab.cd.ef",
+      "inputIsUndefined": false,
+      "expected": "ab.cd.ef"
+    },
+    {
+      "input": "miwear.watch.xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "inputIsUndefined": false,
+      "expected": null
+    },
+    {
+      "input": "miwear.watch.xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "inputIsUndefined": false,
+      "expected": "miwear.watch.xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    {
+      "input": "mihlth.xiaomi.fitness.manually",
+      "inputIsUndefined": false,
+      "expected": null
+    },
+    {
+      "input": "miwear.watch.q66nfc",
+      "inputIsUndefined": false,
+      "expected": "miwear.watch.q66nfc"
+    },
+    {
+      "input": "miwear.watch.o66u",
+      "inputIsUndefined": false,
+      "expected": "miwear.watch.o66u"
+    },
+    {
+      "input": "foo.watch.q66cn",
+      "inputIsUndefined": false,
+      "expected": "foo.watch.q66cn"
+    },
+    {
+      "input": "miwear.band.q66cn",
+      "inputIsUndefined": false,
+      "expected": "miwear.band.q66cn"
+    },
+    {
+      "input": "miwear.watch.lteo62",
+      "inputIsUndefined": false,
+      "expected": "miwear.watch.lteo62"
+    }
+  ],
+  "resolve": [
+    {
+      "input": "miwear.watch.q66gln",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Smart Band 11 NFC"
+    },
+    {
+      "input": "  MIWEAR.WATCH.M66NFC  ",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Smart Band 8 NFC"
+    },
+    {
+      "input": "Mijia.Watch.O62",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Watch S4"
+    },
+    {
+      "input": "lchz.watch.n65bgl",
+      "inputIsUndefined": false,
+      "expected": "Redmi Watch 5 Lite"
+    },
+    {
+      "input": "hmpace.watch.v7",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Smart Band 7"
+    },
+    {
+      "input": "hmpace.watch.v6nfc",
+      "inputIsUndefined": false,
+      "expected": "Mi Smart Band 6 NFC"
+    },
+    {
+      "input": "miwear.watch.r66gl",
+      "inputIsUndefined": false,
+      "expected": "miwear.watch.r66gl"
+    },
+    {
+      "input": "mihlth.xiaomi.fitness.phone",
+      "inputIsUndefined": false,
+      "expected": null
+    },
+    {
+      "input": "mihlth.xiaomi.fitness.app",
+      "inputIsUndefined": false,
+      "expected": null
+    },
+    {
+      "input": "mihlth.xiaomi.fitness.manually",
+      "inputIsUndefined": false,
+      "expected": null
+    },
+    {
+      "input": "hlth.gen_123456",
+      "inputIsUndefined": false,
+      "expected": null
+    },
+    {
+      "input": "9876543210",
+      "inputIsUndefined": false,
+      "expected": null
+    },
+    {
+      "input": "AA:BB:CC:DD:EE:FF",
+      "inputIsUndefined": false,
+      "expected": null
+    },
+    {
+      "input": "Chieh-Min's Band",
+      "inputIsUndefined": false,
+      "expected": null
+    },
+    {
+      "input": "miwear.watch.q66gl.extra",
+      "inputIsUndefined": false,
+      "expected": null
+    },
+    {
+      "input": "",
+      "inputIsUndefined": false,
+      "expected": null
+    },
+    {
+      "input": "   ",
+      "inputIsUndefined": false,
+      "expected": null
+    },
+    {
+      "input": "a.b.c",
+      "inputIsUndefined": false,
+      "expected": null
+    },
+    {
+      "input": "ab.cd.ef",
+      "inputIsUndefined": false,
+      "expected": "ab.cd.ef"
+    },
+    {
+      "input": "miwear.watch.xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "inputIsUndefined": false,
+      "expected": null
+    },
+    {
+      "input": "miwear.watch.xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+      "inputIsUndefined": false,
+      "expected": "miwear.watch.xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    {
+      "input": "mihlth.xiaomi.fitness.manually",
+      "inputIsUndefined": false,
+      "expected": null
+    },
+    {
+      "input": "miwear.watch.q66nfc",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Smart Band 11 NFC"
+    },
+    {
+      "input": "miwear.watch.o66u",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Smart Band 10 Full Metal"
+    },
+    {
+      "input": "foo.watch.q66cn",
+      "inputIsUndefined": false,
+      "expected": "foo.watch.q66cn"
+    },
+    {
+      "input": "miwear.band.q66cn",
+      "inputIsUndefined": false,
+      "expected": "miwear.band.q66cn"
+    },
+    {
+      "input": "miwear.watch.lteo62",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Watch S4 eSIM"
+    },
+    {
+      "input": "miwear.watch.l66",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Smart Band 7"
+    },
+    {
+      "input": "miwear.watch.l67",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Smart Band 7 Pro"
+    },
+    {
+      "input": "miwear.watch.m66",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Smart Band 8"
+    },
+    {
+      "input": "miwear.watch.m66gl",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Smart Band 8"
+    },
+    {
+      "input": "miwear.watch.m66dsn",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Smart Band 8"
+    },
+    {
+      "input": "miwear.watch.m66tc",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Smart Band 8 Ceramic"
+    },
+    {
+      "input": "miwear.watch.m66nfc",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Smart Band 8 NFC"
+    },
+    {
+      "input": "lchz.watch.m67",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Smart Band 8 Pro"
+    },
+    {
+      "input": "lchz.watch.m67ys",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Smart Band 8 Pro"
+    },
+    {
+      "input": "mijia.watch.m69",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Smart Band 8 Active"
+    },
+    {
+      "input": "mijia.watch.m69bas",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Smart Band 8 Active"
+    },
+    {
+      "input": "miwear.watch.n66cn",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Smart Band 9"
+    },
+    {
+      "input": "miwear.watch.n66gln",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Smart Band 9 NFC"
+    },
+    {
+      "input": "miwear.watch.n66tc",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Smart Band 9 Ceramic"
+    },
+    {
+      "input": "miwear.watch.n66gl",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Smart Band 9"
+    },
+    {
+      "input": "miwear.watch.n67cn",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Smart Band 9 Pro"
+    },
+    {
+      "input": "miwear.watch.n67gl",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Smart Band 9 Pro"
+    },
+    {
+      "input": "miwear.watch.n67gln",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Smart Band 9 Pro NFC"
+    },
+    {
+      "input": "miwear.watch.n69cn",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Smart Band 9 Active"
+    },
+    {
+      "input": "miwear.watch.n69gl",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Smart Band 9 Active"
+    },
+    {
+      "input": "miwear.watch.o66cn",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Smart Band 10"
+    },
+    {
+      "input": "miwear.watch.o66gl",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Smart Band 10"
+    },
+    {
+      "input": "miwear.watch.o66glp",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Smart Band 10"
+    },
+    {
+      "input": "miwear.watch.o6610",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Smart Band 10"
+    },
+    {
+      "input": "miwear.watch.o66lj",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Smart Band 10"
+    },
+    {
+      "input": "miwear.watch.o66nfc",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Smart Band 10 NFC"
+    },
+    {
+      "input": "miwear.watch.o66gln",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Smart Band 10 NFC"
+    },
+    {
+      "input": "miwear.watch.o66tc",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Smart Band 10 Ceramic"
+    },
+    {
+      "input": "miwear.watch.o66glt",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Smart Band 10 Ceramic"
+    },
+    {
+      "input": "miwear.watch.p67cn",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Smart Band 10 Pro"
+    },
+    {
+      "input": "miwear.watch.p67gl",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Smart Band 10 Pro"
+    },
+    {
+      "input": "miwear.watch.p67gln",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Smart Band 10 Pro NFC"
+    },
+    {
+      "input": "miwear.watch.p67tc",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Smart Band 10 Pro Ceramic"
+    },
+    {
+      "input": "miwear.watch.q66cn",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Smart Band 11"
+    },
+    {
+      "input": "miwear.watch.q66gl",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Smart Band 11"
+    },
+    {
+      "input": "miwear.watch.q66ys",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Smart Band 11"
+    },
+    {
+      "input": "miwear.watch.q66nfc",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Smart Band 11 NFC"
+    },
+    {
+      "input": "miwear.watch.q66gln",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Smart Band 11 NFC"
+    },
+    {
+      "input": "miwear.watch.q66tc",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Smart Band 11 Ceramic"
+    },
+    {
+      "input": "miwear.watch.q66u",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Smart Band 11 Full Metal"
+    },
+    {
+      "input": "lchz.watch.m65",
+      "inputIsUndefined": false,
+      "expected": "Redmi Watch 3"
+    },
+    {
+      "input": "lchz.watch.m65s",
+      "inputIsUndefined": false,
+      "expected": "Redmi Watch 3"
+    },
+    {
+      "input": "lchz.watch.m65sm",
+      "inputIsUndefined": false,
+      "expected": "Redmi Watch 3"
+    },
+    {
+      "input": "lchz.watch.m65a",
+      "inputIsUndefined": false,
+      "expected": "Redmi Watch 3 Active"
+    },
+    {
+      "input": "lchz.watch.m65ac",
+      "inputIsUndefined": false,
+      "expected": "Redmi Watch 3 Active"
+    },
+    {
+      "input": "lchz.watch.m65ai",
+      "inputIsUndefined": false,
+      "expected": "Redmi Watch 3 Active"
+    },
+    {
+      "input": "lchz.watch.m65sa",
+      "inputIsUndefined": false,
+      "expected": "Redmi Watch 3 Active"
+    },
+    {
+      "input": "lchz.watch.n65",
+      "inputIsUndefined": false,
+      "expected": "Redmi Watch 4"
+    },
+    {
+      "input": "lchz.watch.n65gl",
+      "inputIsUndefined": false,
+      "expected": "Redmi Watch 4"
+    },
+    {
+      "input": "lchz.watch.n65acn",
+      "inputIsUndefined": false,
+      "expected": "Redmi Watch 5 Active"
+    },
+    {
+      "input": "lchz.watch.n65agl",
+      "inputIsUndefined": false,
+      "expected": "Redmi Watch 5 Active"
+    },
+    {
+      "input": "lchz.watch.n65ain",
+      "inputIsUndefined": false,
+      "expected": "Redmi Watch 5 Active"
+    },
+    {
+      "input": "lchz.watch.n65bgl",
+      "inputIsUndefined": false,
+      "expected": "Redmi Watch 5 Lite"
+    },
+    {
+      "input": "lchz.watch.n65cn",
+      "inputIsUndefined": false,
+      "expected": "Redmi Watch 4"
+    },
+    {
+      "input": "miwear.watch.o65",
+      "inputIsUndefined": false,
+      "expected": "Redmi Watch 5"
+    },
+    {
+      "input": "miwear.watch.o65w",
+      "inputIsUndefined": false,
+      "expected": "Redmi Watch 5"
+    },
+    {
+      "input": "miwear.watch.o65m",
+      "inputIsUndefined": false,
+      "expected": "Redmi Watch 5 eSIM"
+    },
+    {
+      "input": "mijia.watch.o65",
+      "inputIsUndefined": false,
+      "expected": "Redmi Watch 5"
+    },
+    {
+      "input": "mijia.watch.o65w",
+      "inputIsUndefined": false,
+      "expected": "Redmi Watch 5"
+    },
+    {
+      "input": "mijia.watch.o65m",
+      "inputIsUndefined": false,
+      "expected": "Redmi Watch 5 eSIM"
+    },
+    {
+      "input": "miwear.watch.p65",
+      "inputIsUndefined": false,
+      "expected": "Redmi Watch 6"
+    },
+    {
+      "input": "miwear.watch.p65cn",
+      "inputIsUndefined": false,
+      "expected": "Redmi Watch 6"
+    },
+    {
+      "input": "miwear.watch.p65gl",
+      "inputIsUndefined": false,
+      "expected": "Redmi Watch 6"
+    },
+    {
+      "input": "miwear.watch.p65n",
+      "inputIsUndefined": false,
+      "expected": "Redmi Watch 6 NFC"
+    },
+    {
+      "input": "miwear.watch.p65nfc",
+      "inputIsUndefined": false,
+      "expected": "Redmi Watch 6 NFC"
+    },
+    {
+      "input": "miwear.watch.p65gln",
+      "inputIsUndefined": false,
+      "expected": "Redmi Watch 6 NFC"
+    },
+    {
+      "input": "miwear.watch.p65in",
+      "inputIsUndefined": false,
+      "expected": "Redmi Watch 6"
+    },
+    {
+      "input": "mijia.watch.p65gln",
+      "inputIsUndefined": false,
+      "expected": "Redmi Watch 6 NFC"
+    },
+    {
+      "input": "mijia.watch.l61",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Watch S1 Pro"
+    },
+    {
+      "input": "mijia.watch.l61tw",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Watch S1 Pro"
+    },
+    {
+      "input": "mijia.watch.l61w",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Watch S1 Pro"
+    },
+    {
+      "input": "mijia.watch.m61",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Watch 2 Pro"
+    },
+    {
+      "input": "mijia.watch.m61c",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Watch 2 Pro"
+    },
+    {
+      "input": "mijia.watch.m61w",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Watch 2 Pro"
+    },
+    {
+      "input": "mijia.watch.m61wl",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Watch 2 Pro"
+    },
+    {
+      "input": "mijia.watch.m61twl",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Watch 2 Pro"
+    },
+    {
+      "input": "lchz.watch.n62",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Watch S3"
+    },
+    {
+      "input": "mijia.watch.n62",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Watch S3"
+    },
+    {
+      "input": "mijia.watch.n62w",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Watch S3"
+    },
+    {
+      "input": "mijia.watch.n62w2",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Watch S3"
+    },
+    {
+      "input": "mijia.watch.n62lte",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Watch S3 eSIM"
+    },
+    {
+      "input": "mijia.watch.n62car",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Watch S3 eSIM"
+    },
+    {
+      "input": "mijia.watch.n62cg",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Watch S3 eSIM"
+    },
+    {
+      "input": "mijia.watch.n62s",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Watch S4 Sport"
+    },
+    {
+      "input": "mijia.watch.n62sgl",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Watch S4 Sport"
+    },
+    {
+      "input": "mijia.watch.o62",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Watch S4"
+    },
+    {
+      "input": "mijia.watch.o62gl",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Watch S4"
+    },
+    {
+      "input": "mijia.watch.o62lte",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Watch S4 eSIM"
+    },
+    {
+      "input": "mijia.watch.o62m",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Watch S4 eSIM"
+    },
+    {
+      "input": "mijia.watch.lteo62",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Watch S4 eSIM"
+    },
+    {
+      "input": "miwear.watch.o63",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Watch S4 41mm"
+    },
+    {
+      "input": "miwear.watch.o63w",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Watch S4 41mm"
+    },
+    {
+      "input": "miwear.watch.o63gl",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Watch S4 41mm"
+    },
+    {
+      "input": "miwear.watch.o61",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Watch 5"
+    },
+    {
+      "input": "miwear.watch.o61w",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Watch 5"
+    },
+    {
+      "input": "miwear.watch.o61lte",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Watch 5 eSIM"
+    },
+    {
+      "input": "miwear.watch.o61gl",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Watch 5"
+    },
+    {
+      "input": "miwear.watch.o61gllte",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Watch 5 eSIM"
+    },
+    {
+      "input": "miwear.watch.p62",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Watch S5"
+    },
+    {
+      "input": "miwear.watch.p62g",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Watch S5"
+    },
+    {
+      "input": "miwear.watch.p62lte",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Watch S5 eSIM"
+    },
+    {
+      "input": "miwear.watch.p62m",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Watch S5 eSIM"
+    },
+    {
+      "input": "miwear.watch.p62gl",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Watch S5"
+    },
+    {
+      "input": "mijia.watch.ltep62",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Watch S5 eSIM"
+    },
+    {
+      "input": "miwear.watch.q63",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Watch S5"
+    },
+    {
+      "input": "miwear.watch.m66n",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Smart Band 8 NFC"
+    },
+    {
+      "input": "miwear.watch.m66nfc",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Smart Band 8 NFC"
+    },
+    {
+      "input": "miwear.watch.m66gln",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Smart Band 8 NFC"
+    },
+    {
+      "input": "miwear.watch.m66inn",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Smart Band 8 NFC"
+    },
+    {
+      "input": "miwear.watch.m66tc",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Smart Band 8 Ceramic"
+    },
+    {
+      "input": "miwear.watch.m66glt",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Smart Band 8 Ceramic"
+    },
+    {
+      "input": "miwear.watch.m66cnt",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Smart Band 8 Ceramic"
+    },
+    {
+      "input": "miwear.watch.m66gltc",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Smart Band 8 Ceramic"
+    },
+    {
+      "input": "miwear.watch.q66u",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Smart Band 11 Full Metal"
+    },
+    {
+      "input": "miwear.watch.q66glu",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Smart Band 11 Full Metal"
+    },
+    {
+      "input": "miwear.watch.o61lte",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Watch 5 eSIM"
+    },
+    {
+      "input": "miwear.watch.o61esim",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Watch 5 eSIM"
+    },
+    {
+      "input": "miwear.watch.o61car",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Watch 5 eSIM"
+    },
+    {
+      "input": "miwear.watch.o61cg",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Watch 5 eSIM"
+    },
+    {
+      "input": "miwear.watch.o61m",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Watch 5 eSIM"
+    },
+    {
+      "input": "miwear.watch.o61glm",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Watch 5 eSIM"
+    },
+    {
+      "input": "miwear.watch.o61gllte",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Watch 5 eSIM"
+    },
+    {
+      "input": "miwear.watch.o61cnlte",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Watch 5 eSIM"
+    },
+    {
+      "input": "lchz.watch.n65ain",
+      "inputIsUndefined": false,
+      "expected": "Redmi Watch 5 Active"
+    },
+    {
+      "input": "lchz.watch.n65bgl",
+      "inputIsUndefined": false,
+      "expected": "Redmi Watch 5 Lite"
+    },
+    {
+      "input": "lchz.watch.n65bcn",
+      "inputIsUndefined": false,
+      "expected": "Redmi Watch 5 Lite"
+    },
+    {
+      "input": "mijia.watch.n62sgl",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Watch S4 Sport"
+    },
+    {
+      "input": "mijia.watch.lteo62",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Watch S4 eSIM"
+    },
+    {
+      "input": "miwear.watch.lte",
+      "inputIsUndefined": false,
+      "expected": "miwear.watch.lte"
+    },
+    {
+      "input": "miwear.watch.lteq66",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Smart Band 11 eSIM"
+    },
+    {
+      "input": "miwear.watch.lteq66gln",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Smart Band 11 eSIM"
+    },
+    {
+      "input": "miwear.watch.lteq6",
+      "inputIsUndefined": false,
+      "expected": "miwear.watch.lteq6"
+    },
+    {
+      "input": "miwear.watch.lteo61",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Watch 5 eSIM"
+    },
+    {
+      "input": "miwear.watch.lten65bgl",
+      "inputIsUndefined": false,
+      "expected": "Redmi Watch 5 Lite eSIM"
+    },
+    {
+      "input": "miwear.watch.r66gl",
+      "inputIsUndefined": false,
+      "expected": "miwear.watch.r66gl"
+    },
+    {
+      "input": "foo.watch.q66cn",
+      "inputIsUndefined": false,
+      "expected": "foo.watch.q66cn"
+    },
+    {
+      "input": "miwear.band.q66cn",
+      "inputIsUndefined": false,
+      "expected": "miwear.band.q66cn"
+    },
+    {
+      "input": "miwear.watch.z99",
+      "inputIsUndefined": false,
+      "expected": "miwear.watch.z99"
+    },
+    {
+      "input": "hmpace.watch.z1",
+      "inputIsUndefined": false,
+      "expected": "hmpace.watch.z1"
+    },
+    {
+      "input": "hmpace.watch.v5",
+      "inputIsUndefined": false,
+      "expected": "hmpace.watch.v5"
+    },
+    {
+      "input": "miwear.watch",
+      "inputIsUndefined": false,
+      "expected": null
+    },
+    {
+      "input": "miwear.watch.q66cn.x",
+      "inputIsUndefined": false,
+      "expected": null
+    },
+    {
+      "input": "hmpace.watch.v7nfc",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Smart Band 7 NFC"
+    },
+    {
+      "input": "hmpace.watch.v7gln",
+      "inputIsUndefined": false,
+      "expected": "Xiaomi Smart Band 7 NFC"
+    },
+    {
+      "input": "hmspace.watch.v7",
+      "inputIsUndefined": false,
+      "expected": "hmspace.watch.v7"
+    },
+    {
+      "input": null,
+      "inputIsUndefined": false,
+      "expected": null
+    },
+    {
+      "input": null,
+      "inputIsUndefined": true,
+      "expected": null
+    },
+    {
+      "input": "",
+      "inputIsUndefined": false,
+      "expected": null
+    },
+    {
+      "input": "mihlth.xiaomi.fitness.phone",
+      "inputIsUndefined": false,
+      "expected": null
+    },
+    {
+      "input": "hlth.gen_1",
+      "inputIsUndefined": false,
+      "expected": null
+    },
+    {
+      "input": "9876543210",
+      "inputIsUndefined": false,
+      "expected": null
+    }
+  ],
+  "parsePrimary": [
+    {
+      "sources": [],
+      "expected": null
+    },
+    {
+      "sources": [
+        {
+          "model": "mihlth.xiaomi.fitness.phone",
+          "status": 2,
+          "update_time": 9999
+        },
+        {
+          "model": "miwear.watch.m66nfc",
+          "status": 2,
+          "update_time": 5000
+        },
+        {
+          "model": "miwear.watch.q66gln",
+          "status": 1,
+          "update_time": 3000
+        },
+        {
+          "model": "mihlth.xiaomi.fitness.app",
+          "status": 1,
+          "update_time": 9999,
+          "create_time": 99999
+        }
+      ],
+      "expected": "miwear.watch.q66gln"
+    },
+    {
+      "sources": [
+        {
+          "model": "miwear.watch.m66gl",
+          "status": 2,
+          "update_time": 1000
+        },
+        {
+          "model": "miwear.watch.n66gl",
+          "status": 2,
+          "update_time": 2000
+        },
+        {
+          "model": "miwear.watch.o66gl",
+          "status": 0,
+          "update_time": 3000
+        }
+      ],
+      "expected": "miwear.watch.o66gl"
+    },
+    {
+      "sources": [
+        {
+          "model": "miwear.watch.n66gl",
+          "status": "1",
+          "create_time": "500"
+        },
+        {
+          "model": "miwear.watch.o66gl",
+          "status": "2",
+          "create_time": "900"
+        }
+      ],
+      "expected": "miwear.watch.n66gl"
+    },
+    {
+      "sources": [
+        {
+          "model": "miwear.watch.n66gl",
+          "status": 1,
+          "update_time": 500,
+          "create_time": 700
+        },
+        {
+          "model": "miwear.watch.o66gl",
+          "status": 1,
+          "update_time": 600,
+          "create_time": 100
+        }
+      ],
+      "expected": "miwear.watch.n66gl"
+    },
+    {
+      "sources": [
+        {
+          "model": "miwear.watch.n66gl",
+          "status": 1,
+          "update_time": null
+        },
+        {
+          "model": "miwear.watch.o66gl",
+          "status": 1
+        }
+      ],
+      "expected": "miwear.watch.n66gl"
+    },
+    {
+      "sources": [
+        {
+          "model": "9876543210",
+          "status": 1,
+          "update_time": 9999
+        },
+        {
+          "model": "AA:BB:CC:DD:EE:FF",
+          "status": 1,
+          "update_time": 8888
+        },
+        {
+          "model": "lchz.watch.n65bgl",
+          "status": 2,
+          "update_time": 1
+        }
+      ],
+      "expected": "lchz.watch.n65bgl"
+    },
+    {
+      "sources": [
+        {
+          "model": "lchz.watch.n65bgl",
+          "status": 1.5,
+          "update_time": 10
+        },
+        {
+          "model": "lchz.watch.m65sm",
+          "status": 1,
+          "update_time": 20
+        },
+        {
+          "model": "lchz.watch.m65a",
+          "status": "1",
+          "update_time": "15"
+        }
+      ],
+      "expected": "lchz.watch.m65sm"
+    },
+    {
+      "sources": [
+        {
+          "model": "  Miwear.Watch.Q66GLN  ",
+          "status": 2,
+          "update_time": 100
+        },
+        {
+          "model": "miwear.watch.q66glt",
+          "status": 2,
+          "update_time": 100
+        }
+      ],
+      "expected": "miwear.watch.q66gln"
+    },
+    {
+      "sources": [
+        {
+          "model": null,
+          "status": 1,
+          "update_time": 999
+        },
+        {
+          "status": 1,
+          "update_time": 1000
+        },
+        {
+          "model": {
+            "name": "x"
+          },
+          "status": 1,
+          "update_time": 2000
+        },
+        {
+          "model": "miwear.watch.o63w",
+          "status": true
+        }
+      ],
+      "expected": "miwear.watch.o63w"
+    },
+    {
+      "sources": [
+        {
+          "model": "miwear.watch.o63w",
+          "status": 1,
+          "update_time": -5,
+          "create_time": -10
+        },
+        {
+          "model": "miwear.watch.o61",
+          "status": 1,
+          "update_time": -20,
+          "create_time": -1
+        }
+      ],
+      "expected": "miwear.watch.o61"
+    },
+    {
+      "sources": [
+        {
+          "model": "hmpace.watch.v6nfc",
+          "status": 1,
+          "update_time": 111
+        },
+        {
+          "model": "hmpace.watch.v7",
+          "status": 1,
+          "update_time": 111,
+          "create_time": 111
+        }
+      ],
+      "expected": "hmpace.watch.v6nfc"
+    }
+  ]
+}
